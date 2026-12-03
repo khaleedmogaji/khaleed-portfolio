@@ -1,0 +1,19 @@
+.project-case-shell{min-height:100vh;background:var(--color-bg,#F8F7F4);color:var(--color-text,#0A0A0A)}
+.case-study-transition-frame{width:100%;overflow-x:clip;min-height:60vh;overflow-anchor:none;}
+.case-study-transition{width:100%;transform-origin:center top;will-change:transform,opacity;}
+.case-study-topbar{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:18px 0 8px;}
+.case-study-back-link{display:inline-flex;align-items:center;gap:8px;color:var(--color-muted,#666666);font:500 14px/1.4 "DM Sans",sans-serif;text-decoration:none;transition:color .18s ease,transform .18s ease;}
+.case-study-back-link:hover{color:var(--color-text,#0A0A0A);transform:translateX(-2px);}
+.case-study-back-link:focus-visible{outline:2px solid var(--color-text,#0A0A0A);outline-offset:3px;}
+.project-route-navigation{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:30px 0 56px;border-top:1px solid var(--color-border,#E5E3DE);display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.project-nav-card{min-width:0;min-height:90px;padding:14px 16px;display:flex;align-items:center;gap:14px;border:1px solid var(--color-border,#E5E3DE);border-radius:12px;color:var(--color-text,#0A0A0A);text-decoration:none;transition:background-color .2s ease,border-color .2s ease,transform .2s ease;}
+.project-nav-card:hover{background:var(--color-surface,#FFFFFF);border-color:var(--color-text,#0A0A0A);transform:translateY(-2px);}
+.project-nav-card:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+.project-nav-next{justify-content:flex-end;text-align:right;}
+.project-nav-thumb{width:82px;height:58px;flex:0 0 auto;object-fit:cover;border-radius:6px;background:var(--color-surface,#FFFFFF);}
+.project-nav-card-copy{display:grid;gap:6px;min-width:0;}
+.project-nav-card-copy small{font-size:9px;letter-spacing:.13em;color:var(--color-muted,#666666);}
+.project-nav-card-copy b{font-size:14px;line-height:1.35;font-weight:600;}
+.project-nav-arrow{flex:0 0 auto;}
+@media(max-width:600px){.case-study-topbar{width:calc(100% - 36px);padding-top:14px}.project-route-navigation{width:calc(100% - 36px);padding:20px 0 36px;gap:10px}.project-nav-card{min-height:72px;padding:10px;gap:9px}.project-nav-thumb{width:54px;height:42px}.project-nav-card-copy small{font-size:8px}.project-nav-card-copy b{font-size:11px}.project-nav-arrow{width:14px}}
+@media(prefers-reduced-motion:reduce){.project-nav-card,.case-study-back-link{transition:none}}
