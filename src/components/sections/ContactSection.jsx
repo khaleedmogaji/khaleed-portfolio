@@ -120,7 +120,7 @@ export default function ContactSection() {
             <h3 id="contact-details-title">Connect with me</h3>
             <a
               className="contact-link contact-linkedin"
-              href="https://linkedin.com/in/khaleedmogaji"
+              href="https://www.linkedin.com/in/khalid-mogaji-880985213"
               target="_blank"
               rel="noopener noreferrer"
             >
