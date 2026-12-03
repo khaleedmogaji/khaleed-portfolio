@@ -312,3 +312,7 @@ html.js-ready .selected-work-visual img { transform:scale(.98); }
   }
   .selected-work-pinned .selected-work-visual { clip-path:none!important; opacity:1!important; }
 }
+
+/* The final card has no incoming card to overlap, so trailing stack space is unnecessary. */
+.selected-work-pinned .selected-work-panels { padding-bottom: 0; }
+.selected-work-pinned .selected-work-panel:last-child { margin-bottom: 0; }

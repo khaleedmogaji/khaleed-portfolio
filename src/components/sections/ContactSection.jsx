@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { ArrowUpRight, Check, CircleCheck, Copy, LoaderCircle, Send } from "lucide-react";
 import "./ContactSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
@@ -7,12 +7,16 @@ const emailAddress = "khaleedmogaji@gmail.com";
 
 export default function ContactSection() {
   const sectionRef = useRef(null);
+  const isSubmitting = useRef(false);
   useScrollReveal(sectionRef);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
+  const feedbackMessage = status === "error" && !import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+    ? "Your message couldn't be sent right now. Please try again, or email me directly using the address on the left."
+    : feedback;
 
   const copyEmail = async () => {
     try {
@@ -38,11 +42,16 @@ export default function ContactSection() {
     const { name, value } = event.target;
     setFormData((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: "" }));
+    if (status === "error") {
+      setStatus("idle");
+      setFeedback("");
+    }
   };
 
   const submitForm = async (event) => {
     event.preventDefault();
-    setStatus("idle");
+    if (isSubmitting.current) return;
+
     const nextErrors = {};
     if (!formData.name.trim()) nextErrors.name = "Please enter your name.";
     if (!formData.email.trim()) nextErrors.email = "Please enter your email address.";
@@ -54,32 +63,44 @@ export default function ContactSection() {
     setFeedback("");
     if (Object.keys(nextErrors).length) return;
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
     if (!accessKey) {
       setStatus("error");
-      setFeedback("The contact form isn't connected yet. Please email me directly using the address on the left.");
+      setFeedback("Your message couldn't be sent right now. Please try again, or email me directly using the address on the left.");
       return;
     }
 
+    isSubmitting.current = true;
     setStatus("submitting");
+    setFeedback("");
     try {
-      const payload = new FormData();
-      payload.append("access_key", accessKey);
-      payload.append("subject", "New message from my portfolio");
-      payload.append("from_name", formData.name.trim());
-      payload.append("name", formData.name.trim());
-      payload.append("email", formData.email.trim());
-      payload.append("message", formData.message.trim());
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+      const visitorEmail = formData.email.trim();
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New portfolio message from ${formData.name.trim()}`,
+          from_name: "Khaleed Mogaji Portfolio",
+          name: formData.name.trim(),
+          email: visitorEmail,
+          replyto: visitorEmail,
+          message: formData.message.trim(),
+        }),
+      });
       const result = await response.json();
 
-      if (!response.ok || !result.success) throw new Error(result.message || "The message could not be sent.");
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || result.body?.message || "The message could not be sent.");
+      }
       setStatus("success");
-      setFeedback("Thanks for reaching out. Your message has been sent.");
+      setFeedback("Thank you for reaching out. I've received your message and will reply as soon as possible, within 24 hours.");
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       setStatus("error");
-      setFeedback(`${error.message || "Something went wrong."} Please email me directly if the problem continues.`);
+      setFeedback(`${error.message || "Something went wrong while sending your message."} Your entries are still here. Please try again or email me directly.`);
+    } finally {
+      isSubmitting.current = false;
     }
   };
 
@@ -120,31 +141,35 @@ export default function ContactSection() {
           <div className="contact-form-column" data-scroll-reveal style={{ "--reveal-delay": "100ms" }}>
             <h3>Send me a message</h3>
             {status === "success" ? (
-              <p className="contact-form-feedback is-success" role="status">{feedback}</p>
+              <div className="contact-form-success" role="status" aria-live="polite">
+                <CircleCheck className="contact-form-success-icon" size={36} strokeWidth={1.5} aria-hidden="true" />
+                <h4>Message sent successfully!</h4>
+                <p>{feedback}</p>
+              </div>
             ) : (
-              <form className="contact-editorial-form" onSubmit={submitForm} noValidate>
+              <form className="contact-editorial-form" onSubmit={submitForm} noValidate aria-busy={status === "submitting"}>
                 <div className="contact-field">
                   <label htmlFor="contact-name">Name</label>
-                  <input id="contact-name" name="name" autoComplete="name" placeholder="Your name" value={formData.name} onChange={updateField} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} />
+                  <input id="contact-name" name="name" autoComplete="name" placeholder="Your name" value={formData.name} onChange={updateField} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} />
                   {errors.name && <span id="contact-name-error" className="contact-field-error">{errors.name}</span>}
                 </div>
 
                 <div className="contact-field">
                   <label htmlFor="contact-email">Email</label>
-                  <input id="contact-email" type="email" name="email" autoComplete="email" placeholder="Your email address" value={formData.email} onChange={updateField} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} />
+                  <input id="contact-email" type="email" name="email" autoComplete="email" placeholder="Your email address" value={formData.email} onChange={updateField} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} />
                   {errors.email && <span id="contact-email-error" className="contact-field-error">{errors.email}</span>}
                 </div>
 
                 <div className="contact-field">
                   <label htmlFor="contact-message">Message</label>
-                  <textarea id="contact-message" name="message" rows={5} placeholder="Tell me about your project or what you'd like to discuss..." value={formData.message} onChange={updateField} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} />
+                  <textarea id="contact-message" name="message" rows={5} placeholder="Tell me about your project or what you'd like to discuss..." value={formData.message} onChange={updateField} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} />
                   {errors.message && <span id="contact-message-error" className="contact-field-error">{errors.message}</span>}
                 </div>
 
-                {status === "error" && <p className="contact-form-feedback is-error" role="alert">{feedback}</p>}
+                {status === "error" && <p className="contact-form-feedback is-error" role="alert">{feedbackMessage}</p>}
 
                 <button type="submit" className="contact-submit-button" disabled={status === "submitting"}>
-                  {status === "submitting" ? "Sending…" : <>Send message <Send size={15} aria-hidden="true" /></>}
+                  {status === "submitting" ? <><LoaderCircle size={15} className="animate-spin" aria-hidden="true" /> Sending…</> : <>Send message <Send size={15} aria-hidden="true" /></>}
                 </button>
               </form>
             )}

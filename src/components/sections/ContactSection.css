@@ -41,6 +41,10 @@
 .contact-form-feedback { margin: 0; font: 400 14px/1.65 "DM Sans", sans-serif; }
 .contact-form-feedback.is-error { color: var(--color-muted); }
 .contact-form-feedback.is-success { color: var(--contact-text); }
+.contact-form-success { display: grid; justify-items: start; gap: 12px; padding: 4px 0; color: var(--contact-text); }
+.contact-form-success-icon { color: var(--contact-text); }
+.contact-form-success h4 { margin: 0; color: var(--contact-text); font: 600 20px/1.35 "DM Sans", sans-serif; letter-spacing: -.015em; }
+.contact-form-success p { max-width: 48ch; margin: 0; color: var(--contact-muted); font: 400 15px/1.7 "DM Sans", sans-serif; }
 
 @media (max-width: 760px) {
   .contact-editorial-section { padding: 72px 22px; }
