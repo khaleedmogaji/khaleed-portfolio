@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import "./DocsTypingHeadline.css";
 
-const DESKTOP_LINES = ["I make sense of", "problems through", "design and technology."];
-const MOBILE_LINES = ["I make sense of", "problems through", "design and", "technology."];
+const DESKTOP_LINES = ["I turn problems into", "thoughtful digital", "experiences."];
+const MOBILE_LINES = ["I turn problems", "into thoughtful", "digital experiences."];
 const INTRODUCTION = DESKTOP_LINES.join(" ");
 const INTRO_LENGTH = INTRODUCTION.length;
 

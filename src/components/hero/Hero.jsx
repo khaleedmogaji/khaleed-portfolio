@@ -47,8 +47,8 @@ export default function Hero() {
     <div className="premium-hero-inner">
       <div className="premium-intro">
         <DocsTypingHeadline />
-        <p className="premium-description premium-description-desktop">I'm a Product Designer who enjoys exploring ideas, solving problems, and building digital experiences that make a difference.</p>
-        <p className="premium-description premium-description-mobile">I'm a Product Designer and Computer Science graduate who enjoys turning complex problems into thoughtful digital experiences. I explore ideas, understand user needs, and design intuitive web and mobile products.</p>
+        <p className="premium-description premium-description-desktop">I'm a Product Designer and Computer Science graduate who enjoys exploring ideas, understanding people, and creating intuitive digital experiences that make a difference.</p>
+        <p className="premium-description premium-description-mobile">I'm a Product Designer and Computer Science graduate who enjoys exploring ideas, understanding people, and creating intuitive digital experiences that make a difference.</p>
       </div>
       <IdentityNetwork />
     </div>

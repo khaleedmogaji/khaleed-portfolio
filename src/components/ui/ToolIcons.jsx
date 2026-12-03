@@ -70,7 +70,7 @@ export function ChatGPTIcon({ className = "w-6 h-6" }) {
 export function CodexIcon({ className = "w-6 h-6" }) {
   return (
     <img
-      src="/tool-logos/codex-logo.png"
+      src="/tool-logos/codex-logo.svg"
       alt=""
       aria-hidden="true"
       width="24"

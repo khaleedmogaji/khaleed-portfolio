@@ -33,13 +33,13 @@ export default function AboutAndToolsSection() {
           <h2 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology.</h2>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-              I’m a Product Designer with a Computer Science degree from Lagos State University (LASU). My technical background shapes how I approach design, helping me think beyond visual interfaces to consider how products function, how users interact with them, and how design decisions translate into real-world experiences.
+              I’m a Product Designer with a Computer Science degree from Lagos State University (LASU). Studying Computer Science has shaped how I approach design, helping me look beyond visual interfaces to understand how products work, how people interact with them, and how design decisions shape real-world experiences.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "190ms" }}>
-              I enjoy working at the intersection of design and technology, bringing structure to complex problems and turning ideas into thoughtful, intuitive digital experiences.
+              I enjoy working at the intersection of design and technology, exploring ideas and translating them into thoughtful, intuitive digital experiences.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "260ms" }}>
-              I also incorporate AI tools into my workflow to explore ideas, test different directions, refine UX copy and accelerate prototyping. For me, these tools complement the design process, making room for more exploration and better-informed decisions.
+              I also incorporate AI tools into my workflow to explore ideas, test different directions, refine UX copy, and accelerate prototyping. I see these tools as complements to the design process, creating more room for exploration, iteration, and better-informed decisions.
             </p>
           </div>
         </div>
