@@ -64,8 +64,8 @@ export default function CampusNavigatorCaseStudy() {
           </section>
           <section id="capabilities" className="campus-capabilities">
             <div className="campus-capabilities-heading"><h2>Designed around finding your way.</h2><p>The project brings campus discovery and navigation tasks into one web application.</p></div>
-            <div className="campus-capability-list">{capabilities.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight size={15} aria-hidden="true"/></article>)}</div>
-            <p className="campus-asset-note">The supplied screenshot shows the application homepage. Separate screenshots for the map, route guidance and assistant were not available for this case study.</p>
+            <div className="campus-capability-list">{capabilities.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+            <p className="campus-asset-note">The supplied screenshot shows the application homepage. Separate screenshots of the map, route guidance, and assistant were not available for this case study. However, you can explore these features directly through the <a href={liveUrl} target="_blank" rel="noreferrer">live application below</a>.</p>
           </section>
           <section id="learning" className="campus-story campus-learning">
             <div className="campus-story-copy"><h2>Design and development work best when they stay close to the problem.</h2><p>This project strengthened how I connect product design with implementation: understand the need, think through how people will use the solution, then build an experience that brings those pieces together.</p><p>It reinforced my interest in creating practical digital products that address everyday problems.</p></div>

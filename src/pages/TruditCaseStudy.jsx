@@ -30,7 +30,7 @@ function Figure({ src, alt, caption, className = "", previewSrc = src }) {
 
 const contents = [
   ["context", "The challenge"], ["direction", "Product direction"], ["role", "My contribution"],
-  ["architecture", "Structure & flows"], ["onboarding", "Onboarding"], ["jobs", "Recruitment"],
+  ["scope", "Five product epics"], ["architecture", "Structure & flows"], ["onboarding", "Onboarding"], ["jobs", "Recruitment"],
   ["network", "Professional network"], ["reputation", "Reputation & referrals"], ["reflection", "Reflection"]
 ];
 
@@ -58,10 +58,10 @@ export default function TruditCaseStudy() {
           <h1>Designing a more trusted way to recruit and connect.</h1>
           <p className="trudit-hero-lede">Trudit brings trusted referrals, professional credibility and hiring into one platform. The product direction starts from a simple idea: people who know a candidate can help employers make a more informed first pass.</p>
           <div className="trudit-meta-grid">
-            <div><span>ROLE</span><b>Co-founder & Product Designer</b></div>
-            <div><span>SCOPE</span><b>Product strategy support, information architecture, user flows & UI/UX</b></div>
+            <div><span>ROLE</span><b>Co-founder & Product Designer | Sole Product Designer</b></div>
+            <div><span>SCOPE</span><b>Product design across five epics · IA, user flows, UX & UI</b></div>
             <div><span>PLATFORM</span><b>Web product · Individual and company experiences</b></div>
-            <div><span>STATUS</span><b>Product design / pre-launch</b></div>
+            <div><span>STATUS</span><b>Product design / Pre-launch</b></div>
           </div>
         </div>
         <Figure src="account-type.png" alt="Trudit onboarding screen where people choose an individual or business account" caption="A clear entry point into the individual or business experience." className="trudit-hero-figure" />
@@ -70,7 +70,7 @@ export default function TruditCaseStudy() {
       <div className="trudit-case-body">
         <aside className="trudit-toc">
           <span>ON THIS PAGE</span>
-          <nav aria-label="Trudit case study sections">{contents.map(([id,label],i)=><a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} className={activeSection===id?"is-active":""}><small>0{i+1}</small>{label}</a>)}</nav>
+          <nav aria-label="Trudit case study sections">{contents.map(([id,label],i)=><a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} className={activeSection===id?"is-active":""}><small>{String(i+1).padStart(2,"0")}</small>{label}</a>)}</nav>
         </aside>
         <div className="trudit-story">
           <section id="context" className="trudit-story-section story-intro">
@@ -92,14 +92,33 @@ export default function TruditCaseStudy() {
 
           <section id="role" className="trudit-story-section trudit-role-section">
             <p className="trudit-eyebrow">03 / MY CONTRIBUTION</p>
-            <h2>Co-founder & Product Designer.</h2>
-            <p>My contribution focused on translating the product direction into structure and interfaces. I worked across information architecture, user flows, and the designs shown in this study: account selection, identity verification, profile setup, the individual home and feed, reputation, and jobs.</p>
-            <p>Trudit is a collaborative product effort. This case study describes my design contribution and the shared product direction; it does not imply that I independently designed or built every part of the platform.</p>
-            <div className="trudit-role-list"><span>INFORMATION ARCHITECTURE</span><span>USER FLOWS</span><span>ONBOARDING UX</span><span>CORE PRODUCT INTERFACES</span></div>
+            <h2>Sole Product Designer & Co-founder.</h2>
+            <p>As the sole Product Designer on Trudit, I led the product design across all five epics, translating product requirements and direction into information architecture, user flows, product logic and high-fidelity interfaces.</p>
+            <p>My work covered the complete product experience, from onboarding and identity verification to job management, applicant screening, professional networking and the referral engine.</p>
+            <p>I worked closely with the co-founders to understand product requirements, define user journeys, make product decisions and shape the MVP experience.</p>
+            <h3 className="trudit-responsibility-heading">Areas of responsibility</h3>
+            <ul className="trudit-role-list" aria-label="Areas of design responsibility">
+              <li>Product design & UX strategy</li><li>Information architecture</li><li>User flows & journey mapping</li>
+              <li>Onboarding & verification</li><li>Recruitment & application workflows</li><li>Applicant screening & pipeline management</li>
+              <li>Networking & community experiences</li><li>Referral & reputation systems</li><li>UI design & prototyping</li>
+            </ul>
+          </section>
+
+          <section id="scope" className="trudit-story-section trudit-scope-section">
+            <p className="trudit-eyebrow">04 / PRODUCT SCOPE</p>
+            <h2>Five epics, one connected product.</h2>
+            <p>The design work spans the product’s five core epics, linking individual and company needs across one recruitment and professional networking ecosystem.</p>
+            <div className="trudit-epics-grid">
+              <article><span>EPIC 01</span><h3>Onboarding & identity verification</h3><p>Account creation, identity verification, liveness checks and profile setup.</p></article>
+              <article><span>EPIC 02</span><h3>Job management & application</h3><p>Job discovery, job management and application experiences.</p></article>
+              <article><span>EPIC 03</span><h3>Referral engine</h3><p>Referral requests, referral workflows and reputation-based referral mechanisms.</p></article>
+              <article><span>EPIC 04</span><h3>Applicant screening & pipeline management</h3><p>Recruitment workflows, applicant progression and configurable hiring stages.</p></article>
+              <article><span>EPIC 05</span><h3>Networking & community</h3><p>Professional profiles, connections, discovery, home feed and community interactions.</p></article>
+            </div>
           </section>
 
           <section id="architecture" className="trudit-story-section">
-            <p className="trudit-eyebrow">04 / STRUCTURE & FLOWS</p>
+            <p className="trudit-eyebrow">05 / STRUCTURE & FLOWS</p>
             <h2>Make a broad product legible.</h2>
             <p>The information architecture separates individual and company experiences while keeping their shared interactions visible. User journeys connect entry and profile setup to the product areas each account type needs.</p>
             <Figure src="information-architecture.png" previewSrc="information-architecture.webp" alt="Trudit information architecture showing individual and company product areas" caption="Information architecture · individual and company product areas" className="trudit-diagram-figure" />
@@ -107,10 +126,21 @@ export default function TruditCaseStudy() {
           </section>
 
           <section id="onboarding" className="trudit-story-section">
-            <p className="trudit-eyebrow">05 / ONBOARDING</p>
-            <h2>Start with what’s needed now.</h2>
-            <p>Onboarding distinguishes account type, identity checks and profile information instead of presenting everything as one undifferentiated form. The verification design supports deferring checks and continuing to profile setup where the flow permits. Deferring onboarding verification does not remove verification requirements for restricted product actions.</p>
-            <p>Profile setup then separates essential details from optional professional information. The intent is to make the first steps feel manageable without suggesting that optional details or verification are irrelevant.</p>
+            <p className="trudit-eyebrow">06 / ONBOARDING</p>
+            <h2>Reduce friction without lowering the trust bar.</h2>
+            <p>Rather than treating verification as a barrier to account creation, I approached it as a progressive requirement tied to access and user actions.</p>
+            <p>Users can enter Trudit with their email address, explore the platform and complete their profile at their own pace. Profile setup is optional at initial registration, and users can defer both identity document verification and liveness verification if they are not ready to complete them.</p>
+            <p>This approach was designed to reduce onboarding abandonment while preserving the trust requirements behind Trudit’s recruitment experience.</p>
+            <ol className="trudit-onboarding-steps" aria-label="Trudit onboarding and verification stages">
+              <li><span>01</span><div><h3>Email registration</h3><p>Create an account using an email address and gain initial access to Trudit.</p></div></li>
+              <li><span>02</span><div><h3>Progressive profile setup</h3><p>Continue without completing every profile section; add details later at your own pace.</p><small>OPTIONAL AT REGISTRATION</small></div></li>
+              <li><span>03</span><div><h3>Deferred verification</h3><p>Identity document and liveness checks can be postponed rather than forced during registration.</p><small>BOTH CHECKS ARE REQUIRED FOR FULL ACCESS</small></div></li>
+              <li><span>04</span><div><h3>Restricted access</h3><p>Until both checks are complete, users can explore the platform but cannot like, comment or apply for jobs.</p></div></li>
+              <li><span>05</span><div><h3>Full access</h3><p>Successfully complete both identity document verification and liveness verification to lift those restrictions.</p></div></li>
+            </ol>
+            <div className="trudit-access-flow" aria-label="Email registration leads to initial access. Completing both verification checks lifts restrictions.">
+              <span>Email registration</span><i aria-hidden="true">→</i><span>Initial platform access</span><i aria-hidden="true">→</i><span>Both verification checks complete</span><i aria-hidden="true">→</i><span>Restrictions lifted</span>
+            </div>
             <div className="trudit-onboarding-grid">
               <Figure src="account-type.png" alt="Choose an individual or business Trudit account" caption="01 · Choose an account type" />
               <Figure src="identity-verification.png" alt="Trudit identity verification options, not started" caption="02 · Verification can be completed now or later where permitted" />
@@ -120,28 +150,28 @@ export default function TruditCaseStudy() {
           </section>
 
           <section id="jobs" className="trudit-story-section">
-            <p className="trudit-eyebrow">06 / RECRUITMENT</p>
+            <p className="trudit-eyebrow">07 / RECRUITMENT</p>
             <h2>Bring opportunity and referrals closer.</h2>
             <p>The jobs experience supports finding roles through search and filters, then connects job discovery to the platform’s referral-first direction. The supplied design shows job cards, application counts, closing dates, saved jobs and filters for job type, location and industry.</p>
             <Figure src="jobs-desktop.png" alt="Trudit jobs page with search, filters, job listings and saved-job controls" caption="Jobs · search, filters and opportunity listings" className="trudit-wide-figure" />
           </section>
 
           <section id="network" className="trudit-story-section">
-            <p className="trudit-eyebrow">07 / PROFESSIONAL NETWORK</p>
+            <p className="trudit-eyebrow">08 / PROFESSIONAL NETWORK</p>
             <h2>More than a place to apply.</h2>
             <p>The individual home experience pairs a professional feed with profile context, connections and suggested people. It extends the product beyond job search into professional relationships and shared knowledge.</p>
             <Figure src="home-feed.png" alt="Trudit individual home and professional feed with posts, profile, connections and suggested professionals" caption="Individual home & feed · professional connections and posts" className="trudit-wide-figure" />
           </section>
 
           <section id="reputation" className="trudit-story-section">
-            <p className="trudit-eyebrow">08 / REPUTATION & REFERRALS</p>
+            <p className="trudit-eyebrow">09 / REPUTATION & REFERRALS</p>
             <h2>Make credibility understandable.</h2>
             <p>The reputation screen explains how professional experience levels and referral badges relate to daily referral limits. The interface exposes the rules and current progress so reputation has visible context, rather than appearing as an unexplained score.</p>
             <Figure src="reputation.png" alt="Trudit reputation screen showing star levels, badge multipliers and referral progress" caption="Reputation · level, badge multiplier and referral progress" className="trudit-wide-figure" />
           </section>
 
           <section id="reflection" className="trudit-story-section trudit-reflection">
-            <p className="trudit-eyebrow">09 / REFLECTION</p>
+            <p className="trudit-eyebrow">10 / REFLECTION</p>
             <h2>Trust is a product decision at every step.</h2>
             <p>Working on Trudit has meant thinking about how verification, recruitment and professional relationships fit together without making the experience feel like a sequence of barriers. The design work keeps returning to clarity: explain why information is requested, distinguish required from optional steps, and make reputation rules visible.</p>
             <p>This case study documents design direction and interface work, not measured product outcomes. The next learning comes from taking these flows into implementation and evaluating them with the people who use them.</p>
