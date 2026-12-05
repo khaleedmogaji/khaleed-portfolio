@@ -36,7 +36,7 @@ export default function CaseStudyLayout({
           </div>
 
           {/* Meta Info Grid */}
-          <div className="p-6 rounded-xl border border-border bg-surface grid grid-cols-2 sm:grid-cols-4 gap-6 mb-16 text-sm">
+          <div className="p-6 rounded-xl border border-border bg-surface grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16 text-sm">
             <div>
               <span className="text-xs font-semibold text-muted uppercase tracking-wider block mb-1">
                 My role
@@ -115,7 +115,7 @@ export default function CaseStudyLayout({
                     <span className="text-xs font-semibold text-accent block mb-2">
                       Insight 0{idx + 1}
                     </span>
-                    <p className="text-sm text-text leading-relaxed">
+                    <p className="text-base text-text leading-relaxed">
                       {insight}
                     </p>
                   </div>
@@ -153,7 +153,7 @@ export default function CaseStudyLayout({
                       {step.slotTitle && (
                         <div className="px-4 py-2 border-t border-border bg-surface text-xs text-muted flex items-center justify-between">
                           <span>{step.slotTitle}</span>
-                          <span className="text-[11px] text-muted">Click image to expand ↗</span>
+                          <span className="text-xs text-muted">Click image to expand ↗</span>
                         </div>
                       )}
                     </div>
@@ -161,7 +161,7 @@ export default function CaseStudyLayout({
                     <div className="w-full aspect-[21/9] rounded-lg border border-dashed border-border bg-background flex flex-col items-center justify-center p-4 text-center">
                       <ImageIcon className="w-6 h-6 text-muted mb-2" />
                       <span className="text-xs font-medium text-text">{step.slotTitle || "Process visual"}</span>
-                      <span className="text-xs text-muted">{step.slotNote}</span>
+                      <span className="text-sm text-muted">{step.slotNote}</span>
                     </div>
                   ) : null}
                 </div>
@@ -188,14 +188,14 @@ export default function CaseStudyLayout({
                     <div className="w-full aspect-[16/9] border-b border-border bg-background flex flex-col items-center justify-center p-6 text-center">
                       <ImageIcon className="w-8 h-8 text-muted mb-3" />
                       <span className="text-sm font-medium text-text mb-1">{screen.title}</span>
-                      <span className="text-xs text-muted max-w-sm">{screen.slotNote}</span>
+                      <span className="text-sm text-muted max-w-sm">{screen.slotNote}</span>
                     </div>
                   )}
                   <div className="p-6">
                     <h3 className="text-h3 font-heading font-bold text-text mb-2">
                       {screen.title}
                     </h3>
-                    <p className="text-sm text-muted leading-relaxed">
+                    <p className="text-base text-muted leading-relaxed">
                       {screen.description}
                     </p>
                   </div>
@@ -225,7 +225,7 @@ export default function CaseStudyLayout({
                 </h3>
                 <ul className="space-y-2">
                   {learnings.map((item, i) => (
-                    <li key={i} className="text-sm text-muted leading-relaxed flex items-start gap-2">
+                    <li key={i} className="text-base text-muted leading-relaxed flex items-start gap-2">
                       <span className="text-accent mt-0.5">•</span>
                       <span>{item}</span>
                     </li>
