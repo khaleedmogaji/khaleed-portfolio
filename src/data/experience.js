@@ -4,12 +4,7 @@
     role: "Co-founder & Product Designer",
     company: "Trudit (Pre-launch)",
     type: "Startup Initiative",
-    description: "Lead product design for a recruitment and professional networking platform connecting companies, candidates, and professionals through jobs and referrals.",
-    highlights: [
-      "Translating product requirements into information architecture, user flows, and high-fidelity Figma interfaces.",
-      "Collaborating with co-founders on MVP scoping and prioritization, keeping the initial release focused.",
-      "Designed a trust-first verification model: email registration for initial access, identity verification for job applications, and business verification before job publication.",
-    ]
+    description: "Leading product design for a recruitment and professional networking platform connecting companies, candidates and professionals."
   },
   {
     period: "2025 — Present",
