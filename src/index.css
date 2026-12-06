@@ -600,6 +600,8 @@ html.js-ready .stagger-item.is-visible {
   .header-brand { gap:8px; }
   .header-brand-name { display:block; font-size:14px; }
   .header-actions { gap:0!important; }
+  .header-contact { height:34px; min-height:34px; padding:0 10px; gap:6px; font-size:12px; }
+  .header-contact svg { width:15px; height:15px; }
   .header-actions > .theme-switch,.header-top-cv,.header-menu-toggle { display:none!important; }
   .mobile-header-cv { display:inline-flex; min-height:38px; padding:0 13px; font-size:12px; }
   .mobile-navigation-panel { display:none!important; }

@@ -24,6 +24,8 @@ const tools = [
 ];
 
 const capabilities = [
+  ["Human-centred design", "Understanding user needs, behaviours and pain points to inform thoughtful design decisions."],
+  ["Business & product thinking", "Understanding business goals, product objectives and constraints when making design decisions."],
   ["Product structure", "Information architecture, user flows and organising complex product experiences."],
   ["UI design", "Wireframing and designing high-fidelity interfaces for web and mobile products."],
   ["Prototyping & interaction", "Creating interactive prototypes to communicate user journeys and interface behaviour."],
@@ -85,7 +87,7 @@ export function ToolsCapabilitiesSection() {
             <h3 id="tools-use-title" className="about-tools-use-heading">Tools I use</h3>
             <ul className="about-tools-grid">
               {tools.map(({ name, icon: Icon, darkContrast }, index) => (
-                <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${360 + index * 35}ms` }}>
+                <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${480 + index * 35}ms` }}>
                   <span className={`about-tool-icon${darkContrast ? " is-dark-contrast" : ""}`}>
                     <Icon className="about-tool-logo" />
                   </span>
