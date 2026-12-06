@@ -14,18 +14,19 @@ export default function HomePage() {
 
   const activeSection = useActiveSection(sectionIds, 200);
 
-  // Smooth scroll to section if hash exists in URL
+  // Wait for the home route to commit before scrolling to a requested section.
   useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace("#", "");
-      const el = document.getElementById(targetId);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 120);
-      }
-    }
-  }, [location.hash]);
+    if (!location.hash) return undefined;
+    const targetId = location.hash.slice(1);
+    let frame = 0;
+    frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash, location.key]);
 
   return (
     <div className="min-h-screen bg-background text-text flex flex-col">

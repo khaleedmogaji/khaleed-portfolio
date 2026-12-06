@@ -138,23 +138,8 @@ export default function Header({ activeSection }) {
 
     const section = document.getElementById(id);
     if (!section) return;
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    if (id === "contact") {
-      window.setTimeout(() => {
-        const firstField = section.querySelector(
-          "#contact-name, input#name, input[name='name'], form input:not([tabindex='-1']):not(.hidden), textarea, select",
-        );
-        if (firstField) firstField.focus({ preventScroll: true });
-        else {
-          const heading = section.querySelector("h2, h1");
-          if (heading) {
-            heading.setAttribute("tabindex", "-1");
-            heading.focus({ preventScroll: true });
-          }
-        }
-      }, 500);
-    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
   };
 
   const renderNavItem = (item, mobile = false) => {
