@@ -1,20 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { BriefcaseBusiness, Download, Eye, Layers3, Mail, Menu, UserRound, X } from "lucide-react";
+import { ExternalLink, Layers3, Mail, Menu, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 
-const cvPath = "/Khaleed_Mogaji_Product_Designer_CV.pdf";
 const navItems = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-];
-const mobileNavItems = [
   { id: "work", label: "Work", Icon: Layers3 },
-  { id: "about", label: "About", Icon: UserRound },
-  { id: "experience", label: "Experience", Icon: BriefcaseBusiness },
-  { id: "contact", label: "Contact", Icon: Mail },
+  { id: "about", label: "About Me", Icon: UserRound, route: "/about" },
+  { id: "linkedin", label: "LinkedIn", Icon: ExternalLink, href: "https://www.linkedin.com/in/khalid-mogaji-880985213/", external: true },
 ];
+const mobileNavItems = [...navItems];
 
 export default function Header({ activeSection }) {
   const navigate = useNavigate();
@@ -133,6 +127,10 @@ export default function Header({ activeSection }) {
   const handleNavClick = (event, id) => {
     event.preventDefault();
     if (mobileMenuOpen) closeMenu();
+    if (id === "about") {
+      navigate("/about");
+      return;
+    }
     if (location.pathname !== "/") {
       navigate({ pathname: "/", hash: `#${id}` });
       return;
@@ -160,11 +158,20 @@ export default function Header({ activeSection }) {
   };
 
   const renderNavItem = (item, mobile = false) => {
-    const isActive = activeSection === item.id;
+    const isActive = item.id === "about" ? location.pathname === "/about" : activeSection === item.id;
+    if (item.external) {
+      const Icon = item.Icon;
+      return (
+        <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer" className={`nav-link${mobile ? " mobile-nav-link" : ""}`}>
+          {mobile && Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
+          <span>{item.label}</span>
+        </a>
+      );
+    }
     return (
       <a
         key={item.id}
-        href={`#${item.id}`}
+        href={item.route || `${location.pathname === "/" ? "" : "/"}#${item.id}`}
         onClick={(event) => handleNavClick(event, item.id)}
         aria-current={isActive ? "location" : undefined}
         className={`nav-link${mobile ? " mobile-nav-link" : ""}${isActive ? " is-active" : ""}`}
@@ -207,23 +214,15 @@ export default function Header({ activeSection }) {
           </nav>
 
           <div className="header-actions flex items-center gap-3 md:ml-2">
-            <a href={cvPath} target="_blank" rel="noreferrer" className="header-cv-link mobile-header-cv" aria-label="View my CV">
-              <Eye size={16} aria-hidden="true" />
-              <span>View CV</span>
-            </a>
             <ThemeToggle />
-            <a href={cvPath} target="_blank" rel="noreferrer" className="header-cv-link header-top-cv">
-              <Eye size={16} aria-hidden="true" />
-              <span>View my CV</span>
-            </a>
             <a
-              href="#contact"
+              href={location.pathname === "/" ? "#contact" : "/#contact"}
               onClick={(event) => handleNavClick(event, "contact")}
               className="header-contact"
-              aria-label="Get in Touch"
+              aria-label="Contact"
             >
               <Mail className="contact-phone-icon" size={17} aria-hidden="true" />
-              <span>Get in Touch</span>
+              <span>Contact</span>
             </a>
             <button
               ref={menuButtonRef}
@@ -248,30 +247,25 @@ export default function Header({ activeSection }) {
         >
           <nav className="mobile-navigation-links" aria-label="Mobile navigation">
             {navItems.map((item) => renderNavItem(item, true))}
-            <a href="#contact" onClick={(event) => handleNavClick(event, "contact")} className="mobile-nav-link mobile-contact-link">
-              Get in Touch
-            </a>
+            {renderNavItem({ id: "contact", label: "Contact" }, true)}
           </nav>
-          <div className="mobile-navigation-actions">
-            <a href={cvPath} target="_blank" rel="noreferrer" className="header-cv-link mobile-download-link">
-              <Download size={17} aria-hidden="true" />
-              <span>View my CV</span>
-            </a>
-          </div>
         </div>
       </header>
       <div className="mobile-theme-toggle"><ThemeToggle /></div>
       <nav className={`mobile-bottom-nav${mobileNavHidden ? " is-hidden" : ""}`} aria-label="Mobile section navigation" aria-hidden={mobileNavHidden} inert={mobileNavHidden}>
-        {mobileNavItems.map(({ id, label, Icon }) => {
-          const isActive = activeSection === id;
+        {mobileNavItems.map(({ id, label, Icon, href, external }) => {
+          const isActive = id === "about" ? location.pathname === "/about" : activeSection === id;
+          const destination = href || (id === "about" ? "/about" : `#${id}`);
           return <a
             key={id}
-            href={`#${id}`}
-            onClick={event => handleNavClick(event, id)}
+            href={destination}
+            onClick={external ? undefined : event => handleNavClick(event, id)}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
             aria-current={isActive ? "location" : undefined}
             className={`mobile-bottom-nav-item${isActive ? " is-active" : ""}`}
           >
-            <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+            {Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
             <span>{label}</span>
           </a>;
         })}

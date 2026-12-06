@@ -3,7 +3,20 @@ import { experienceData } from "../../data/experience";
 import "./ExperienceSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
-export default function ExperienceSection() {
+const periodStart = (period) => Date.parse(period.split(/\s[—–-]\s/)[0]) || 0;
+const periodEnd = (period) => {
+  const parts = period.split(/\s[—–-]\s/);
+  return parts.length > 1 ? Date.parse(parts[1]) || periodStart(period) : periodStart(period);
+};
+
+const chronologicalExperience = [...experienceData].sort((a, b) => {
+  const aCurrent = a.period.includes("Present");
+  const bCurrent = b.period.includes("Present");
+  if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;
+  return aCurrent ? periodStart(b.period) - periodStart(a.period) : periodEnd(b.period) - periodEnd(a.period);
+});
+
+export default function ExperienceSection({ eyebrow = "04 — EXPERIENCE", title = "Experience" }) {
   const sectionRef = useRef(null);
   const listRef = useRef(null);
   useScrollReveal(sectionRef);
@@ -64,8 +77,8 @@ export default function ExperienceSection() {
     >
       <div className="experience-editorial-inner">
         <header className="experience-editorial-header">
-          <p className="experience-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>04 — EXPERIENCE</p>
-          <h2 id="experience-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Experience</h2>
+          <p className="experience-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>{eyebrow}</p>
+          <h2 id="experience-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>{title}</h2>
           <p className="experience-editorial-intro" data-scroll-reveal style={{ "--reveal-delay": "140ms" }}>
             Building, collaborating and contributing across digital products and creative teams.
           </p>
@@ -77,7 +90,7 @@ export default function ExperienceSection() {
             className="experience-timeline-progress"
             aria-hidden="true"
           />
-          {experienceData.map((item, index) => (
+          {chronologicalExperience.map((item, index) => (
             <article
               className={`experience-entry${index === 0 ? " is-featured" : ""}`}
               key={`${item.company}-${item.role}`}

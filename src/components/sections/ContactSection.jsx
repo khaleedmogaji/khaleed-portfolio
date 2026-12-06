@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ArrowUpRight, Check, CircleCheck, Copy, LoaderCircle, Send } from "lucide-react";
+import { Check, CircleCheck, Copy, Download, LoaderCircle, Send } from "lucide-react";
 import "./ContactSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
@@ -15,7 +15,7 @@ export default function ContactSection() {
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
   const feedbackMessage = status === "error" && !import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
-    ? "Your message couldn't be sent right now. Please try again, or email me directly using the address on the left."
+    ? "Your message couldn't be sent right now. Please try again, or email me directly using the address beside the form."
     : feedback;
 
   const copyEmail = async () => {
@@ -108,36 +108,14 @@ export default function ContactSection() {
     <section id="contact" ref={sectionRef} className="contact-editorial-section" aria-labelledby="contact-title">
       <div className="contact-editorial-inner">
         <header className="contact-editorial-header">
-          <p className="contact-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>05 — CONTACT</p>
-          <h2 id="contact-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Have a product worth thinking about?</h2>
+          <p className="contact-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>03 — CONTACT</p>
+          <h2 id="contact-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Have a project or opportunity in mind?</h2>
           <p data-scroll-reveal style={{ "--reveal-delay": "140ms" }}>
             Whether you're building an early-stage venture, refining a digital product, or looking for a Product Designer who understands the intersection of design and technology, let's talk.
           </p>
         </header>
 
         <div className="contact-editorial-columns">
-          <aside className="contact-details" aria-labelledby="contact-details-title" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>
-            <h3 id="contact-details-title">Connect with me</h3>
-            <a
-              className="contact-link contact-linkedin"
-              href="https://www.linkedin.com/in/khalid-mogaji-880985213"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-
-            <div className="contact-email-block">
-              <p>Prefer direct email?</p>
-              <a className="contact-email-address" href={`mailto:${emailAddress}`}>{emailAddress}</a>
-              <button className="contact-copy-button" type="button" onClick={copyEmail}>
-                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                {copied ? "Email copied" : "Copy email"}
-              </button>
-            </div>
-
-          </aside>
-
           <div className="contact-form-column" data-scroll-reveal style={{ "--reveal-delay": "100ms" }}>
             <h3>Send me a message</h3>
             {status === "success" ? (
@@ -174,6 +152,20 @@ export default function ContactSection() {
               </form>
             )}
           </div>
+
+          <aside className="contact-details" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>
+            <div className="contact-email-block">
+              <p>Prefer direct email?</p>
+              <a className="contact-email-address" href={`mailto:${emailAddress}`}>{emailAddress}</a>
+              <button className="contact-copy-button" type="button" onClick={copyEmail}>
+                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                {copied ? "Email copied" : "Copy email"}
+              </button>
+            </div>
+            <a className="contact-cv-button" href="/Khaleed_Mogaji_Product_Designer_CV.pdf" download>
+              Download my CV <Download size={16} aria-hidden="true" />
+            </a>
+          </aside>
         </div>
       </div>
     </section>

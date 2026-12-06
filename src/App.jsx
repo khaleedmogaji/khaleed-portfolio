@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import HomePage from "./pages/HomePage";
+import AboutMePage from "./pages/AboutMePage";
 import TruditCaseStudy from "./pages/TruditCaseStudy";
 import LasuCaseStudy from "./pages/LasuCaseStudy";
 import CampusNavigatorCaseStudy from "./pages/CampusNavigatorCaseStudy";
@@ -31,6 +32,7 @@ export default function App() {
       <CaseStudyEntryScrollReset />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutMePage />} />
         <Route element={<ProjectCaseStudyShell />}>
           <Route path="/work/trudit" element={<TruditCaseStudy />} />
           <Route path="/work/lasu-campus-navigator" element={<LasuCaseStudy />} />

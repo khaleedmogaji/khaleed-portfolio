@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import "./SelectedWork.css";
 
 const projects = [
@@ -8,7 +8,8 @@ const projects = [
     title: "Trudit",
     year: "2026 — PRESENT",
     category: "Product Design / Recruitment & Professional Networking",
-    description: "Rethinking recruitment and professional networking through trust and referrals.",
+    role: "Co-founder & Sole Product Designer",
+    description: "A recruitment and professional networking platform designed to make hiring more trustworthy through professional referrals, professional credibility and applicant screening.",
     image: "/trudit-account-type-selection.png",
     imageAlt: "Trudit onboarding screen for choosing an individual or business account",
     imageWidth: 1440,
@@ -19,7 +20,8 @@ const projects = [
     title: "LASU Campus Navigator",
     year: "2024 — 2026",
     category: "Product Design / Web Application",
-    description: "Making campus navigation easier for students and visitors.",
+    role: "Final-year project · Product design & development",
+    description: "A web-based campus navigation system designed to help students and visitors find locations and navigate Lagos State University.",
     image: "/lasu-campus-navigator-home.png",
     imageAlt: "LASU Navigator homepage with campus wayfinding and building search",
     imageWidth: 899,
@@ -30,26 +32,21 @@ const projects = [
     title: "Accountable Hour Series",
     year: "2025 — 2026",
     category: "Digital Experience / Collaboration",
-    description: "Connecting young professionals and students with mentorship and industry insights.",
-    image: "/accountable-hour/selected-work-home.webp",
+    role: "UI/UX Designer · one of three designers",
+    description: "A professional development initiative connecting students and early-career professionals with practical learning, mentorship, industry insight and opportunities to connect.",
+    image: "/accountable-hour/selected-work-home.png",
     imageAlt: "The Accountable Hour Series homepage design with mentor and event sections",
-    imageWidth: 800,
-    imageHeight: 3484,
+    imageWidth: 1928,
+    imageHeight: 1171,
     href: "/work/accountable-hour",
     imageStyle: "long",
   },
 ];
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
 function ProjectPanel({ project, index, count, panelRef }) {
   return (
-    <li
-      className={`selected-work-panel${project.imageStyle ? ` is-${project.imageStyle}` : ""}`}
-      style={{ "--panel-index": index, "--panel-offset": `${index * 12}px`, "--mobile-panel-offset": `${index * 8}px` }}
-      ref={panelRef}
-    >
-      <article className="selected-work-card">
+    <li className={`selected-work-panel${project.imageStyle ? ` is-${project.imageStyle}` : ""}`} ref={panelRef}>
+      <Link className="selected-work-card" to={project.href} aria-label={`View ${project.title} case study`}>
         <div className="selected-work-card-copy">
           <div className="selected-work-card-meta">
             <span>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
@@ -57,18 +54,12 @@ function ProjectPanel({ project, index, count, panelRef }) {
           </div>
           <p className="selected-work-category">{project.category}</p>
           <h3>{project.title}</h3>
+          <p className="selected-work-role"><span>Role</span>{project.role}</p>
           <p className="selected-work-description">{project.description}</p>
-          <Link className="selected-work-link" to={project.href}>
-            View case study <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          <span className="selected-work-link">View Case Study <ArrowUpRight size={17} aria-hidden="true" /></span>
         </div>
 
-        <Link
-          className="selected-work-visual"
-          to={project.href}
-          aria-label={`View ${project.title} case study`}
-          tabIndex={-1}
-        >
+        <div className="selected-work-visual" aria-hidden="true">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -77,11 +68,9 @@ function ProjectPanel({ project, index, count, panelRef }) {
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}
           />
-          <span className="selected-work-visual-index" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </Link>
-      </article>
+          <span className="selected-work-visual-index">{String(index + 1).padStart(2, "0")}</span>
+        </div>
+      </Link>
     </li>
   );
 }
@@ -91,65 +80,25 @@ export default function WorkSection() {
   const introRef = useRef(null);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktopQuery = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
-    const mobileStackQuery = window.matchMedia("(max-width: 767px), (pointer: coarse)");
     const visiblePanels = panelsRef.current.filter(Boolean);
     const revealTargets = [introRef.current, ...visiblePanels].filter(Boolean);
-    let revealObserver;
-    if ("IntersectionObserver" in window) {
-      revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      }), { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-      revealTargets.forEach(target => revealObserver.observe(target));
-    } else {
+    if (!("IntersectionObserver" in window)) {
       revealTargets.forEach(target => target.classList.add("is-visible"));
+      return undefined;
     }
 
-    const updateStack = () => {
-      if ((!desktopQuery.matches && !mobileStackQuery.matches) || motionQuery.matches) {
-        visiblePanels.forEach(panel => {
-          panel.style.removeProperty("--recede-scale");
-          panel.style.removeProperty("--recede-y");
-        });
-        return;
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       }
-
-      const viewportHeight = window.innerHeight;
-      const isMobileStack = mobileStackQuery.matches;
-      const panelTops = visiblePanels.map(panel => panel.getBoundingClientRect().top);
-      visiblePanels.forEach((panel, index) => {
-        const incomingTop = panelTops[index + 1];
-        if (incomingTop === undefined) return;
-        const stickyTop = isMobileStack ? 72 + (index + 1) * 8 : 82 + (index + 1) * 12;
-        const progress = clamp((viewportHeight - incomingTop) / (viewportHeight - stickyTop), 0, 1);
-        panel.style.setProperty("--recede-scale", String(1 - progress * (isMobileStack ? 0.015 : 0.03)));
-        panel.style.setProperty("--recede-y", `${progress * (isMobileStack ? -4 : -8)}px`);
-      });
-    };
-
-    window.addEventListener("scroll", updateStack, { passive: true });
-    window.addEventListener("resize", updateStack, { passive: true });
-    motionQuery.addEventListener?.("change", updateStack);
-    desktopQuery.addEventListener?.("change", updateStack);
-    mobileStackQuery.addEventListener?.("change", updateStack);
-    updateStack();
-
-    return () => {
-      revealObserver?.disconnect();
-      window.removeEventListener("scroll", updateStack);
-      window.removeEventListener("resize", updateStack);
-      motionQuery.removeEventListener?.("change", updateStack);
-      desktopQuery.removeEventListener?.("change", updateStack);
-      mobileStackQuery.removeEventListener?.("change", updateStack);
-    };
+    }), { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    revealTargets.forEach(target => observer.observe(target));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section id="work" className="selected-work-editorial selected-work-pinned" aria-labelledby="selected-work-title">
+    <section id="work" className="selected-work-editorial" aria-labelledby="selected-work-title">
       <div className="selected-work-inner">
         <header className="selected-work-intro" ref={introRef}>
           <span className="selected-work-kicker">A SELECTION OF MY WORK</span>
@@ -159,7 +108,7 @@ export default function WorkSection() {
           </div>
           <div className="selected-work-intro-footer">
             <span>01–{String(projects.length).padStart(2, "0")} PROJECTS</span>
-            <span className="selected-work-scroll-cue">SCROLL TO EXPLORE <ArrowDown size={13} aria-hidden="true" /></span>
+            <span className="selected-work-scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
           </div>
         </header>
 

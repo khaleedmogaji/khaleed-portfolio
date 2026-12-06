@@ -170,3 +170,42 @@
     font-size: 12.5px;
   }
 }
+
+.about-capabilities-block { margin-top: 24px; }
+.about-capabilities-heading,.about-tools-use-heading { margin: 0 0 10px; color: var(--about-text); font: 600 14px/1.4 "DM Sans", system-ui, sans-serif; }
+.about-capabilities-list { margin: 0; padding: 0; list-style: none; }
+.about-capability { padding: 10px 0 11px; border-top: 1px solid var(--about-border); }
+.about-capability h5 { margin: 0 0 3px; color: var(--about-text); font: 600 13px/1.4 "DM Sans", system-ui, sans-serif; }
+.about-capability p { margin: 0; color: var(--about-muted); font: 400 12.5px/1.55 "DM Sans", system-ui, sans-serif; }
+.about-tools-use { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--about-border); }
+.about-tools-use-heading { margin-bottom: 13px; }
+
+.about-page-inner { width: min(100%, 1000px); margin: 0 auto; }
+.about-page-section .about-copy-column h1 { max-width: 780px; margin: 0; color: var(--about-text); font: 400 clamp(48px, 6vw, 68px)/1.04 "DM Serif Display", Georgia, serif; letter-spacing: -.025em; }
+.about-page-section .about-biography { max-width: 76ch; margin-top: 28px; font-size: 16px; line-height: 1.75; }
+.about-page-tools-inner .about-page-section-title { margin: 0; color: var(--about-text); font: 400 clamp(48px, 6vw, 68px)/1.04 "DM Serif Display", Georgia, serif; letter-spacing: -.025em; }
+.about-page-tools-inner .about-tools-column { max-width: none; margin-top: 42px; }
+.about-page-tools-inner .about-capabilities-block { margin-top: 0; }
+.about-page-tools-inner .about-capabilities-heading,.about-page-tools-inner .about-tools-use-heading { margin: 0 0 14px; font: 600 18px/1.4 "DM Sans", system-ui, sans-serif; }
+.about-page-tools-inner .about-capabilities-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 36px; }
+.about-page-tools-inner .about-capability { padding: 15px 0 17px; border-top: 1px solid var(--about-border); border-bottom: 1px solid var(--about-border); }
+.about-page-tools-inner .about-capability + .about-capability { border-top: 0; }
+.about-page-tools-inner .about-capability h4 { margin: 0 0 5px; color: var(--about-text); font: 600 15px/1.45 "DM Sans", system-ui, sans-serif; }
+.about-page-tools-inner .about-capability p { margin: 0; color: var(--about-muted); font: 400 15px/1.65 "DM Sans", system-ui, sans-serif; }
+.about-page-tools-inner .about-tools-use { margin-top: 36px; padding-top: 26px; }
+.about-page-tools-inner .about-tools-use-heading { margin-bottom: 20px; }
+.about-page-tools-inner .about-tools-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px 24px; }
+.about-page-tools-inner .about-tool { min-height: 48px; }
+.about-page-tools-inner .about-tool-icon { flex-basis: 30px; width: 30px; height: 30px; }
+.about-page-tools-inner .about-tool-logo { width: 28px; height: 28px; }
+.about-page-tools-inner .about-tool-name { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .about-page-inner { width: 100%; }
+  .about-page-section .about-copy-column h1,.about-page-tools-inner .about-page-section-title { font-size: clamp(42px, 10vw, 54px); }
+  .about-page-section .about-biography { margin-top: 22px; font-size: 15px; }
+  .about-page-tools-inner .about-tools-column { margin-top: 30px; }
+  .about-page-tools-inner .about-capabilities-list { grid-template-columns: 1fr; }
+  .about-page-tools-inner .about-capability + .about-capability { border-top: 1px solid var(--about-border); }
+  .about-page-tools-inner .about-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

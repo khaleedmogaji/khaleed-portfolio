@@ -3,8 +3,6 @@ import { useLocation } from "react-router-dom";
 import Header from "../components/layout/Header";
 import Hero from "../components/hero/Hero";
 import WorkSection from "../components/sections/WorkSection";
-import AboutAndToolsSection from "../components/sections/AboutAndToolsSection";
-import ExperienceSection from "../components/sections/ExperienceSection";
 import ContactSection from "../components/sections/ContactSection";
 import Footer from "../components/layout/Footer";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -12,12 +10,7 @@ import { useActiveSection } from "../hooks/useActiveSection";
 export default function HomePage() {
   const location = useLocation();
 
-  const sectionIds = [
-    "work",
-    "about",
-    "experience",
-    "contact",
-  ];
+  const sectionIds = ["work", "contact"];
 
   const activeSection = useActiveSection(sectionIds, 200);
 
@@ -46,13 +39,7 @@ export default function HomePage() {
         {/* 3. Selected Work (Trudit, LASU Campus Navigator, Accountable Hour) */}
         <WorkSection />
 
-        {/* 4. About and Tools (CS background, AI note as strength, simple row of logos) */}
-        <AboutAndToolsSection />
-
-        {/* 5. Experience and Education (Clean timeline & degrees) */}
-        <ExperienceSection />
-
-        {/* 6. Contact (Have a product worth thinking about?, email, LinkedIn, GitHub) */}
+        {/* 3. Contact */}
         <ContactSection />
       </main>
 

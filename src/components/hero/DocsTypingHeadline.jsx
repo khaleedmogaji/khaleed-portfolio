@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import "./DocsTypingHeadline.css";
 
-const DESKTOP_LINES = ["I turn problems into", "thoughtful digital", "experiences."];
-const MOBILE_LINES = ["I turn problems", "into thoughtful", "digital experiences."];
+const DESKTOP_LINES = ["A Product Designer."];
+const MOBILE_LINES = DESKTOP_LINES;
 const INTRODUCTION = DESKTOP_LINES.join(" ");
 const INTRO_LENGTH = INTRODUCTION.length;
 
@@ -34,7 +34,6 @@ export default function DocsTypingHeadline() {
   const textRefs = useRef([]);
   const timerRef = useRef(null);
   const positionRef = useRef(0);
-  const correctionDoneRef = useRef(false);
   const [position, setPosition] = useState(() => reducedMotion ? INTRO_LENGTH : 0);
   const [layoutTick, setLayoutTick] = useState(0);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -78,21 +77,6 @@ export default function DocsTypingHeadline() {
     };
     const step = () => {
       const current = positionRef.current;
-      const correctionAt = DESKTOP_LINES[0].length;
-
-      if (!correctionDoneRef.current && current === correctionAt) {
-        correctionDoneRef.current = true;
-        setIsPaused(true);
-        timerRef.current = window.setTimeout(() => {
-          if (disposed) return;
-          positionRef.current = correctionAt - 2;
-          setPosition(correctionAt - 2);
-          setIsPaused(false);
-          schedule(180);
-        }, 520);
-        return;
-      }
-
       if (current >= INTRO_LENGTH) {
         setIsPaused(true);
         return;

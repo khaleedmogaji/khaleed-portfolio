@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
 import "./TruditCaseStudy.css";
 
 const asset = (name) => `/trudit-case-study/${name}`;
 const figureDimensions = {
   "account-type.png": [1440, 1000],
   "home-feed.png": [1440, 2185],
+  "epic-2-job-details.png": [1440, 1520],
+  "epic-2-request-referral.png": [1440, 1520],
+  "job-creation.png": [1440, 3372],
   "identity-verification.png": [1440, 1050],
-  "information-architecture.png": [16800, 6464],
+  "information-architecture.png": [3600, 1385],
   "jobs-desktop.png": [1440, 1360],
   "profile-optional.png": [1440, 1207],
   "profile-required.png": [1440, 1000],
@@ -58,7 +62,7 @@ export default function TruditCaseStudy() {
           <h1>Designing a more trusted way to recruit and connect.</h1>
           <p className="trudit-hero-lede">Trudit connects professionals and hiring teams through referrals, identity verification and reputation—bringing trusted context to recruitment and networking.</p>
           <div className="trudit-meta-grid">
-            <div><span>ROLE</span><b>Co-founder & Product Designer | Sole Product Designer</b></div>
+            <div><span>ROLE</span><b>Co-founder & Sole Product Designer</b></div>
             <div><span>SCOPE</span><b>Product design across five epics · IA, user flows, UX & UI</b></div>
             <div><span>PLATFORM</span><b>Web product · Individual and company experiences</b></div>
             <div><span>STATUS</span><b>Product design / <span className="trudit-meta-nowrap">Pre-launch</span></b></div>
@@ -71,6 +75,7 @@ export default function TruditCaseStudy() {
         <aside className="trudit-toc">
           <span>ON THIS PAGE</span>
           <nav aria-label="Trudit case study sections">{contents.map(([id,label],i)=><a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} className={activeSection===id?"is-active":""}><small>{String(i+1).padStart(2,"0")}</small>{label}</a>)}</nav>
+          <CaseStudyScrollProgress contentSelector=".trudit-case-study" />
         </aside>
         <div className="trudit-story">
           <section id="context" className="trudit-story-section story-intro">
@@ -92,9 +97,17 @@ export default function TruditCaseStudy() {
 
           <section id="role" className="trudit-story-section trudit-role-section">
             <p className="trudit-eyebrow">03 / MY CONTRIBUTION</p>
-            <h2>Sole Product Designer & Co-founder.</h2>
-            <p>I led product design across all five epics, covering information architecture, user flows, product logic, UX and high-fidelity UI.</p>
-            <p>I worked closely with the co-founders to translate product requirements into connected experiences for individuals, professionals and companies.</p>
+            <h2>Sole Product Designer & <span className="trudit-nowrap">Co-founder</span>.</h2>
+            <p>I owned product design across all five epics as Trudit's co-founder and sole Product Designer. I created the information architecture and user flows for all five epics, then translated the PRD into high-fidelity Figma designs for individual and company experiences.</p>
+            <ol className="trudit-design-process" aria-label="My design process">
+              <li><span>01</span><div><h3>Understand the PRD</h3><p>Read the product requirements and clarify open questions.</p></div></li>
+              <li><span>02</span><div><h3>Align on requirements</h3><p>Discuss requirements with the Product Manager and co-founders.</p></div></li>
+              <li><span>03</span><div><h3>Structure the product</h3><p>Create the information architecture across all five epics.</p></div></li>
+              <li><span>04</span><div><h3>Map the journeys</h3><p>Develop user flows for the five epics.</p></div></li>
+              <li><span>05</span><div><h3>Design the interface</h3><p>Translate requirements and flows into high-fidelity UI in Figma.</p></div></li>
+              <li><span>06</span><div><h3>Hand off to development</h3><p>Share the designs and explain the intended flows and interactions.</p></div></li>
+            </ol>
+            <p>The MVP is moving quickly, so developer feedback and design iteration have been limited so far.</p>
           </section>
 
           <section id="scope" className="trudit-story-section trudit-scope-section">
@@ -114,23 +127,16 @@ export default function TruditCaseStudy() {
             <p className="trudit-eyebrow">05 / STRUCTURE & FLOWS</p>
             <h2>Make a broad product legible.</h2>
             <p>I structured the information architecture around individual and company experiences, connecting their unique journeys while keeping shared product interactions consistent.</p>
-            <Figure src="information-architecture.png" previewSrc="information-architecture.webp" alt="Trudit information architecture showing individual and company product areas" caption="Information architecture · individual and company product areas" className="trudit-diagram-figure" />
-            <Figure src="user-flow-1.png" alt="Trudit user flow diagram supplied as a FigJam export" caption="User flow · supplied project flow export" className="trudit-diagram-figure" />
+            <Figure src="information-architecture.png" previewSrc="information-architecture.webp" alt="Trudit information architecture showing individual and company product areas" caption="Information architecture I created for Trudit's individual and company areas. Scroll horizontally to inspect; select to open full size." className="trudit-diagram-figure" />
+            <p>I created the information architecture and user flows for all five epics. The architecture shows how the individual and company areas connect; the flows map the task-level journeys within that structure.</p>
+            <Figure src="user-flow-1.png" alt="Trudit user flow diagram showing job details, referral requests, application, job creation and other product journeys" caption="User flows I created across recruitment, referrals and connected product journeys. Scroll horizontally to inspect; select to open full size." className="trudit-diagram-figure" />
           </section>
 
           <section id="onboarding" className="trudit-story-section">
             <p className="trudit-eyebrow">06 / ONBOARDING</p>
             <h2>Reduce friction without lowering the trust bar.</h2>
-            <p>I designed onboarding so people can register by email and enter Trudit with restricted access before completing every profile detail or verification step.</p>
-            <p>Profile setup is optional during initial onboarding, and both identity document and liveness verification can be deferred.</p>
-            <p>Users cannot like, comment or apply for jobs until both checks are complete; completing both lifts those restrictions. This progressive approach reduces registration pressure while preserving Trudit’s verification requirements.</p>
-            <ol className="trudit-onboarding-steps" aria-label="Trudit onboarding and verification stages">
-              <li><span>01</span><div><h3>Email registration</h3><p>Create an account and enter with restricted access.</p></div></li>
-              <li><span>02</span><div><h3>Progressive profile setup</h3><p>Optional at registration; return to complete it later.</p><small>OPTIONAL AT REGISTRATION</small></div></li>
-              <li><span>03</span><div><h3>Deferred verification</h3><p>ID document and liveness checks can both wait.</p><small>BOTH CHECKS ARE REQUIRED FOR FULL ACCESS</small></div></li>
-              <li><span>04</span><div><h3>Restricted access</h3><p>Likes, comments and job applications stay locked until both checks are complete.</p></div></li>
-              <li><span>05</span><div><h3>Full access</h3><p>Complete both checks to lift the restrictions.</p></div></li>
-            </ol>
+            <p>The Product Manager specified ID verification and liveness checks in the PRD to help prevent bot activity and establish user authenticity. My design contribution was deciding how those requirements would shape onboarding.</p>
+            <p>People can register by email, defer profile setup, and complete ID and liveness checks later. Until both checks are complete, access is restricted: users cannot like, comment or apply for jobs. Completing both checks unlocks those interactions. This balances lower friction at registration with verification for important product actions.</p>
             <div className="trudit-onboarding-grid">
               <Figure src="account-type.png" alt="Choose an individual or business Trudit account" caption="01 · Choose an account type" />
               <Figure src="identity-verification.png" alt="Trudit identity verification options, not started" caption="02 · Verification can be completed now or later where permitted" />
@@ -142,8 +148,12 @@ export default function TruditCaseStudy() {
           <section id="jobs" className="trudit-story-section">
             <p className="trudit-eyebrow">07 / RECRUITMENT</p>
             <h2>Bring opportunity and referrals closer.</h2>
-            <p>The jobs experience brings role discovery, search and filters together. Job listings connect applications to Trudit’s referral-led recruitment direction.</p>
-            <Figure src="jobs-desktop.png" alt="Trudit jobs page with search, filters, job listings and saved-job controls" caption="Jobs · search, filters and opportunity listings" className="trudit-wide-figure" />
+            <p>The recruitment experience connects job discovery and job details to the referral-led application path. The job detail screen presents the role and company information, then lets a candidate request a referral before continuing.</p>
+            <Figure src="jobs-desktop.png" alt="Trudit jobs page with search, filters, job listings and saved-job controls" caption="Job discovery · search, filters and opportunity listings" className="trudit-wide-figure" />
+            <Figure src="epic-2-job-details.png" alt="Trudit Product Designer job details page with a request-referral-to-apply action" caption="Epic 2 · Job details and the referral-required application entry point." className="trudit-wide-figure" />
+            <h3 className="trudit-subheading">Company job creation</h3>
+            <p>On the company side, the job creation form captures the listing, an optional maximum applicant limit and custom applicant questions. Submitted listings go to the Trudit team for manual review and verification before they become visible; verification is not automatic. When the applicant limit is reached, the system stops accepting applications.</p>
+            <Figure src="job-creation.png" alt="Trudit company job creation form with job details, applicant limit, custom questions and visibility settings" caption="Company experience · create a listing, set an applicant limit and add custom questions." className="trudit-wide-figure trudit-job-creation-figure" />
           </section>
 
           <section id="network" className="trudit-story-section">
@@ -156,14 +166,20 @@ export default function TruditCaseStudy() {
           <section id="reputation" className="trudit-story-section">
             <p className="trudit-eyebrow">09 / REPUTATION & REFERRALS</p>
             <h2>Make credibility understandable.</h2>
-            <p>The interface connects experience levels, referral badges and multipliers to referral limits, making credibility and progress easier to understand.</p>
-            <Figure src="reputation.png" alt="Trudit reputation screen showing star levels, badge multipliers and referral progress" caption="Reputation · level, badge multiplier and referral progress" className="trudit-wide-figure" />
+            <p>The PRD specified the referral rule: star level multiplied by badge multiplier determines a professional's referral capacity. I translated that rule into an interface that shows the current level, badge, daily limit and progress toward the next badge.</p>
+            <p>For applicants, I designed the referral journey from a job: request a referral, choose a professional and wait for their response. The application can continue only after the referral is accepted. The applicant then receives a notification and returns to continue the application; acceptance does not submit it automatically. If declined or unanswered, they can try another referrer or choose another job. The interface makes each step and the pending decision clear.</p>
+            <ol className="trudit-referral-steps" aria-label="Referral request journey">
+              <li>Find a job</li><li>Request a referral</li><li>Select a professional</li><li>Wait for the response</li><li>Receive a notification if accepted</li><li>Return to continue the application</li>
+            </ol>
+            <p>If the request is declined or receives no response, the applicant can select another referrer or apply for a different job.</p>
+            <Figure src="epic-2-request-referral.png" alt="Trudit request referral dialog listing verified professionals and their roles, reputation and availability" caption="Epic 2 · Choose a verified professional to refer you for the role." className="trudit-wide-figure" />
+            <Figure src="reputation.png" alt="Trudit reputation screen showing star levels, badge multipliers and referral progress" caption="Reputation · star levels, badge multipliers and referral progress." className="trudit-wide-figure" />
           </section>
 
           <section id="reflection" className="trudit-story-section trudit-reflection">
             <p className="trudit-eyebrow">10 / REFLECTION</p>
             <h2>Trust is a product decision at every step.</h2>
-            <p>Designing Trudit taught me to make trust signals clear and connect verification to meaningful product actions. Progressive onboarding balances access with the platform’s requirements for trust.</p>
+            <p>Looking back, I would have valued having other Product Designers involved in the process. Being the sole Product Designer meant owning the design work across all five epics. While this gave me end-to-end ownership, having other designers to exchange ideas with, challenge assumptions and explore alternative solutions could have brought different perspectives and strengthened the design decisions.</p>
             <p>Trudit remains pre-launch, so this case study documents product design decisions and interface work rather than measured outcomes.</p>
             <Link to="/#work" className="trudit-return-link">Back to Selected Work <ArrowUpRight size={16}/></Link>
           </section>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
 import "./CampusNavigatorCaseStudy.css";
 
 const liveUrl = "https://lasu-campus-navigator.vercel.app";
@@ -54,6 +55,7 @@ export default function CampusNavigatorCaseStudy() {
           <nav aria-label="Campus Navigator case study sections">
             {[["problem","The problem"],["approach","My approach"],["capabilities","Key features"],["learning","What I learned"]].map(([id,label],index)=><a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} className={activeSection===id?"is-active":""}><small>0{index+1}</small>{label}</a>)}
           </nav>
+          <CaseStudyScrollProgress contentSelector=".campus-case" />
         </aside>
         <div className="campus-case-sections">
           <section id="problem" className="campus-story">

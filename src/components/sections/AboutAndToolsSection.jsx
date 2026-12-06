@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import {
   FigmaIcon,
   FigJamIcon,
+  CanvaIcon,
   ClaudeIcon,
   ChatGPTIcon,
   CodexIcon,
@@ -14,26 +15,35 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 const tools = [
   { name: "Figma", icon: FigmaIcon },
   { name: "FigJam", icon: FigJamIcon },
+  { name: "Canva", icon: CanvaIcon },
   { name: "Claude", icon: ClaudeIcon },
   { name: "ChatGPT", icon: ChatGPTIcon, darkContrast: true },
-  { name: "Google Gemini", icon: GeminiIcon },
-  { name: "Visual Studio Code", icon: VSCodeIcon },
+  { name: "Gemini", icon: GeminiIcon },
   { name: "Codex", icon: CodexIcon, color: true },
+  { name: "VS Code", icon: VSCodeIcon },
 ];
 
-export default function AboutAndToolsSection() {
+const capabilities = [
+  ["Product structure", "Information architecture, user flows and organising complex product experiences."],
+  ["UI design", "Wireframing and designing high-fidelity interfaces for web and mobile products."],
+  ["Prototyping & interaction", "Creating interactive prototypes to communicate user journeys and interface behaviour."],
+  ["Design systems & components", "Creating and organising reusable Figma components and maintaining consistent interface patterns."],
+  ["AI-assisted design", "Using AI tools to explore ideas, refine UX copy, explore design directions and accelerate prototyping."],
+];
+
+export function AboutBiographySection() {
   const sectionRef = useRef(null);
   useScrollReveal(sectionRef);
 
   return (
-    <section id="about" ref={sectionRef} className="about-tools-section" aria-labelledby="about-title">
-      <div className="about-tools-inner">
+    <section id="about" ref={sectionRef} className="about-tools-section about-page-section" aria-labelledby="about-title">
+      <div className="about-page-inner">
         <div className="about-copy-column">
-          <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>ABOUT ME</p>
-          <h2 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology.</h2>
+          <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>01 — ABOUT ME</p>
+          <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology.</h1>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-              I’m a Product Designer with a Computer Science degree from Lagos State University (LASU). Studying Computer Science has shaped how I approach design, helping me look beyond visual interfaces to understand how products work, how people interact with them, and how design decisions shape real-world experiences.
+              I'm a Product Designer with a Computer Science degree from Lagos State University (LASU). Studying Computer Science has shaped how I approach design, helping me look beyond visual interfaces to understand how products work, how people interact with them, and how design decisions shape real-world experiences.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "190ms" }}>
               I enjoy working at the intersection of design and technology, exploring ideas and translating them into thoughtful, intuitive digital experiences.
@@ -43,24 +53,53 @@ export default function AboutAndToolsSection() {
             </p>
           </div>
         </div>
-
-        <aside className="about-tools-column" aria-labelledby="tools-title">
-          <h3 id="tools-title" data-scroll-reveal style={{ "--reveal-delay": "320ms" }}>Tools I use daily</h3>
-          <p className="about-tools-intro" data-scroll-reveal style={{ "--reveal-delay": "380ms" }}>
-            A combination of design software, AI assistants and development tools.
-          </p>
-          <ul className="about-tools-grid">
-            {tools.map(({ name, icon: Icon, darkContrast }, index) => (
-              <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${430 + index * 50}ms` }}>
-                <span className={`about-tool-icon${darkContrast ? " is-dark-contrast" : ""}`}>
-                  <Icon className="about-tool-logo" />
-                </span>
-                <span className="about-tool-name">{name}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
       </div>
     </section>
   );
+}
+
+export function ToolsCapabilitiesSection() {
+  const sectionRef = useRef(null);
+  useScrollReveal(sectionRef);
+
+  return (
+    <section id="tools" ref={sectionRef} className="about-tools-section about-page-tools-section" aria-labelledby="tools-title">
+      <div className="about-page-inner about-page-tools-inner">
+        <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>03 — DESIGN PRACTICE</p>
+        <h2 id="tools-title" className="about-page-section-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Tools &amp; capabilities</h2>
+
+        <div className="about-tools-column">
+          <div className="about-capabilities-block" aria-labelledby="capabilities-title">
+            <h3 id="capabilities-title" className="about-capabilities-heading">Design capabilities</h3>
+            <ul className="about-capabilities-list">
+              {capabilities.map(([name, description], index) => (
+                <li className="about-capability" key={name} data-scroll-reveal style={{ "--reveal-delay": `${120 + index * 45}ms` }}>
+                  <h4>{name}</h4>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="about-tools-use" aria-labelledby="tools-use-title">
+            <h3 id="tools-use-title" className="about-tools-use-heading">Tools I use</h3>
+            <ul className="about-tools-grid">
+              {tools.map(({ name, icon: Icon, darkContrast }, index) => (
+                <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${360 + index * 35}ms` }}>
+                  <span className={`about-tool-icon${darkContrast ? " is-dark-contrast" : ""}`}>
+                    <Icon className="about-tool-logo" />
+                  </span>
+                  <span className="about-tool-name">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function AboutAndToolsSection() {
+  return <><AboutBiographySection /><ToolsCapabilitiesSection /></>;
 }

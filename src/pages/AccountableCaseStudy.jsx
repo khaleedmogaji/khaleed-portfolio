@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
 import "./AccountableCaseStudy.css";
 
 const contents = [
@@ -120,6 +121,7 @@ export default function AccountableCaseStudy() {
           <nav aria-label="Accountable Hour Series case study sections">
             {contents.map(([id, label], i) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} className={activeSection === id ? "is-active" : ""}><small>{String(i + 1).padStart(2, "0")}</small>{label}</a>)}
           </nav>
+          <CaseStudyScrollProgress contentSelector=".ahs-case-study" />
         </aside>
 
         <div className="ahs-story">
