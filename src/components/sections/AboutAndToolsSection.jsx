@@ -2,7 +2,6 @@ import React, { useRef } from "react";
 import {
   FigmaIcon,
   FigJamIcon,
-  CanvaIcon,
   ClaudeIcon,
   ChatGPTIcon,
   CodexIcon,
@@ -15,7 +14,6 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 const tools = [
   { name: "Figma", icon: FigmaIcon },
   { name: "FigJam", icon: FigJamIcon },
-  { name: "Canva", icon: CanvaIcon },
   { name: "Claude", icon: ClaudeIcon },
   { name: "ChatGPT", icon: ChatGPTIcon, darkContrast: true },
   { name: "Gemini", icon: GeminiIcon },
