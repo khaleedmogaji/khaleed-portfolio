@@ -19,6 +19,7 @@ const tools = [
   { name: "Gemini", icon: GeminiIcon },
   { name: "Codex", icon: CodexIcon, color: true },
   { name: "VS Code", icon: VSCodeIcon },
+  { name: "Notion", src: "/notion-logo.svg", darkContrast: true },
 ];
 
 const capabilities = [
@@ -84,10 +85,10 @@ export function ToolsCapabilitiesSection() {
           <div className="about-tools-use" aria-labelledby="tools-use-title">
             <h3 id="tools-use-title" className="about-tools-use-heading">Tools I use</h3>
             <ul className="about-tools-grid">
-              {tools.map(({ name, icon: Icon, darkContrast }, index) => (
+              {tools.map(({ name, icon: Icon, src, darkContrast }, index) => (
                 <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${480 + index * 35}ms` }}>
                   <span className={`about-tool-icon${darkContrast ? " is-dark-contrast" : ""}`}>
-                    <Icon className="about-tool-logo" />
+                    {src ? <img className="about-tool-logo" src={src} alt="" loading="lazy" /> : <Icon className="about-tool-logo" />}
                   </span>
                   <span className="about-tool-name">{name}</span>
                 </li>
