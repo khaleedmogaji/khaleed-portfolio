@@ -515,6 +515,8 @@ html.js-ready .stagger-item.is-visible {
 .nav-link.is-active {
   color: var(--color-text);
 }
+.linkedin-external-icon { flex: 0 0 auto; margin-left: 2px; transition: transform 160ms ease; }
+.header-desktop-nav .nav-link:hover .linkedin-external-icon { transform: translate(1px,-1px); }
 .nav-link.is-active { color:var(--color-active-nav-text);background-color:var(--color-active-nav-bg);border-radius:2px;box-shadow:0 0 0 4px var(--color-active-nav-bg); }
 
 .nav-link::after {
@@ -634,6 +636,7 @@ html.js-ready .stagger-item.is-visible {
 }
 @media(prefers-reduced-motion:reduce) {
   .site-header,.mobile-navigation-panel,.header-menu-toggle,.theme-switch,.mobile-bottom-nav,.mobile-bottom-nav-item { transition:none!important; }
+  .linkedin-external-icon { transition:none!important; }
   .nav-link::after { transition:none!important; }
 }
 

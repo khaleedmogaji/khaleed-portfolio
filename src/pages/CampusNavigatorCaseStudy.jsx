@@ -34,7 +34,7 @@ export default function CampusNavigatorCaseStudy() {
         <div className="campus-hero-copy">
           <p className="campus-eyebrow"><span>ACADEMIC PROJECT</span><i/> WEB APPLICATION</p>
           <h1>LASU Campus Navigator</h1>
-          <h2>Making campus navigation easier for students, staff, and visitors.</h2>
+          <h2>Making campus navigation easier for students, staff, and visitors</h2>
           <p className="campus-lede">A web-based campus navigation application designed to help people find locations across Lagos State University through interactive maps, route guidance, and location-based information.</p>
           <div className="campus-meta">
             <div><span>PROJECT TYPE</span><b>Academic Project / Web Application</b></div>
@@ -59,18 +59,18 @@ export default function CampusNavigatorCaseStudy() {
         </aside>
         <div className="campus-case-sections">
           <section id="problem" className="campus-story">
-            <div className="campus-story-copy"><h2>A large campus can be hard to read when it’s new to you.</h2><p>Students and visitors may need to find faculties, departments, lecture halls, administrative offices and other facilities across Lagos State University. When the place is unfamiliar, reaching a destination can depend on asking someone nearby.</p><p>I wanted to make finding a destination around LASU more accessible and straightforward through a digital campus guide.</p></div>
+            <div className="campus-story-copy"><h2>A large campus can be hard to read when it’s new to you</h2><p>Students and visitors may need to find faculties, departments, lecture halls, administrative offices and other facilities across Lagos State University. When the place is unfamiliar, reaching a destination can depend on asking someone nearby.</p><p>I wanted to make finding a destination around LASU more accessible and straightforward through a digital campus guide.</p></div>
           </section>
           <section id="approach" className="campus-story campus-approach">
-            <div className="campus-story-copy"><h2>Begin with the task people came to do.</h2><p>I focused on how someone could search for a place, understand where it is, and get guidance to reach it. That framing helped connect the user need to the product structure: campus locations, search, navigation and useful place information brought together in one application.</p><p>As both designer and developer on this academic project, I carried that problem-solving approach through interface design and implementation.</p></div>
+            <div className="campus-story-copy"><h2>Begin with the task people came to do</h2><p>I focused on how someone could search for a place, understand where it is, and get guidance to reach it. That framing helped connect the user need to the product structure: campus locations, search, navigation and useful place information brought together in one application.</p><p>As both designer and developer on this academic project, I carried that problem-solving approach through interface design and implementation.</p></div>
           </section>
           <section id="capabilities" className="campus-capabilities">
-            <div className="campus-capabilities-heading"><h2>Designed around finding your way.</h2><p>The project brings campus discovery and navigation tasks into one web application.</p></div>
+            <div className="campus-capabilities-heading"><h2>Designed around finding your way</h2><p>The project brings campus discovery and navigation tasks into one web application.</p></div>
             <div className="campus-capability-list">{capabilities.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
             <p className="campus-asset-note">The supplied screenshot shows the application homepage. Separate screenshots of the map, route guidance, and assistant were not available for this case study. However, you can explore these features directly through the <a href={liveUrl} target="_blank" rel="noreferrer">live application below</a>.</p>
           </section>
           <section id="learning" className="campus-story campus-learning">
-            <div className="campus-story-copy"><h2>Design and development work best when they stay close to the problem.</h2><p>This project strengthened how I connect product design with implementation: understand the need, think through how people will use the solution, then build an experience that brings those pieces together.</p><p>It reinforced my interest in creating practical digital products that address everyday problems.</p></div>
+            <div className="campus-story-copy"><h2>Design and development work best when they stay close to the problem</h2><p>This project strengthened how I connect product design with implementation: understand the need, think through how people will use the solution, then build an experience that brings those pieces together.</p><p>It reinforced my interest in creating practical digital products that address everyday problems.</p></div>
           </section>
         </div>
       </div>

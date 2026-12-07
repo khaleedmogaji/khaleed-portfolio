@@ -46,7 +46,7 @@ export default function Hero() {
   return <section ref={heroRef} className="portfolio-hero premium-hero">
     <div className="premium-hero-inner">
       <div className="premium-intro">
-        <p className="premium-hero-greeting">Hi, I'm Khaleed.</p>
+        <p className="premium-hero-greeting">Hi, I'm Khaleed</p>
         <DocsTypingHeadline />
         <p className="premium-description">I connect user needs, business goals and technology to create thoughtful digital products.</p>
         <p className="premium-hero-availability">Lagos, Nigeria · Open to opportunities</p>

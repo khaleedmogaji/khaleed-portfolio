@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import "./DocsTypingHeadline.css";
 
-const DESKTOP_LINES = ["A Product Designer."];
+const DESKTOP_LINES = ["A Product Designer"];
 const MOBILE_LINES = DESKTOP_LINES;
 const INTRODUCTION = DESKTOP_LINES.join(" ");
 const INTRO_LENGTH = INTRODUCTION.length;

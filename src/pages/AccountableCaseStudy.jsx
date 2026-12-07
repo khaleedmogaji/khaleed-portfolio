@@ -101,7 +101,7 @@ export default function AccountableCaseStudy() {
       <section id="overview" className="ahs-hero">
         <div className="ahs-hero-copy">
           <p className="ahs-eyebrow">COLLABORATIVE PRODUCT DESIGN · KENPACT</p>
-          <h1>Connecting learning with the world of work.</h1>
+          <h1>Connecting learning with the world of work</h1>
           <p className="ahs-lede">The Accountable Hour Series supports students and young professionals in accounting, finance, business and economics with practical learning, mentorship, industry insight and opportunities to connect.</p>
           <p className="ahs-lede">The website was planned as a central place to understand the initiative, discover programmes and events, explore opportunities and contact the team.</p>
           <div className="ahs-meta-grid" aria-label="Project information">
@@ -134,7 +134,7 @@ export default function AccountableCaseStudy() {
 
           <section id="contribution" className="ahs-section ahs-role-section">
             <p className="ahs-eyebrow">02 / MY ROLE & CONTRIBUTION</p>
-            <h2>Research, planning and two key pages.</h2>
+            <h2>Research, planning and two key pages</h2>
             <p>I worked as one of three UI/UX designers. The work was collaborative, with designers contributing to different pages and parts of the shared website experience.</p>
             <div className="ahs-contribution-list">
               <div><span>01</span><b>UX research</b><p>Designed and conducted an exploratory questionnaire using Google Forms.</p></div>
@@ -145,7 +145,7 @@ export default function AccountableCaseStudy() {
 
           <section id="research" className="ahs-section">
             <p className="ahs-eyebrow">03 / UX RESEARCH</p>
-            <h2>Learning what early-career professionals need.</h2>
+            <h2>Learning what early-career professionals need</h2>
             <p>I used a Google Forms questionnaire to understand the needs, expectations and preferences of students, graduates and early-career professionals in accounting, finance and related fields. It explored professional development, mentorship, prior platform use, mentor discovery, ways to connect, session booking, desired features and communication preferences.</p>
             <p className="ahs-sample-note"><strong>16 respondents</strong><span>Small exploratory survey; these results describe this sample, not the entire target audience.</span></p>
             <div className="ahs-findings" aria-label="Exploratory survey results from 16 respondents">
@@ -187,14 +187,14 @@ export default function AccountableCaseStudy() {
 
           <section id="contact" className="ahs-section">
             <p className="ahs-eyebrow">07 / DESIGNING THE CONTACT PAGE</p>
-            <h2>Offer clear ways to get in touch.</h2>
+            <h2>Offer clear ways to get in touch</h2>
             <p>The Contact page gives visitors two primary routes: Send Message and Book a Call. The form groups the fields needed to make an enquiry, while email, telephone, address and social links provide direct contact context. An expandable Quick Answers section surfaces common information alongside those paths.</p>
             <Figure src="/accountable-hour/case-study/contact-page.png" width={1920} height={2261} alt="Full-page Accountable Hour Series contact page design showing message form, contact details and expandable quick answers" caption="Contact page · enquiry form, direct contact details and Quick Answers" />
           </section>
 
           <section id="decisions" className="ahs-section">
             <p className="ahs-eyebrow">08 / DESIGN DECISIONS</p>
-            <h2>Structure information around what visitors need.</h2>
+            <h2>Structure information around what visitors need</h2>
             <div className="ahs-table-wrap" role="region" aria-label="Design challenges, decisions and rationales" tabIndex="0">
               <table className="ahs-decisions-table">
                 <thead><tr><th>Challenge</th><th>Design decision</th><th>Rationale</th></tr></thead>
@@ -212,7 +212,7 @@ export default function AccountableCaseStudy() {
 
           <section id="reflection" className="ahs-section ahs-reflection">
             <p className="ahs-eyebrow">10 / REFLECTION</p>
-            <h2>Let the journeys inform the interface.</h2>
+            <h2>Let the journeys inform the interface</h2>
             <p>This project reinforced the value of understanding people’s needs before shaping individual screens. The survey gave me a clearer view of expectations around mentorship, discovery and communication, while the user flows helped connect those expectations to broader journeys.</p>
             <p>I also saw how much information hierarchy matters on practical pages such as Events and Contact. Working with two other designers made consistency a shared responsibility: individual page decisions needed to fit the same website and organisation.</p>
           </section>

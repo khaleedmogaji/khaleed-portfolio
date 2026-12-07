@@ -41,7 +41,7 @@ export function AboutBiographySection() {
       <div className="about-page-inner">
         <div className="about-copy-column">
           <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>01 — ABOUT ME</p>
-          <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology.</h1>
+          <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology</h1>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
               I'm a Product Designer with a Computer Science degree from Lagos State University (LASU). Studying Computer Science has shaped how I approach design, helping me look beyond visual interfaces to understand how products work, how people interact with them, and how design decisions shape real-world experiences.

@@ -108,7 +108,7 @@
 .ahs-flow-pan img { width: 100%; height: auto; }
 .ahs-flow-pan:focus-visible { outline: 2px solid var(--ahs-text); outline-offset: 4px; }
 .ahs-ia-figure { max-width: none; margin-top: 28px; }
-.ahs-ia-pan { max-width: 100%; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--ahs-border); background: var(--ahs-surface); -webkit-overflow-scrolling: touch; }
+.ahs-ia-pan { max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: auto; border: 1px solid var(--ahs-border); background: var(--ahs-surface); -webkit-overflow-scrolling: touch; }
 .ahs-ia-pan>a { position: relative; display: block; width: 1500px; max-width: none; overflow: hidden; border: 0; background: var(--ahs-surface); }
 .ahs-ia-pan img { display: block; width: 100%; height: auto; }
 .ahs-ia-pan:focus-visible { outline: 2px solid var(--ahs-text); outline-offset: 4px; }

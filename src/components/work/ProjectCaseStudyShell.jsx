@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -30,7 +30,7 @@ function NavigationCard({ project, direction }) {
   const handleClick = event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    navigate(to, { state: { projectDirection: direction, projectScrollY: window.scrollY } });
+    navigate(to, { state: { projectDirection: direction, projectScrollY: 0 } });
   };
   const content = <>
     {direction < 0 && <ArrowLeft className="project-nav-arrow" size={17} aria-hidden="true"/>}
@@ -65,6 +65,8 @@ export default function ProjectCaseStudyShell() {
   const previousLocation = useRef(location);
   const scrollPositions = useRef(new Map());
   const didMount = useRef(false);
+  const lastBackScrollY = useRef(0);
+  const [backLinkHidden, setBackLinkHidden] = useState(false);
   const index = currentProjectIndex(location.pathname);
   const previousIndex = currentProjectIndex(previousPath.current);
   const routeDirection = index >= 0 && previousIndex >= 0 ? (index >= previousIndex ? 1 : -1) : navigationType === "POP" ? -1 : 1;
@@ -74,14 +76,44 @@ export default function ProjectCaseStudyShell() {
     ? (scrollPositions.current.get(location.key) ?? location.state?.projectScrollY)
     : location.state?.projectScrollY;
 
+  useEffect(() => {
+    lastBackScrollY.current = window.scrollY;
+    setBackLinkHidden(false);
+    let frame = 0;
+
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastBackScrollY.current;
+
+        if (currentY < 100) setBackLinkHidden(false);
+        else if (delta > 5) setBackLinkHidden(true);
+        else if (delta < -5) setBackLinkHidden(false);
+
+        lastBackScrollY.current = currentY;
+        frame = 0;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.pathname]);
+
   useLayoutEffect(() => {
     const previous = previousLocation.current;
     if (previous.pathname !== location.pathname) {
       scrollPositions.current.set(previous.key, window.scrollY);
+      if (navigationType === "PUSH" && location.state?.projectDirection) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
     previousLocation.current = location;
     previousPath.current = location.pathname;
-  }, [location]);
+  }, [location, navigationType]);
 
   useEffect(() => {
     const details = routeDetails[location.pathname] || routeDetails["/work/trudit"];
@@ -109,7 +141,7 @@ export default function ProjectCaseStudyShell() {
     };
   }, [location.pathname, reduceMotion]);
 
-  return <div className="project-case-shell">
+  return <div className={`project-case-shell${backLinkHidden ? " back-link-hidden" : ""}`}>
     <Header activeSection={null}/>
     <div className="case-study-transition-frame">
       <AnimatePresence initial={false} mode="wait" custom={direction}>
@@ -132,7 +164,7 @@ export default function ProjectCaseStudyShell() {
             }
           }}
         >
-          <div className="case-study-topbar">
+          <div className={`case-study-topbar${backLinkHidden ? " is-hidden" : ""}`}>
             <Link className="case-study-back-link" to="/#work" aria-label="Back to selected work">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back</span>

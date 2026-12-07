@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ExternalLink, Layers3, Mail, Menu, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers3, Mail, Menu, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -150,6 +150,7 @@ export default function Header({ activeSection }) {
         <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer" className={`nav-link${mobile ? " mobile-nav-link" : ""}`}>
           {mobile && Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
           <span>{item.label}</span>
+          {!mobile && item.id === "linkedin" && <ArrowUpRight className="linkedin-external-icon" size={14} strokeWidth={1.8} aria-hidden="true" />}
         </a>
       );
     }
