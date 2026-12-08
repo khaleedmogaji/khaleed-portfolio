@@ -188,8 +188,10 @@
 .about-page-tools-inner .about-capabilities-block { margin-top: 0; }
 .about-page-tools-inner .about-capabilities-heading,.about-page-tools-inner .about-tools-use-heading { margin: 0 0 14px; font: 600 18px/1.4 "DM Sans", system-ui, sans-serif; }
 .about-page-tools-inner .about-capabilities-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 36px; }
-.about-page-tools-inner .about-capability { padding: 15px 0 17px; border-top: 1px solid var(--about-border); border-bottom: 1px solid var(--about-border); }
+.about-page-tools-inner .about-capability { display: grid; grid-template-columns: 30px minmax(0,1fr); align-items: start; column-gap: 14px; padding: 15px 0 17px; border-top: 1px solid var(--about-border); border-bottom: 1px solid var(--about-border); }
 .about-page-tools-inner .about-capability + .about-capability { border-top: 0; }
+.about-page-tools-inner .about-capability-number { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border: 1px solid var(--about-border); border-radius: 50%; color: var(--about-muted); background: transparent; font: 500 10px/1 "DM Sans", system-ui, sans-serif; letter-spacing: .02em; }
+.about-page-tools-inner .about-capability-copy { min-width: 0; }
 .about-page-tools-inner .about-capability h4 { margin: 0 0 5px; color: var(--about-text); font: 600 15px/1.45 "DM Sans", system-ui, sans-serif; }
 .about-page-tools-inner .about-capability p { margin: 0; color: var(--about-muted); font: 400 15px/1.65 "DM Sans", system-ui, sans-serif; }
 .about-page-tools-inner .about-tools-use { margin-top: 36px; padding-top: 26px; }

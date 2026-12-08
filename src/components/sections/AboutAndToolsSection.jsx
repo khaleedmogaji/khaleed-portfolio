@@ -71,12 +71,15 @@ export function ToolsCapabilitiesSection() {
 
         <div className="about-tools-column">
           <div className="about-capabilities-block" aria-labelledby="capabilities-title">
-            <h3 id="capabilities-title" className="about-capabilities-heading">Design capabilities</h3>
+            <h3 id="capabilities-title" className="about-capabilities-heading">What I Do</h3>
             <ul className="about-capabilities-list">
               {capabilities.map(([name, description], index) => (
                 <li className="about-capability" key={name} data-scroll-reveal style={{ "--reveal-delay": `${120 + index * 45}ms` }}>
-                  <h4>{name}</h4>
-                  <p>{description}</p>
+                  <span className="about-capability-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="about-capability-copy">
+                    <h4>{name}</h4>
+                    <p>{description}</p>
+                  </div>
                 </li>
               ))}
             </ul>
