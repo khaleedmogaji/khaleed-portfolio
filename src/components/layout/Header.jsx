@@ -209,7 +209,7 @@ export default function Header({ activeSection }) {
               className="header-contact"
             >
               <MessageCircle className="contact-phone-icon" size={17} aria-hidden="true" />
-              <span className="header-contact-desktop-label">Contact</span>
+              <span className="header-contact-desktop-label">Let's Talk</span>
               <span className="header-contact-mobile-label">Let's Talk</span>
             </a>
             <button
