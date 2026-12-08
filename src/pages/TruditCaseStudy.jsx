@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
+import BackToSelectedWork from "../components/work/BackToSelectedWork";
 import "./TruditCaseStudy.css";
 
 const asset = (name) => `/trudit-case-study/${name}`;
@@ -181,7 +181,7 @@ export default function TruditCaseStudy() {
             <h2>Trust is a product decision at every step</h2>
             <p>Looking back, I would have valued having other Product Designers involved in the process. Being the sole Product Designer meant owning the design work across all five epics. While this gave me end-to-end ownership, having other designers to exchange ideas with, challenge assumptions and explore alternative solutions could have brought different perspectives and strengthened the design decisions.</p>
             <p>Trudit remains pre-launch, so this case study documents product design decisions and interface work rather than measured outcomes.</p>
-            <Link to="/#work" className="trudit-return-link">Back to Selected Work <ArrowUpRight size={16}/></Link>
+            <BackToSelectedWork />
           </section>
         </div>
       </div>

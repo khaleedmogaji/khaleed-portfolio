@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Layers3, Mail, Menu, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -139,7 +139,9 @@ export default function Header({ activeSection }) {
     const section = document.getElementById(id);
     if (!section) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 88 : 96;
+    const top = Math.max(0, window.scrollY + section.getBoundingClientRect().top - headerOffset);
+    window.scrollTo({ top, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
   const renderNavItem = (item, mobile = false) => {
@@ -205,10 +207,10 @@ export default function Header({ activeSection }) {
               href={location.pathname === "/" ? "#contact" : "/#contact"}
               onClick={(event) => handleNavClick(event, "contact")}
               className="header-contact"
-              aria-label="Contact"
             >
-              <Mail className="contact-phone-icon" size={17} aria-hidden="true" />
-              <span>Contact</span>
+              <MessageCircle className="contact-phone-icon" size={17} aria-hidden="true" />
+              <span className="header-contact-desktop-label">Contact</span>
+              <span className="header-contact-mobile-label">Let's Talk</span>
             </a>
             <button
               ref={menuButtonRef}

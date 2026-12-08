@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
+import BackToSelectedWork from "../components/work/BackToSelectedWork";
 import "./AccountableCaseStudy.css";
 
 const contents = [
@@ -185,7 +186,7 @@ export default function AccountableCaseStudy() {
             <Figure src="/accountable-hour/case-study/events-page.png" width={1920} height={2302} alt="Full-page Accountable Hour Series events page design showing event categories, calendar, featured event and event listings" caption="Events page · calendar navigation, featured event and structured listings" />
           </section>
 
-          <section id="contact" className="ahs-section">
+          <section id="ahs-contact" className="ahs-section">
             <p className="ahs-eyebrow">07 / DESIGNING THE CONTACT PAGE</p>
             <h2>Offer clear ways to get in touch</h2>
             <p>The Contact page gives visitors two primary routes: Send Message and Book a Call. The form groups the fields needed to make an enquiry, while email, telephone, address and social links provide direct contact context. An expandable Quick Answers section surfaces common information alongside those paths.</p>
@@ -215,6 +216,7 @@ export default function AccountableCaseStudy() {
             <h2>Let the journeys inform the interface</h2>
             <p>This project reinforced the value of understanding people’s needs before shaping individual screens. The survey gave me a clearer view of expectations around mentorship, discovery and communication, while the user flows helped connect those expectations to broader journeys.</p>
             <p>I also saw how much information hierarchy matters on practical pages such as Events and Contact. Working with two other designers made consistency a shared responsibility: individual page decisions needed to fit the same website and organisation.</p>
+            <BackToSelectedWork />
           </section>
         </div>
       </div>

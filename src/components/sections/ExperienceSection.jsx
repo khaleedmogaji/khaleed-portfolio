@@ -10,6 +10,10 @@ const periodEnd = (period) => {
 };
 
 const chronologicalExperience = [...experienceData].sort((a, b) => {
+  const aIsAutoreg = a.company === "Autoreg Center, Lagos";
+  const bIsAutoreg = b.company === "Autoreg Center, Lagos";
+  if (aIsAutoreg !== bIsAutoreg) return aIsAutoreg ? 1 : -1;
+
   const aCurrent = a.period.includes("Present");
   const bCurrent = b.period.includes("Present");
   if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;

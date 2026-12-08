@@ -23,7 +23,9 @@ export default function HomePage() {
       const target = document.getElementById(targetId);
       if (!target) return;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+      const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 88 : 96;
+      const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset);
+      window.scrollTo({ top, behavior: reducedMotion ? "instant" : "smooth" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [location.hash, location.key]);

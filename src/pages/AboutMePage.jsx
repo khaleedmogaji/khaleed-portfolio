@@ -17,7 +17,7 @@ export default function AboutMePage() {
       <Header activeSection={activeSection} />
       <main className="flex-1">
         <AboutBiographySection />
-        <ExperienceSection eyebrow="02 — MY EXPERIENCE" title="My Experience" />
+        <ExperienceSection eyebrow="02 — MY EXPERIENCE" title="Where I've Contributed" />
         <ToolsCapabilitiesSection />
       </main>
       <Footer />
