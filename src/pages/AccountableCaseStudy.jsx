@@ -110,7 +110,7 @@ export default function AccountableCaseStudy() {
             <div><span>ORGANISATION</span><b>Kenpact</b></div>
             <div><span>ROLE</span><b>UI/UX Designer</b></div>
             <div><span>TEAM</span><b>Three UI/UX Designers</b></div>
-            <div><span>MY CONTRIBUTION</span><b>UX research, user flows, Events and Contact pages</b></div>
+            <div><span>MY CONTRIBUTION</span><b>UX research, information architecture, user flows, and UI design for the Events and Contact pages.</b></div>
             <div><span>DOCUMENTATION</span><b>December 2025</b></div>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function AccountableCaseStudy() {
             <p>I worked as one of three UI/UX designers. The work was collaborative, with designers contributing to different pages and parts of the shared website experience.</p>
             <div className="ahs-contribution-list">
               <div><span>01</span><b>UX research</b><p>Designed and conducted an exploratory questionnaire using Google Forms.</p></div>
-              <div><span>02</span><b>UX planning</b><p>Mapped user flows for important website journeys.</p></div>
+              <div><span>02</span><b>UX planning</b><p>Organised the information architecture and mapped user flows for key user journeys across the application.</p></div>
               <div><span>03</span><b>UI design</b><p>Designed the Events and Contact pages shown in this study.</p></div>
             </div>
           </section>

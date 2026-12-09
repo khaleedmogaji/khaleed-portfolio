@@ -13,8 +13,8 @@ const projects = [
 
 const routeDetails = {
   "/work/trudit": { title:"Trudit Case Study — Khaleed Mogaji", description:"A product design case study for Trudit, a recruitment and professional networking platform." },
-  "/work/campus-navigator": { title:"LASU Campus Navigator — Khaleed Mogaji", description:"A campus navigation web application case study for Lagos State University." },
-  "/work/lasu-campus-navigator": { title:"LASU Campus Navigator — Khaleed Mogaji", description:"A campus navigation web application case study for Lagos State University." },
+  "/work/campus-navigator": { title:"LASU Campus Navigator — Khaleed Mogaji", description:"An independently designed and developed responsive campus navigation web application for Lagos State University's Ojo campus." },
+  "/work/lasu-campus-navigator": { title:"LASU Campus Navigator — Khaleed Mogaji", description:"An independently designed and developed responsive campus navigation web application for Lagos State University's Ojo campus." },
   "/work/accountable-hour": { title:"Accountable Hour Series Website — Khaleed Mogaji", description:"A collaborative product design case study covering UX research, user flows, and the Events and Contact page designs." }
 };
 

@@ -14,6 +14,7 @@ const figureDimensions = {
   "identity-verification.png": [1440, 1050],
   "information-architecture.png": [3600, 1385],
   "jobs-desktop.png": [1440, 1360],
+  "network-circle-desktop.png": [1440, 1420],
   "profile-optional.png": [1440, 1207],
   "profile-required.png": [1440, 1000],
   "reputation.png": [1440, 1288],
@@ -24,7 +25,7 @@ function Figure({ src, alt, caption, className = "", previewSrc = src }) {
   const [width, height] = figureDimensions[src] || [];
 
   return <figure className={`trudit-figure ${className}`}>
-    <a href={asset(src)} target="_blank" rel="noreferrer" aria-label={`Open full size: ${caption}`}>
+    <a href={asset(src)} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${alt}`}>
       <img src={asset(previewSrc)} alt={alt} width={width} height={height} loading="lazy" />
       <span className="trudit-figure-open">Open full image <ArrowUpRight size={14}/></span>
     </a>
@@ -81,7 +82,7 @@ export default function TruditCaseStudy() {
           <section id="context" className="trudit-story-section story-intro">
             <p className="trudit-eyebrow">01 / THE CHALLENGE</p>
             <h2>Hiring has a signal problem</h2>
-            <p>Hiring teams can receive more applications than they can meaningfully assess, while polished applications do not always make a candidate’s credibility easy to verify.</p>
+            <p>Hiring teams can receive more applications than they can meaningfully assess, while polished applications do not always make a candidate's credibility easy to verify.</p>
             <p>Trudit addresses this signal gap with trusted referrals, identity verification and a reputation model.</p>
           </section>
 
@@ -97,7 +98,7 @@ export default function TruditCaseStudy() {
 
           <section id="role" className="trudit-story-section trudit-role-section">
             <p className="trudit-eyebrow">03 / MY CONTRIBUTION</p>
-            <h2>Sole Product Designer & <span className="trudit-nowrap">Co-founder</span></h2>
+            <h2>Sole Product Designer &amp; Co-founder</h2>
             <p>I owned product design across all five epics as Trudit's co-founder and sole Product Designer. I created the information architecture and user flows for all five epics, then translated the PRD into high-fidelity Figma designs for individual and company experiences.</p>
             <ol className="trudit-design-process" aria-label="My design process">
               <li><span>01</span><div><h3>Understand the PRD</h3><p>Read the product requirements and clarify open questions.</p></div></li>
@@ -128,15 +129,16 @@ export default function TruditCaseStudy() {
             <h2>Make a broad product legible</h2>
             <p>I structured the information architecture around individual and company experiences, connecting their unique journeys while keeping shared product interactions consistent.</p>
             <Figure src="information-architecture.png" previewSrc="information-architecture.webp" alt="Trudit information architecture showing individual and company product areas" caption="Information architecture I created for Trudit's individual and company areas. Scroll horizontally to inspect; select to open full size." className="trudit-diagram-figure" />
-            <p>I created the information architecture and user flows for all five epics. The architecture shows how the individual and company areas connect; the flows map the task-level journeys within that structure.</p>
+            <p>I created the information architecture and user flows for all five epics. The architecture shows how the individual and company areas connect; the flows map task-level journeys within that structure.</p>
             <Figure src="user-flow-1.png" alt="Trudit user flow diagram showing job details, referral requests, application, job creation and other product journeys" caption="User flows I created across recruitment, referrals and connected product journeys. Scroll horizontally to inspect; select to open full size." className="trudit-diagram-figure" />
           </section>
 
           <section id="onboarding" className="trudit-story-section">
             <p className="trudit-eyebrow">06 / ONBOARDING</p>
             <h2>Reduce friction without lowering the trust bar</h2>
-            <p>The Product Manager specified ID verification and liveness checks in the PRD to help prevent bot activity and establish user authenticity. My design contribution was deciding how those requirements would shape onboarding.</p>
-            <p>People can register by email, defer profile setup, and complete ID and liveness checks later. Until both checks are complete, access is restricted: users cannot like, comment or apply for jobs. Completing both checks unlocks those interactions. This balances lower friction at registration with verification for important product actions.</p>
+            <p>People can create an account using email and complete an initial profile with three essential details: their name, professional headline and location. Other professional information, including education, work experience, skills and certifications, is optional and can be added later.</p>
+            <p>The PRD specified ID verification and liveness checks to establish user authenticity and help prevent bot activity. I designed these checks to be completed later rather than making them immediate registration requirements.</p>
+            <p>Until users complete both checks, they cannot like, comment or apply for jobs. Completing both unlocks these interactions. This reduces the effort required to get started while retaining verification requirements for important product actions.</p>
             <div className="trudit-onboarding-grid">
               <Figure src="account-type.png" alt="Choose an individual or business Trudit account" caption="01 · Choose an account type" />
               <Figure src="identity-verification.png" alt="Trudit identity verification options, not started" caption="02 · Verification can be completed now or later where permitted" />
@@ -151,6 +153,17 @@ export default function TruditCaseStudy() {
             <p>The recruitment experience connects job discovery and job details to the referral-led application path. The job detail screen presents the role and company information, then lets a candidate request a referral before continuing.</p>
             <Figure src="jobs-desktop.png" alt="Trudit jobs page with search, filters, job listings and saved-job controls" caption="Job discovery · search, filters and opportunity listings" className="trudit-wide-figure" />
             <Figure src="epic-2-job-details.png" alt="Trudit Product Designer job details page with a request-referral-to-apply action" caption="Epic 2 · Job details and the referral-required application entry point." className="trudit-wide-figure" />
+            <h3 className="trudit-subheading">From a job to a referral request</h3>
+            <p>The job details page makes <em>Request a referral</em> the entry point to applying. The selection view initially suggests five professionals based on the people a user follows and is connected with, and also lets them search for other professionals.</p>
+            <ol className="trudit-referral-steps" aria-label="Referral request sequence">
+              <li>Open job details</li><li>Request a referral</li><li>Choose a professional</li><li>Send the request</li><li>Track it in Applications</li>
+            </ol>
+            <p>After sending, the user sees confirmation that the request has been sent, and can follow its status in Applications.</p>
+            <div className="trudit-referral-outcomes">
+              <article><h4>Accepted</h4><p>The user receives a notification and can return to complete the application. Acceptance does not submit it automatically.</p></article>
+              <article><h4>Declined</h4><p>The user is notified and can ask another professional or choose a different job.</p></article>
+              <article><h4>Pending</h4><p>The request stays pending until the professional responds. The user can cancel it while waiting.</p></article>
+            </div>
             <h3 className="trudit-subheading">Company job creation</h3>
             <p>On the company side, the job creation form captures the listing, an optional maximum applicant limit and custom applicant questions. Submitted listings go to the Trudit team for manual review and verification before they become visible; verification is not automatic. When the applicant limit is reached, the system stops accepting applications.</p>
             <Figure src="job-creation.png" alt="Trudit company job creation form with job details, applicant limit, custom questions and visibility settings" caption="Company experience · create a listing, set an applicant limit and add custom questions." className="trudit-wide-figure trudit-job-creation-figure" />
@@ -158,21 +171,27 @@ export default function TruditCaseStudy() {
 
           <section id="network" className="trudit-story-section">
             <p className="trudit-eyebrow">08 / PROFESSIONAL NETWORK</p>
-            <h2>More than a place to apply</h2>
-            <p>The feed brings together professional profiles, connections and suggested people, supporting discovery and exchange beyond job applications.</p>
-            <Figure src="home-feed.png" alt="Trudit individual home and professional feed with posts, profile, connections and suggested professionals" caption="Individual home & feed · professional connections and posts" className="trudit-wide-figure" />
+            <h2>Build connections beyond job applications</h2>
+            <p>I designed the professional networking experience to help users discover and connect with other professionals beyond the recruitment process.</p>
+            <p>The experience brings together professional profiles, people search, connection requests and messaging. Users can explore profiles, build their network and interact through the professional feed and community.</p>
+            <p>I also designed Circles, a closer tier within the professional network where users can choose which of their connections to add. This gives users a way to distinguish closer professional relationships from their wider network.</p>
+            <p>Together, these features extend Trudit beyond job applications, supporting professional discovery, connections and ongoing interaction.</p>
+            <Figure src="home-feed.png" alt="Trudit network and connections home screen showing a professional feed, profile summary, suggested professionals, community links and audience controls including Circle Only" caption="Network & connections · the feed with profile, discovery and community entry points" className="trudit-wide-figure trudit-network-figure" />
+            <Figure src="network-circle-desktop.png" alt="Trudit Circle page showing the close-and-mutual connections tier, Circle-only updates explanation, Circle search and member cards" caption="Circle · a closer tier within the mutual network, with Circle-only updates and member connections" className="trudit-wide-figure trudit-network-circle-figure" />
           </section>
 
           <section id="reputation" className="trudit-story-section">
             <p className="trudit-eyebrow">09 / REPUTATION & REFERRALS</p>
             <h2>Make credibility understandable</h2>
-            <p>The PRD specified the referral rule: star level multiplied by badge multiplier determines a professional's referral capacity. I translated that rule into an interface that shows the current level, badge, daily limit and progress toward the next badge.</p>
-            <p>For applicants, I designed the referral journey from a job: request a referral, choose a professional and wait for their response. The application can continue only after the referral is accepted. The applicant then receives a notification and returns to continue the application; acceptance does not submit it automatically. If declined or unanswered, they can try another referrer or choose another job. The interface makes each step and the pending decision clear.</p>
-            <ol className="trudit-referral-steps" aria-label="Referral request journey">
-              <li>Find a job</li><li>Request a referral</li><li>Select a professional</li><li>Wait for the response</li><li>Receive a notification if accepted</li><li>Return to continue the application</li>
-            </ol>
-            <p>If the request is declined or receives no response, the applicant can select another referrer or apply for a different job.</p>
-            <Figure src="epic-2-request-referral.png" alt="Trudit request referral dialog listing verified professionals and their roles, reputation and availability" caption="Epic 2 · Choose a verified professional to refer you for the role." className="trudit-wide-figure" />
+            <p>The PRD defined a referral capacity system based on professional experience and reputation. A user's star level determines their base daily referral limit, while their badge applies a multiplier to that limit.</p>
+            <p>I translated these rules into an interface that brings referral capacity and reputation progress together:</p>
+            <ul className="trudit-reputation-rules">
+              <li><b>Star level</b><span>Sets the base daily limit: Entry-level (1 star) = 1 referral; Mid-level (2 stars) = 2; Senior-level (3 stars) = 3.</span></li>
+              <li><b>Badge multiplier</b><span>Adjusts the base limit: Black = 0×, Blue = 1×, Silver = 2×, Gold = 3×.</span></li>
+              <li><b>Daily usage</b><span>Shows how many referrals have been used and how many remain. Limits reset daily at 00:00 UTC.</span></li>
+              <li><b>Progress</b><span>Only a referred candidate reaching the interview stage counts toward a badge improvement. Progress updates automatically; badges can improve but do not decrease.</span></li>
+            </ul>
+            <p>Making the star level, badge, daily usage and progress visible helps professionals understand their current referral capacity and how their reputation develops.</p>
             <Figure src="reputation.png" alt="Trudit reputation screen showing star levels, badge multipliers and referral progress" caption="Reputation · star levels, badge multipliers and referral progress." className="trudit-wide-figure" />
           </section>
 
