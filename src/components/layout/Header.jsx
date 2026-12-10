@@ -4,7 +4,7 @@ import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const navItems = [
-  { id: "work", label: "Work", Icon: Layers3 },
+  { id: "work", label: "My Work", Icon: Layers3 },
   { id: "about", label: "About Me", Icon: UserRound, route: "/about" },
   { id: "linkedin", label: "LinkedIn", Icon: ExternalLink, href: "https://www.linkedin.com/in/khalid-mogaji-880985213/", external: true },
 ];

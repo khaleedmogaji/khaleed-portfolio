@@ -148,7 +148,10 @@
 .eyebrow-separator { opacity:.5; }
 .premium-headline { max-width:620px; margin:0; color:var(--color-text); font:400 clamp(42px,5vw,68px)/1.08 'DM Serif Display',Georgia,serif; letter-spacing:-.025em; }
 .premium-hero-greeting { margin:0 0 12px; color:var(--color-muted); font:500 16px/1.5 "DM Sans",system-ui,sans-serif; }
-.premium-hero-availability { margin:18px 0 0; color:var(--color-muted); font:500 13px/1.5 "DM Sans",system-ui,sans-serif; letter-spacing:.01em; }
+.premium-hero-availability { display:flex; align-items:center; gap:7px; margin:18px 0 0; color:var(--color-muted); font:500 13px/1.5 "DM Sans",system-ui,sans-serif; letter-spacing:.01em; }
+.premium-hero-location-icon { flex:none; color:currentColor; animation:location-pin-bounce 1.8s ease-in-out infinite; }
+@keyframes location-pin-bounce { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+@media(prefers-reduced-motion:reduce) { .premium-hero-location-icon { animation:none; } }
 .premium-headline span { display:block; }
 .premium-description { max-width:440px; margin:20px 0 0; color:var(--color-muted); font-size:17px; line-height:1.7; }
 .premium-description-mobile { display:none; }

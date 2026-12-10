@@ -52,7 +52,6 @@ function ProjectPanel({ project, index, count, panelRef }) {
             <span>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
             <span>{project.year}</span>
           </div>
-          <p className="selected-work-category">{project.category}</p>
           <h3>{project.title}</h3>
           <p className="selected-work-role"><span>Role</span>{project.role}</p>
           <p className="selected-work-description">{project.description}</p>

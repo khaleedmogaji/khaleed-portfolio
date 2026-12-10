@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Check, CircleCheck, Copy, Download, LoaderCircle, Send } from "lucide-react";
+import { Check, CircleCheck, Copy, LoaderCircle, Send } from "lucide-react";
 import "./ContactSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
@@ -162,9 +162,6 @@ export default function ContactSection() {
                 {copied ? "Email copied" : "Copy email"}
               </button>
             </div>
-            <a className="contact-cv-button" href="/Khaleed_Mogaji_Product_Designer_CV.pdf" download>
-              Download my CV <Download size={16} aria-hidden="true" />
-            </a>
           </aside>
         </div>
       </div>

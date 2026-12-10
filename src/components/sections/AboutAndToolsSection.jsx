@@ -22,16 +22,6 @@ const tools = [
   { name: "Notion", src: "/notion-logo.svg", darkContrast: true },
 ];
 
-const capabilities = [
-  ["Human-centred design", "Understanding user needs, behaviours and pain points to inform thoughtful design decisions."],
-  ["Business & product thinking", "Understanding business goals, product objectives and constraints when making design decisions."],
-  ["Product structure", "Information architecture, user flows and organising complex product experiences."],
-  ["UI design", "Wireframing and designing high-fidelity interfaces for web and mobile products."],
-  ["Prototyping & interaction", "Creating interactive prototypes to communicate user journeys and interface behaviour."],
-  ["Design systems & components", "Creating and organising reusable Figma components and maintaining consistent interface patterns."],
-  ["AI-assisted design", "Using AI tools to explore ideas, refine UX copy, explore design directions and accelerate prototyping."],
-];
-
 export function AboutBiographySection() {
   const sectionRef = useRef(null);
   useScrollReveal(sectionRef);
@@ -41,16 +31,22 @@ export function AboutBiographySection() {
       <div className="about-page-inner">
         <div className="about-copy-column">
           <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>01 — ABOUT ME</p>
-          <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Design meets technology</h1>
+          <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>A journey shaped by problem-solving</h1>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-              I'm a Product Designer with a Computer Science degree from Lagos State University (LASU). Studying Computer Science has shaped how I approach design, helping me look beyond visual interfaces to understand how products work, how people interact with them, and how design decisions shape real-world experiences.
+              Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys solving problems and making everyday experiences easier for people.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "190ms" }}>
-              I enjoy working at the intersection of design and technology, exploring ideas and translating them into thoughtful, intuitive digital experiences.
+              My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed help navigating something or figuring out how to fix an issue. I enjoyed helping them find solutions, and that experience shaped the way I think about problems and the people experiencing them.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "260ms" }}>
-              I also incorporate AI tools into my workflow to explore ideas, test different directions, refine UX copy, and accelerate prototyping. I see these tools as complements to the design process, creating more room for exploration, iteration, and better-informed decisions.
+              Over time, I found a way to turn that interest into something I could do through design and technology. One example is LASU Campus Navigator, a web application I independently designed and developed to help students, staff and visitors find their way around Lagos State University.
+            </p>
+            <p data-scroll-reveal style={{ "--reveal-delay": "330ms" }}>
+              I enjoy understanding people's needs, thinking through problems and turning ideas into practical digital experiences. What I find most rewarding is seeing how thoughtful design and technology can make something easier for someone.
+            </p>
+            <p data-scroll-reveal style={{ "--reveal-delay": "400ms" }}>
+              I connect user needs, business goals and technology to create thoughtful digital products.
             </p>
           </div>
         </div>
@@ -66,27 +62,11 @@ export function ToolsCapabilitiesSection() {
   return (
     <section id="tools" ref={sectionRef} className="about-tools-section about-page-tools-section" aria-labelledby="tools-title">
       <div className="about-page-inner about-page-tools-inner">
-        <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>03 — DESIGN PRACTICE</p>
-        <h2 id="tools-title" className="about-page-section-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Tools &amp; capabilities</h2>
+        <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>03 — TOOLS</p>
+        <h2 id="tools-title" className="about-page-section-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Tools I work with</h2>
 
         <div className="about-tools-column">
-          <div className="about-capabilities-block" aria-labelledby="capabilities-title">
-            <h3 id="capabilities-title" className="about-capabilities-heading">What I Do</h3>
-            <ul className="about-capabilities-list">
-              {capabilities.map(([name, description], index) => (
-                <li className="about-capability" key={name} data-scroll-reveal style={{ "--reveal-delay": `${120 + index * 45}ms` }}>
-                  <span className="about-capability-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  <div className="about-capability-copy">
-                    <h4>{name}</h4>
-                    <p>{description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="about-tools-use" aria-labelledby="tools-use-title">
-            <h3 id="tools-use-title" className="about-tools-use-heading">Tools I use</h3>
+          <div className="about-tools-use">
             <ul className="about-tools-grid">
               {tools.map(({ name, icon: Icon, src, darkContrast }, index) => (
                 <li className="about-tool" key={name} data-scroll-reveal style={{ "--reveal-delay": `${480 + index * 35}ms` }}>

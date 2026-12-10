@@ -16,6 +16,7 @@ export default function Footer() {
         <nav aria-label="Footer navigation">
           <a href={resumeMeta.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={resumeMeta.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/Khaleed_Mogaji_Product_Designer_CV.pdf" download>Download CV</a>
           <button type="button" onClick={scrollToTop}>
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </button>

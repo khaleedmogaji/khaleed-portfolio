@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { MapPin } from "lucide-react";
 import IdentityNetwork from "./IdentityNetwork";
 import DocsTypingHeadline from "./DocsTypingHeadline";
 
@@ -49,7 +50,7 @@ export default function Hero() {
         <p className="premium-hero-greeting">Hi, I'm Khaleed</p>
         <DocsTypingHeadline />
         <p className="premium-description">I connect user needs, business goals and technology to create thoughtful digital products.</p>
-        <p className="premium-hero-availability">Lagos, Nigeria · Open to opportunities</p>
+        <p className="premium-hero-availability"><MapPin className="premium-hero-location-icon" size={15} aria-hidden="true" />Lagos, Nigeria · Open to opportunities</p>
       </div>
       <IdentityNetwork />
     </div>
