@@ -49,7 +49,7 @@ export default function Hero() {
       <div className="premium-intro">
         <p className="premium-hero-greeting">Hi, I'm Khaleed</p>
         <DocsTypingHeadline />
-        <p className="premium-description">I connect user needs, business goals and technology to create thoughtful digital products.</p>
+        <p className="premium-description">I bring together human needs, business goals and technology to create thoughtful digital products that solve meaningful problems.</p>
         <p className="premium-hero-availability"><MapPin className="premium-hero-location-icon" size={15} aria-hidden="true" />Lagos, Nigeria · Open to opportunities</p>
       </div>
       <IdentityNetwork />

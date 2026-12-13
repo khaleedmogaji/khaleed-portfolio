@@ -34,19 +34,16 @@ export function AboutBiographySection() {
           <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>A journey shaped by problem-solving</h1>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-              Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys solving problems and making everyday experiences easier for people.
+              Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys understanding people, solving problems and making everyday experiences better.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "190ms" }}>
-              My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed help navigating something or figuring out how to fix an issue. I enjoyed helping them find solutions, and that experience shaped the way I think about problems and the people experiencing them.
+              My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed help navigating something or figuring out how to fix an issue. I enjoyed helping them find solutions, and those experiences shaped how I approach problems and understand the people behind them.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "260ms" }}>
-              Over time, I found a way to turn that interest into something I could do through design and technology. One example is LASU Campus Navigator, a web application I independently designed and developed to help students, staff and visitors find their way around Lagos State University.
+              Over time, I found a way to turn that interest into something I could pursue through design and technology. One example is LASU Campus Navigator, a web application I independently designed and developed to help students, staff and visitors navigate Lagos State University more easily.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "330ms" }}>
-              I enjoy understanding people's needs, thinking through problems and turning ideas into practical digital experiences. What I find most rewarding is seeing how thoughtful design and technology can make something easier for someone.
-            </p>
-            <p data-scroll-reveal style={{ "--reveal-delay": "400ms" }}>
-              I connect user needs, business goals and technology to create thoughtful digital products.
+              I enjoy looking beyond what people do to understand why they do it, the challenges they face and what would genuinely make a difference in their lives. I bring that understanding together with business goals and technology to create thoughtful digital products that solve meaningful problems.
             </p>
           </div>
         </div>
