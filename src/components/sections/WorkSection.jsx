@@ -103,7 +103,7 @@ export default function WorkSection() {
           <span className="selected-work-kicker">02 — SELECTED WORK</span>
           <div className="selected-work-heading">
             <h2 id="selected-work-title">From Ideas to Experiences</h2>
-            <p>A collection of products and experiences I've shaped through product design</p>
+            <p>A selection of digital products I've shaped through problem-solving, design and technology.</p>
           </div>
           <div className="selected-work-intro-footer">
             <span>01–{String(projects.length).padStart(2, "0")} PROJECTS</span>

@@ -37,13 +37,13 @@ export function AboutBiographySection() {
               Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys understanding people, solving problems and making everyday experiences better.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "190ms" }}>
-              My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed help navigating something or figuring out how to fix an issue. I enjoyed helping them find solutions, and those experiences shaped how I approach problems and understand the people behind them.
+              My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed guidance navigating something or figuring out how to fix an issue. I enjoyed finding solutions for them, and those experiences shaped how I approach problems and consider the people experiencing them.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "260ms" }}>
               Over time, I found a way to turn that interest into something I could pursue through design and technology. One example is LASU Campus Navigator, a web application I independently designed and developed to help students, staff and visitors navigate Lagos State University more easily.
             </p>
             <p data-scroll-reveal style={{ "--reveal-delay": "330ms" }}>
-              I enjoy looking beyond what people do to understand why they do it, the challenges they face and what would genuinely make a difference in their lives. I bring that understanding together with business goals and technology to create thoughtful digital products that solve meaningful problems.
+              I enjoy looking beyond what people do to understand why they do it, the challenges they face and what would genuinely make a difference. I bring together user needs, business goals and technology to design thoughtful digital products that solve real problems.
             </p>
           </div>
         </div>
