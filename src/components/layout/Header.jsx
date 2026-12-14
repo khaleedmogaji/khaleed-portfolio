@@ -90,7 +90,7 @@ export default function Header({ onOpenResume }) {
 
   const handleNavClick = (event, id) => {
     event.preventDefault();
-    if (mobileMenuOpen) closeMenu();
+    if (mobileMenuOpen) closeMenu(false);
     if (id === "resume") {
       if (onOpenResume) onOpenResume();
       else setLocalResumeOpen(true);
