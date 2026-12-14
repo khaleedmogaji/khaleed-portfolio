@@ -592,16 +592,16 @@ html.js-ready .stagger-item.is-visible {
   .site-header { position:sticky; z-index:60; top:0; right:auto; bottom:auto; left:auto; width:100%; max-width:none; box-sizing:border-box; margin:0; overflow:visible; border:0; border-bottom:1px solid var(--color-border); border-radius:0; background:var(--color-bg); backdrop-filter:none; box-shadow:none; transform:none; transition:background-color 220ms ease,border-color 220ms ease; }
   .site-header.is-scrolled { background:var(--color-bg); backdrop-filter:none; box-shadow:none; }
   .header-scroll-progress { top:0; left:0; right:0; z-index:61; border-radius:0; }
-  .header-container { min-height:60px; max-width:none; padding:8px var(--content-gutter); gap:8px; }
-  .header-brand { gap:8px; height:42px; }
-  .header-brand img { width:38px; height:38px; }
+  .header-container { min-height:52px; max-width:none; padding:6px var(--content-gutter); gap:8px; }
+  .header-brand { gap:8px; height:36px; }
+  .header-brand img { width:34px; height:34px; }
   .header-brand-name { font-size:14px; }
   .header-actions { gap:8px!important; }
-  .header-actions > .theme-switch { display:inline-grid!important; width:34px; height:34px; }
+  .header-actions > .theme-switch { display:inline-grid!important; width:32px; height:32px; }
   .header-menu-toggle { display:none!important; }
-  .mobile-navigation-panel { position:static; display:block; width:100%; height:auto; max-height:none; overflow:visible; padding:0 var(--content-gutter) 9px; border-top:1px solid color-mix(in srgb,var(--color-border) 82%,transparent); background:transparent; opacity:1; visibility:visible; pointer-events:auto; transform:none; }
+  .mobile-navigation-panel { position:static; display:block; width:100%; height:auto; max-height:none; overflow:visible; padding:0 var(--content-gutter) 5px; border-top:1px solid color-mix(in srgb,var(--color-border) 82%,transparent); background:transparent; opacity:1; visibility:visible; pointer-events:auto; transform:none; }
   .mobile-navigation-links { min-height:0; flex-direction:row; justify-content:space-between; gap:6px; }
-  .mobile-nav-link { flex:1 1 auto; width:auto; min-width:0; min-height:40px; padding:6px 2px; font-size:14px; white-space:nowrap; }
+  .mobile-nav-link { flex:1 1 auto; width:auto; min-width:0; min-height:44px; padding:5px 2px; font-size:14px; white-space:nowrap; }
   .mobile-nav-link svg { display:none; }
   .mobile-navigation-row { display:none!important; }
   #root { padding-bottom:0; }
