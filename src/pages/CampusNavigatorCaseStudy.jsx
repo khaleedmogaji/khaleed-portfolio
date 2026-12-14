@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
+import useAutoScrollCaseStudyToc from "../components/work/useAutoScrollCaseStudyToc";
 import "./CampusNavigatorCaseStudy.css";
 
 const liveUrl = "https://lasu-campus-navigator.vercel.app";
@@ -51,6 +52,8 @@ export default function CampusNavigatorCaseStudy() {
 
     return () => observer.disconnect();
   }, []);
+
+  useAutoScrollCaseStudyToc(activeSection, ".campus-case-toc");
 
   return (
     <main className="campus-case">

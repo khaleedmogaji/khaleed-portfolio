@@ -21,6 +21,7 @@
 .project-nav-card-copy small{font-size:9px;letter-spacing:.13em;color:var(--color-muted,#666666);}
 .project-nav-card-copy b{font-size:14px;line-height:1.35;font-weight:600;}
 .project-nav-arrow{flex:0 0 auto;}
+.project-route-navigation.project-route-navigation-single{grid-template-columns:minmax(0,1fr);}
 @media(max-width:680px){
   .case-study-topbar{top:72px;z-index:30;box-sizing:border-box;width:calc(100% - 36px);height:42px;display:flex;align-items:center;padding:0;background:var(--color-bg,#F8F7F4);}
   .project-case-shell:has(.site-header.is-hidden) .case-study-topbar{top:0;}

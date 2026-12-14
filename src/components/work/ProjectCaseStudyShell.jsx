@@ -54,7 +54,11 @@ function ProjectNavigation({ pathname }) {
     previous = projects[0];
     next = projects[2];
   }
-  return <nav className="project-route-navigation" aria-label="Navigate between projects"><NavigationCard project={previous} direction={-1}/><NavigationCard project={next} direction={1}/></nav>;
+  const hidePrevious = pathname === "/work/trudit";
+  return <nav className={`project-route-navigation${hidePrevious ? " project-route-navigation-single" : ""}`} aria-label="Navigate between projects">
+    {!hidePrevious && <NavigationCard project={previous} direction={-1}/>}
+    <NavigationCard project={next} direction={1}/>
+  </nav>;
 }
 
 export default function ProjectCaseStudyShell() {

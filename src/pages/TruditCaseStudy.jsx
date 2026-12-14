@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
 import BackToSelectedWork from "../components/work/BackToSelectedWork";
+import useAutoScrollCaseStudyToc from "../components/work/useAutoScrollCaseStudyToc";
 import "./TruditCaseStudy.css";
 
 const asset = (name) => `/trudit-case-study/${name}`;
@@ -55,6 +56,8 @@ export default function TruditCaseStudy() {
     });
     return () => observer.disconnect();
   }, []);
+
+  useAutoScrollCaseStudyToc(activeSection, ".trudit-toc");
 
   return <main className="trudit-case-study">
     <article>

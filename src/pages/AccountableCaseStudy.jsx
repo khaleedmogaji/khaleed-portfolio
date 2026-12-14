@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudyScrollProgress from "../components/work/CaseStudyScrollProgress";
 import BackToSelectedWork from "../components/work/BackToSelectedWork";
+import useAutoScrollCaseStudyToc from "../components/work/useAutoScrollCaseStudyToc";
 import "./AccountableCaseStudy.css";
 
 const contents = [
@@ -96,6 +97,8 @@ export default function AccountableCaseStudy() {
     });
     return () => observer.disconnect();
   }, []);
+
+  useAutoScrollCaseStudyToc(activeSection, ".ahs-toc");
 
   return <main className="ahs-case-study">
     <article>
