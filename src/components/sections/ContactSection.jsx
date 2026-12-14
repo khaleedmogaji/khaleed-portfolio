@@ -4,15 +4,6 @@ import { resumeMeta } from "../../data/experience";
 import "./ContactSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="3" />
-      <path d="M8 10v7M8 7.25v.01M12 17v-4a3 3 0 0 1 6 0v4M12 10v7" />
-    </svg>
-  );
-}
-
 export default function ContactSection() {
   const sectionRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState("idle");
@@ -56,7 +47,6 @@ export default function ContactSection() {
             </span>
           </div>
           <a className="contact-direct-option" href={resumeMeta.linkedin} target="_blank" rel="noopener noreferrer" data-scroll-reveal style={{ "--reveal-delay": "250ms" }}>
-            <LinkedInIcon />
             <span className="contact-direct-copy">
               <span className="contact-direct-label">LinkedIn</span>
               <span className="contact-direct-value">View LinkedIn Profile ↗</span>
