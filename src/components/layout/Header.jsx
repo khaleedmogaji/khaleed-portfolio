@@ -78,7 +78,7 @@ export default function Header({ activeSection, onOpenResume }) {
       }
     };
     const handleOutsidePointer = (event) => {
-      if (!menuPanelRef.current?.contains(event.target)) closeMenu();
+      if (!menuPanelRef.current?.contains(event.target) && !menuButtonRef.current?.contains(event.target)) closeMenu(false);
     };
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("pointerdown", handleOutsidePointer);
@@ -188,7 +188,7 @@ export default function Header({ activeSection, onOpenResume }) {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => mobileMenuOpen ? closeMenu() : setMobileMenuOpen(true)}
+              onClick={() => setMobileMenuOpen(open => !open)}
               className="header-menu-toggle"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
