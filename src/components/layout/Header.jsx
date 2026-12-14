@@ -21,7 +21,6 @@ export default function Header({ onOpenResume }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia("(max-width: 767px)").matches);
   const [headerHasFocus, setHeaderHasFocus] = useState(false);
   const [localResumeOpen, setLocalResumeOpen] = useState(false);
   const closeLocalResume = useCallback(() => setLocalResumeOpen(false), []);
@@ -49,10 +48,7 @@ export default function Header({ onOpenResume }) {
   }, []);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsSmallScreen(window.matchMedia("(max-width: 767px)").matches);
-      if (window.innerWidth >= 900) setMobileMenuOpen(false);
-    };
+    const handleResize = () => window.innerWidth >= 900 && setMobileMenuOpen(false);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -108,7 +104,7 @@ export default function Header({ onOpenResume }) {
     const section = document.getElementById(id);
     if (!section) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 128 : 96;
+    const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 88 : 96;
     const top = Math.max(0, window.scrollY + section.getBoundingClientRect().top - headerOffset);
     window.scrollTo({ top, behavior: reducedMotion ? "instant" : "smooth" });
   };
@@ -205,8 +201,8 @@ export default function Header({ onOpenResume }) {
           ref={menuPanelRef}
           id="mobile-navigation"
           className="mobile-navigation-panel"
-          aria-hidden={!isSmallScreen && !mobileMenuOpen}
-          inert={!isSmallScreen && !mobileMenuOpen}
+          aria-hidden={!mobileMenuOpen}
+          inert={!mobileMenuOpen}
         >
           <nav className="mobile-navigation-links" aria-label="Mobile navigation">
             {mobileNavItems.map((item) => renderNavItem(item, true))}

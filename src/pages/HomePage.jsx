@@ -27,7 +27,7 @@ export default function HomePage() {
       const target = document.getElementById(targetId);
       if (!target) return;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 128 : 96;
+      const headerOffset = window.matchMedia("(max-width: 767px)").matches ? 88 : 96;
       const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset);
       window.scrollTo({ top, behavior: reducedMotion ? "instant" : "smooth" });
     });
