@@ -512,6 +512,7 @@ html.js-ready .stagger-item.is-visible {
   text-decoration: none;
   transition: color 150ms ease;
 }
+.nav-button { padding:0; border:0; background:transparent; font:inherit; cursor:pointer; }
 
 .nav-link:hover,
 .nav-link.is-active {

@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
+import { FileText, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
+import ResumeSideDrawer from "../ui/ResumeSideDrawer";
 
 const navItems = [
-  { id: "work", label: "My Work", Icon: Layers3 },
-  { id: "about", label: "About Me", Icon: UserRound, route: "/about" },
-  { id: "linkedin", label: "LinkedIn", Icon: ExternalLink, href: "https://www.linkedin.com/in/khalid-mogaji-880985213/", external: true },
+  { id: "work", label: "Work", Icon: Layers3 },
+  { id: "about", label: "About", Icon: UserRound, route: "/about" },
+  { id: "resume", label: "Résumé", Icon: FileText, action: "resume" },
 ];
 const mobileNavItems = [...navItems];
 
@@ -23,6 +24,8 @@ export default function Header({ activeSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileNavHidden, setMobileNavHidden] = useState(false);
   const [headerHasFocus, setHeaderHasFocus] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const closeResumePreview = useCallback(() => setResumeOpen(false), []);
 
   useEffect(() => {
     let ticking = false;
@@ -127,6 +130,10 @@ export default function Header({ activeSection }) {
   const handleNavClick = (event, id) => {
     event.preventDefault();
     if (mobileMenuOpen) closeMenu();
+    if (id === "resume") {
+      setResumeOpen(true);
+      return;
+    }
     if (id === "about") {
       navigate("/about");
       return;
@@ -146,13 +153,21 @@ export default function Header({ activeSection }) {
 
   const renderNavItem = (item, mobile = false) => {
     const isActive = item.id === "about" ? location.pathname === "/about" : activeSection === item.id;
+    if (item.action === "resume") {
+      const Icon = item.Icon;
+      return (
+        <button key={item.id} type="button" onClick={(event) => handleNavClick(event, item.id)} className={`nav-link nav-button${mobile ? " mobile-nav-link" : ""}`} aria-haspopup="dialog">
+          {mobile && Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
+          <span>{item.label}</span>
+        </button>
+      );
+    }
     if (item.external) {
       const Icon = item.Icon;
       return (
         <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer" className={`nav-link${mobile ? " mobile-nav-link" : ""}`}>
           {mobile && Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
           <span>{item.label}</span>
-          {!mobile && item.id === "linkedin" && <ArrowUpRight className="linkedin-external-icon" size={14} strokeWidth={1.8} aria-hidden="true" />}
         </a>
       );
     }
@@ -209,8 +224,8 @@ export default function Header({ activeSection }) {
               className="header-contact"
             >
               <MessageCircle className="contact-phone-icon" size={17} aria-hidden="true" />
-              <span className="header-contact-desktop-label">Let's Talk</span>
-              <span className="header-contact-mobile-label">Let's Talk</span>
+              <span className="header-contact-desktop-label">Get in Touch</span>
+              <span className="header-contact-mobile-label">Get in Touch</span>
             </a>
             <button
               ref={menuButtonRef}
@@ -235,7 +250,6 @@ export default function Header({ activeSection }) {
         >
           <nav className="mobile-navigation-links" aria-label="Mobile navigation">
             {navItems.map((item) => renderNavItem(item, true))}
-            {renderNavItem({ id: "contact", label: "Contact" }, true)}
           </nav>
         </div>
       </header>
@@ -243,11 +257,15 @@ export default function Header({ activeSection }) {
       <nav className={`mobile-bottom-nav${mobileNavHidden ? " is-hidden" : ""}`} aria-label="Mobile section navigation" aria-hidden={mobileNavHidden} inert={mobileNavHidden}>
         {mobileNavItems.map(({ id, label, Icon, href, external }) => {
           const isActive = id === "about" ? location.pathname === "/about" : activeSection === id;
-          const destination = href || (id === "about" ? "/about" : `#${id}`);
+          const destination = href || (id === "about" ? "/about" : id === "resume" ? "#resume-preview" : `#${id}`);
+          const handleClick = item => event => {
+            if (item.action === "resume") handleNavClick(event, item.id);
+            else if (!item.external) handleNavClick(event, item.id);
+          };
           return <a
             key={id}
             href={destination}
-            onClick={external ? undefined : event => handleNavClick(event, id)}
+            onClick={external ? undefined : handleClick({ id, action: navItems.find(item => item.id === id)?.action })}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
             aria-current={isActive ? "location" : undefined}
@@ -258,6 +276,7 @@ export default function Header({ activeSection }) {
           </a>;
         })}
       </nav>
+      <ResumeSideDrawer isOpen={resumeOpen} onClose={closeResumePreview} />
     </>
   );
 }
