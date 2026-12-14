@@ -6,31 +6,14 @@ import "./CampusNavigatorCaseStudy.css";
 const liveUrl = "https://lasu-campus-navigator.vercel.app";
 const documentationUrl = "https://docs.google.com/document/d/1MhomFhvQDchIUR488ZmPKJzmkcN7d4CO7P7xxabQbq0/edit?usp=sharing";
 const sections = [
-  ["problem", "The problem"],
-  ["approach", "My approach"],
-  ["solution", "The solution"],
-  ["implementation", "Design & implementation"],
-  ["testing", "Usability testing"],
-  ["outcome", "Outcome"],
-  ["reflection", "Reflection"],
-];
-
-const capabilities = [
-  ["Interactive campus map", "Allows users to explore the LASU campus and view mapped locations and facilities."],
-  ["Location search", "Helps users find faculties, departments, buildings and other points of interest without browsing the entire map manually."],
-  ["Route guidance", "Provides pedestrian directions to selected destinations within the campus."],
-  ["Location-based navigation", "Uses device location to show the user's position, estimated distance and travel time to a selected destination."],
-  ["Search and filtering", "Helps users narrow down campus locations using search and location categories."],
-  ["Campus information assistant", "Provides information about the university environment, including faculties, departments, offices and campus facilities."],
-  ["Voice navigation support", "Provides audio guidance through voice navigation and text-to-speech functionality."],
-];
-
-const process = [
-  ["Problem definition", "Identifying the navigation challenges experienced by students, staff and visitors, particularly those unfamiliar with the campus."],
-  ["Product planning", "Defining the application's scope, core features and structure around campus discovery and navigation."],
-  ["UX and UI design", "Planning how users would search for destinations, explore the map and access navigation assistance, then designing the application interface."],
-  ["Development and implementation", "Building the web application and integrating its mapping, routing, location and information features."],
-  ["Usability evaluation", "Asking participants to perform navigation tasks using the application and observing their experience."],
+  ["opportunity", "The opportunity"],
+  ["problem", "Understanding the problem"],
+  ["decisions", "Product decisions"],
+  ["design", "Navigation experience"],
+  ["implementation", "Design & technical implementation"],
+  ["evaluation", "Evaluating the experience"],
+  ["outcomes", "Outcomes & impact"],
+  ["reflection", "Reflection & next steps"],
 ];
 
 function ProjectFigure() {
@@ -46,13 +29,13 @@ function ProjectFigure() {
         />
         <span>OPEN FULL IMAGE <ArrowUpRight size={13} aria-hidden="true" /></span>
       </a>
-      <figcaption>Available project visual · application homepage</figcaption>
+      <figcaption>The application homepage and campus wayfinding interface.</figcaption>
     </figure>
   );
 }
 
 export default function CampusNavigatorCaseStudy() {
-  const [activeSection, setActiveSection] = useState("problem");
+  const [activeSection, setActiveSection] = useState("opportunity");
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -77,13 +60,15 @@ export default function CampusNavigatorCaseStudy() {
             <p className="campus-eyebrow">LASU CAMPUS NAVIGATOR <i aria-hidden="true" /> PRODUCT DESIGN · WEB APPLICATION · ACADEMIC PROJECT</p>
             <h1>Designing a better way to navigate Lagos State University</h1>
             <p className="campus-lede">Finding your way around an unfamiliar university campus can be challenging. General map services do not always provide the campus-specific information people need to locate buildings, facilities and pedestrian pathways.</p>
-            <p className="campus-intro">LASU Campus Navigator is a web-based application I independently designed and developed to help students, staff and visitors discover campus locations and navigate the Lagos State University, Ojo campus through interactive maps, route guidance and location-based information.</p>
+            <p className="campus-intro">I identified an opportunity to make campus navigation more accessible at Lagos State University (LASU), Ojo campus. I independently designed and developed a web application that brings campus discovery, interactive mapping, pedestrian directions and university information into one experience.</p>
+            <p className="campus-intro">The result is a working campus navigation application that helps students, staff and visitors explore the campus and find their destinations.</p>
             <dl className="campus-meta">
               <div><dt>PROJECT TYPE</dt><dd>Individual Academic Project</dd></div>
               <div><dt>ROLE</dt><dd>Sole Product Designer &amp; Developer</dd></div>
               <div><dt>INSTITUTION</dt><dd>Lagos State University</dd></div>
-              <div><dt>SCOPE</dt><dd>Problem definition, product planning, UX, UI design, development and usability testing.</dd></div>
+              <div><dt>SCOPE</dt><dd>Problem identification, product planning, UX, UI design, development and usability testing.</dd></div>
               <div><dt>PLATFORM</dt><dd>Responsive Web Application</dd></div>
+              <div><dt>PROJECT STATUS</dt><dd>Completed Academic Project</dd></div>
             </dl>
           </div>
           <ProjectFigure />
@@ -103,102 +88,149 @@ export default function CampusNavigatorCaseStudy() {
           </aside>
 
           <div className="campus-case-sections">
-            <section id="problem" className="campus-story">
-              <p className="campus-story-index"><span>01</span> THE PROBLEM</p>
+            <section id="opportunity" className="campus-story">
+              <p className="campus-story-index"><span>01</span> THE OPPORTUNITY</p>
               <div className="campus-story-copy">
-                <h2>Finding a place on campus shouldn't depend on asking someone.</h2>
-                <p>A large university campus can be difficult to navigate, particularly for new students and first-time visitors.</p>
-                <p>At Lagos State University, people may need to locate lecture halls, faculties, departments, laboratories, administrative offices and other facilities. However, general-purpose map services may not provide sufficiently detailed campus pathways and building information.</p>
-                <p>When people cannot easily identify where a destination is or how to get there, they may rely on trial and error or repeatedly ask others for directions. This can lead to wasted time, confusion and unnecessary stress.</p>
-                <h3>The opportunity</h3>
-                <p>I identified an opportunity to create a dedicated digital campus guide that brings campus discovery and navigation into one accessible platform.</p>
+                <h2>Make campus navigation easier and more accessible.</h2>
+                <p>Navigating an unfamiliar university campus takes more than knowing a destination's name. People also need to understand where a building is, identify available pathways and work out how to reach it.</p>
+                <p>At Lagos State University, students, staff and visitors may need to locate lecture halls, faculties, departments, laboratories, administrative offices and other facilities. General-purpose map services may not provide the campus-specific detail these journeys need.</p>
+                <p>I saw an opportunity to create a dedicated digital campus guide that brings location discovery and navigation assistance together.</p>
+                <h3>What I wanted the product to achieve</h3>
                 <ul className="campus-opportunity-list">
-                  <li>Discover important locations across the campus.</li>
-                  <li>Find specific buildings and facilities.</li>
+                  <li>Discover important campus locations and facilities.</li>
+                  <li>Find specific buildings without browsing the entire map.</li>
                   <li>Understand how to reach selected destinations.</li>
                   <li>Access useful information about the university environment.</li>
+                  <li>Navigate without depending entirely on asking others for directions.</li>
                 </ul>
-              </div>
-            </section>
-
-            <section id="approach" className="campus-story campus-approach">
-              <p className="campus-story-index"><span>02</span> MY APPROACH</p>
-              <div className="campus-story-copy">
-                <h2>Start with the task, then build around it.</h2>
-                <p>Rather than treating the project as simply a mapping application, I approached it from the perspective of someone trying to find a destination on campus.</p>
-                <p>I considered the key steps involved: discovering a place, understanding its location, selecting a destination and getting guidance to reach it. This informed the structure of the application and the features I prioritised.</p>
-                <p>As the sole Product Designer and Developer, I independently handled the project from problem definition and product planning through interface design and implementation.</p>
-                <ol className="campus-process-list">
-                  {process.map(([title, description], index) => (
-                    <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{description}</p></div></li>
-                  ))}
-                </ol>
-              </div>
-            </section>
-
-            <section id="solution" className="campus-story campus-features">
-              <p className="campus-story-index"><span>03</span> THE SOLUTION</p>
-              <div className="campus-story-copy">
-                <h2>Campus discovery and navigation in one application.</h2>
-                <p>I designed and developed a web application that combines interactive campus mapping, location discovery and navigation assistance.</p>
-                <div className="campus-capability-list">
-                  {capabilities.map(([title, description], index) => (
-                    <article key={title}>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <div><h3>{title}</h3><p>{description}</p></div>
-                    </article>
-                  ))}
+                <h3>How I would measure success</h3>
+                <p>For this individual academic project, I identified possible evaluation indicators. These are intended measures, not quantified results from the completed project.</p>
+                <div className="campus-success-table-wrap" role="region" aria-label="Potential campus navigation success measures" tabIndex="0">
+                  <table className="campus-success-table"><thead><tr><th>Success indicator</th><th>What it would help measure</th></tr></thead><tbody>
+                    <tr><td>Destination search success</td><td>Whether users can find their intended locations.</td></tr>
+                    <tr><td>Navigation task completion</td><td>Whether users can complete a journey to a selected destination.</td></tr>
+                    <tr><td>Time to find a destination</td><td>How efficiently users can locate places.</td></tr>
+                    <tr><td>Route completion</td><td>Whether users can understand and follow suggested directions.</td></tr>
+                    <tr><td>User satisfaction</td><td>Whether the experience feels understandable and useful.</td></tr>
+                  </tbody></table>
                 </div>
-                <p className="campus-asset-note">The available project visual shows the application homepage. Separate screenshots of the map, route guidance and assistant are not included here. You can explore these features in the <a href={liveUrl} target="_blank" rel="noopener noreferrer">live application</a>.</p>
+              </div>
+            </section>
+
+            <section id="problem" className="campus-story campus-approach">
+              <p className="campus-story-index"><span>02</span> UNDERSTANDING THE PROBLEM</p>
+              <div className="campus-story-copy">
+                <h2>Start with the experience of navigating an unfamiliar campus.</h2>
+                <p>My understanding came from personal observation of the campus navigation experience and the difficulty of locating specific places in a large university environment. I considered what someone unfamiliar with LASU would need to do to reach a destination.</p>
+                <h3>Three wayfinding challenges</h3>
+                <div className="campus-need-list">
+                  <article><span>01</span><div><h3>Discover the right location</h3><p>Users need a straightforward way to identify buildings, faculties, departments and other campus facilities.</p></div></article>
+                  <article><span>02</span><div><h3>Understand how to get there</h3><p>Finding a destination on a map does not necessarily explain which pedestrian pathways lead to it.</p></div></article>
+                  <article><span>03</span><div><h3>Access useful campus information</h3><p>People may need information about university facilities and departments beyond their geographical location.</p></div></article>
+                </div>
+                <h3>What this meant for the product</h3>
+                <p>I framed the opportunity around three connected needs: discovery, navigation and information. These became the foundation for the product structure and feature priorities.</p>
+                <p className="campus-research-note">This was an observation-led academic project rather than a formal user research study. I did not conduct structured interviews or a survey study before designing the application.</p>
+              </div>
+            </section>
+
+            <section id="decisions" className="campus-story">
+              <p className="campus-story-index"><span>03</span> FROM USER NEEDS TO PRODUCT DECISIONS</p>
+              <div className="campus-story-copy">
+                <h2>Connect the navigation challenges to useful product features.</h2>
+                <p>I approached the application as a connected navigation journey rather than a collection of independent features.</p>
+                <div className="campus-success-table-wrap" role="region" aria-label="User needs and product decisions" tabIndex="0">
+                  <table className="campus-success-table"><thead><tr><th>Identified need</th><th>Product decision</th></tr></thead><tbody>
+                    <tr><td>Find specific campus locations</td><td>Search and location filtering</td></tr>
+                    <tr><td>Understand where places are situated</td><td>Interactive campus map</td></tr>
+                    <tr><td>Know how to reach a destination</td><td>Pedestrian route guidance</td></tr>
+                    <tr><td>Understand position in relation to a destination</td><td>Location-based navigation</td></tr>
+                    <tr><td>Access university-related information</td><td>Campus information assistant</td></tr>
+                    <tr><td>Receive guidance while navigating</td><td>Voice navigation support</td></tr>
+                  </tbody></table>
+                </div>
+                <h3>Prioritising the experience</h3>
+                <ol className="campus-simple-steps"><li>Discover or search for a destination.</li><li>Identify it on the campus map.</li><li>Select a location and access its navigation information.</li><li>Understand the suggested pedestrian route.</li><li>Access additional campus information when needed.</li></ol>
+                <p>This shaped the application's purpose: helping people move from wanting to find a place to understanding how to get there. As sole Product Designer and Developer, I translated these requirements into the experience and implemented its functionality.</p>
+              </div>
+            </section>
+
+            <section id="design" className="campus-story campus-features">
+              <p className="campus-story-index"><span>04</span> DESIGNING THE NAVIGATION EXPERIENCE</p>
+              <div className="campus-story-copy">
+                <h2>Bring campus discovery, route guidance and information together.</h2>
+                <p>I designed and developed a responsive web application around the user's primary goal: finding and reaching a destination.</p>
+                <div className="campus-capability-list">
+                  <article><span>01</span><div><h3>Interactive campus map</h3><p><b>The challenge:</b> Users need to understand where important buildings and facilities are located.</p><p><b>My decision:</b> Provide an interactive map to explore the LASU campus and identify mapped locations.</p></div></article>
+                  <article><span>02</span><div><h3>Location search and filtering</h3><p><b>The challenge:</b> Browsing the entire map to find a destination can be inconvenient.</p><p><b>My decision:</b> Add location search and category filtering to narrow down available destinations.</p></div></article>
+                  <article><span>03</span><div><h3>Pedestrian route guidance</h3><p><b>The challenge:</b> Knowing where a building is does not explain how to reach it.</p><p><b>My decision:</b> Integrate pedestrian routing between selected campus locations.</p></div></article>
+                  <article><span>04</span><div><h3>Location-based navigation</h3><p><b>The challenge:</b> Users need to understand their position in relation to their destination.</p><p><b>My decision:</b> Use device location to show the user's position alongside estimated distance and travel time.</p></div></article>
+                  <article><span>05</span><div><h3>Campus information assistant</h3><p><b>The challenge:</b> People may need information about facilities, departments and the campus environment.</p><p><b>My decision:</b> Include an assistant that provides information about the university using available campus-related information.</p></div></article>
+                  <article><span>06</span><div><h3>Voice navigation support</h3><p><b>The challenge:</b> Users may benefit from guidance without continuously reading on-screen instructions.</p><p><b>My decision:</b> Include voice navigation and text-to-speech functionality for audio guidance.</p></div></article>
+                </div>
+                <p className="campus-asset-note">The available project image shows the application homepage; separate screenshots for the map, route guidance and assistant are not included here. You can explore these features in the <a href={liveUrl} target="_blank" rel="noopener noreferrer">live application</a>.</p>
               </div>
             </section>
 
             <section id="implementation" className="campus-story">
-              <p className="campus-story-index"><span>04</span> DESIGN &amp; IMPLEMENTATION</p>
+              <p className="campus-story-index"><span>05</span> DESIGN &amp; TECHNICAL IMPLEMENTATION</p>
               <div className="campus-story-copy">
-                <h2>Connect the interface to real-world navigation.</h2>
-                <p>The application was developed as a responsive web experience, allowing users to access it through modern browsers on smartphones, tablets and desktop computers without installing a separate application.</p>
-                <p>I worked across the interface and technical implementation, integrating the mapping and location services required to support the navigation experience.</p>
-                <h3>Core technologies and services</h3>
+                <h2>Turn the designed experience into a working product.</h2>
+                <p>As the sole Product Designer and Developer, I worked across the experience and technical implementation. I designed the interface, structured the application around its main navigation tasks and implemented features for campus discovery and wayfinding.</p>
+                <p>The responsive web application can be accessed through modern browsers on phones, tablets and desktop computers without installing a separate app.</p>
+                <h3>Technology stack</h3>
                 <ul className="campus-tech-list">
                   {["React and TypeScript", "Vite", "Firebase", "Leaflet", "OpenStreetMap", "Google Maps"].map((tool) => <li key={tool}>{tool}</li>)}
                 </ul>
                 <p>The routing implementation was based on the Dijkstra shortest-path algorithm, as documented in the project.</p>
-                <p>The system focuses on outdoor campus pathways and predefined walkways. It does not provide indoor navigation to individual rooms, offices or building floors.</p>
+                <h3>Working within technical constraints</h3>
+                <p>The project focuses on outdoor navigation across the LASU Ojo campus, using available mapping and location services to support mapped campus locations and pedestrian pathways.</p>
+                <p>The application does not currently provide indoor navigation to individual rooms, offices or building floors. I kept the scope focused on outdoor wayfinding and predefined walkways.</p>
+                <p>I completed product planning, design, development and evaluation independently within an academic project timeline.</p>
               </div>
             </section>
 
-            <section id="testing" className="campus-story campus-approach">
-              <p className="campus-story-index"><span>05</span> USABILITY TESTING</p>
+            <section id="evaluation" className="campus-story campus-approach">
+              <p className="campus-story-index"><span>06</span> EVALUATING THE EXPERIENCE</p>
               <div className="campus-story-copy">
-                <h2>Evaluate the experience through real navigation tasks.</h2>
-                <p>After developing the application, I conducted task-based usability testing with participants.</p>
-                <p>Rather than relying only on a demonstration, I asked participants to use the application to find specific locations around the LASU campus. I observed how they interacted with the interface and used the navigation features.</p>
+                <h2>Test whether people could understand and use the navigation experience.</h2>
+                <p>After implementation, I conducted task-based usability testing with 4–5 participants to observe how people used the application to find places around LASU.</p>
+                <h3>How I evaluated the experience</h3>
+                <p>I asked participants to find specific campus locations and explore the navigation functionality. I observed their interactions and listened to their feedback rather than relying only on my own understanding of the interface.</p>
                 <h3>What I observed</h3>
-                <p>Participants generally found the application easy to use and interactive during the navigation tasks. This provided qualitative feedback that the application offered an understandable way to explore campus locations and access navigation guidance.</p>
-                <p>The evaluation was conducted within the available timeline for the academic project. I did not establish a quantified improvement in navigation time or a numerical usability score, so I have not presented those as measured outcomes.</p>
+                <p>Participants generally found the application easy to use and interactive during the navigation tasks. This was positive qualitative feedback about the understandability of the experience.</p>
+                <h3>What remains unmeasured</h3>
+                <p>The evaluation fit within the academic project timeline. I did not establish a numerical usability score, quantify navigation-time improvements or measure statistically significant increases in successful navigation. A larger and more diverse group of campus users would be needed to evaluate those outcomes further.</p>
               </div>
             </section>
 
-            <section id="outcome" className="campus-story">
-              <p className="campus-story-index"><span>06</span> OUTCOME</p>
+            <section id="outcomes" className="campus-story">
+              <p className="campus-story-index"><span>07</span> OUTCOMES &amp; IMPACT</p>
               <div className="campus-story-copy">
-                <h2>From a campus navigation problem to a working digital solution.</h2>
-                <p>The project resulted in a working web-based campus navigation application for Lagos State University's Ojo campus.</p>
-                <p>It brings campus mapping, location search, pedestrian route guidance, location-based assistance and university information together in one platform.</p>
-                <p>Usability testing also provided positive qualitative feedback, with participants finding the application easy to use and interactive.</p>
-                <p>Beyond the completed application, the project gave me practical experience in independently taking a digital product from problem definition and design through development and evaluation.</p>
+                <h2>From an identified navigation problem to a working campus solution.</h2>
+                <p>The project resulted in a functioning web-based campus navigation application for Lagos State University's Ojo campus, bringing these capabilities into one responsive platform:</p>
+                <ul className="campus-opportunity-list">
+                  <li>Interactive campus mapping.</li><li>Campus location discovery and search.</li><li>Pedestrian route guidance.</li>
+                  <li>Location-based navigation.</li><li>University information assistance.</li><li>Voice navigation support.</li>
+                </ul>
+                <h3>What I achieved</h3>
+                <p>I independently took the project from problem identification and product planning through UX/UI design, development and usability evaluation. The integrated experience connects location discovery, directions and university information, and initial task-based testing provided positive qualitative feedback.</p>
+                <h3>The impact still to be measured</h3>
+                <p>The application's effect on navigation efficiency has not been quantified. Future evaluation could measure destination discovery time, navigation task completion, route understanding and user confidence. The project delivered a working solution and initial usability feedback; its broader effectiveness remains to be validated.</p>
               </div>
             </section>
 
             <section id="reflection" className="campus-story campus-reflection">
-              <p className="campus-story-index"><span>07</span> REFLECTION</p>
+              <p className="campus-story-index"><span>08</span> REFLECTION &amp; NEXT STEPS</p>
               <div className="campus-story-copy">
                 <h2>Designing a product means thinking beyond the interface.</h2>
-                <p>This project strengthened my understanding of how product design connects user needs with technical implementation.</p>
-                <p>I learned to consider not only what an interface should look like, but also what users are trying to accomplish, what information they need and how the underlying technology can support that experience.</p>
-                <p>It also reinforced the importance of evaluating a product through actual user tasks rather than relying entirely on design assumptions.</p>
-                <p>The experience strengthened my interest in building practical digital products that solve everyday problems.</p>
+                <p>This project strengthened my understanding of how product design connects user needs, institutional objectives and technical implementation.</p>
+                <p>Solving a navigation problem required more than displaying locations on a map. People needed a connected experience to discover places, understand their surroundings and make informed decisions about where to go. Taking responsibility for both design and development also showed me how technical constraints shape product decisions.</p>
+                <h3>What I would improve next</h3>
+                <ul className="campus-opportunity-list"><li>Conduct structured research with students, staff and first-time campus visitors.</li><li>Expand usability testing to a larger and more diverse participant group.</li><li>Measure navigation task completion and time to destination.</li><li>Improve campus location data and route coverage.</li><li>Explore additional accessibility improvements and navigation assistance.</li></ul>
+                <h3>Final takeaway</h3>
+                <p>LASU Campus Navigator gave me the opportunity to turn a real-world university problem into a working digital product. It reinforced my approach to Product Design: understand the problem, identify what people need, make deliberate design decisions and evaluate whether the experience works.</p>
+                <p><strong>The goal isn't simply to design an interface. It's to create a useful product that helps people accomplish something.</strong></p>
               </div>
             </section>
           </div>

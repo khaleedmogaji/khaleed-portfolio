@@ -111,7 +111,7 @@ export default function ContactSection() {
           <p className="contact-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>03 — CONTACT</p>
           <h2 id="contact-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>Have a project or opportunity in mind?</h2>
           <p data-scroll-reveal style={{ "--reveal-delay": "140ms" }}>
-            Whether you're building an early-stage venture, refining a digital product, or looking for a Product Designer who understands the intersection of design and technology, let's talk.
+            Whether you're building an early-stage venture, improving a digital product, or looking for a Product Designer who understands how to balance user needs, business goals and technology, I'd be happy to hear from you. Let's talk.
           </p>
         </header>
 
