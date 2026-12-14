@@ -30,7 +30,7 @@ export function AboutBiographySection() {
     <section id="about" ref={sectionRef} className="about-tools-section about-page-section" aria-labelledby="about-title">
       <div className="about-page-inner">
         <div className="about-copy-column">
-          <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>01 — ABOUT ME</p>
+          <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>02 — ABOUT ME</p>
           <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>A journey shaped by problem-solving</h1>
           <div className="about-biography">
             <p data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>

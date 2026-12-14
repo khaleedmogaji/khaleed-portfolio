@@ -100,7 +100,7 @@ export default function WorkSection() {
     <section id="work" className="selected-work-editorial" aria-labelledby="selected-work-title">
       <div className="selected-work-inner">
         <header className="selected-work-intro" ref={introRef}>
-          <span className="selected-work-kicker">02 — SELECTED WORK</span>
+          <span className="selected-work-kicker">01 — SELECTED WORK</span>
           <div className="selected-work-heading">
             <h2 id="selected-work-title">From Ideas to Experiences</h2>
             <p>A selection of digital products I've shaped through problem-solving, design and technology.</p>

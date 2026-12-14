@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import "./IdentityNetwork.css";
 
 const originalNodes = [
-  { id: "product", label: "Product Designer", x: 24, y: 30 },
-  { id: "ux", label: "UI/UX Designer", x: 76, y: 32 },
-  { id: "cs", label: "Computer Science Graduate", x: 51, y: 75 }
+  { id: "user", label: "User", x: 24, y: 30 },
+  { id: "business", label: "Business", x: 76, y: 32 },
+  { id: "technology", label: "Technology", x: 51, y: 75 }
 ];
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);

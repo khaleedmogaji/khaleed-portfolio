@@ -51,22 +51,19 @@ export default function ResumeSideDrawer({ isOpen, onClose }) {
     <div className="resume-preview-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section ref={dialogRef} className="resume-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-preview-title">
         <header className="resume-preview-header">
-          <div>
-            <p className="resume-preview-kicker">PDF PREVIEW</p>
-            <h2 id="resume-preview-title">Khaleed Mogaji — Résumé</h2>
+          <h2 id="resume-preview-title">Résumé</h2>
+          <div className="resume-preview-toolbar">
+            <a className="resume-preview-open" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              Open PDF <ExternalLink size={16} aria-hidden="true" />
+            </a>
+            <a className="resume-preview-download" href={resumeUrl} download>
+              <Download size={16} aria-hidden="true" /> Download PDF
+            </a>
+            <button ref={closeButtonRef} className="resume-preview-close" type="button" onClick={onClose} aria-label="Close résumé preview">
+              <X size={24} aria-hidden="true" />
+            </button>
           </div>
-          <button ref={closeButtonRef} className="resume-preview-close" type="button" onClick={onClose} aria-label="Close résumé preview">
-            <X size={20} aria-hidden="true" />
-          </button>
         </header>
-        <div className="resume-preview-actions">
-          <a href={resumeUrl} download>
-            <Download size={15} aria-hidden="true" /> Download PDF
-          </a>
-          <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
-            View Full PDF <ExternalLink size={15} aria-hidden="true" />
-          </a>
-        </div>
         <iframe className="resume-preview-frame" src={resumeUrl} title="Khaleed Mogaji résumé PDF preview" />
       </section>
     </div>

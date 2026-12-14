@@ -1,48 +1,38 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FileText, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
+import { BriefcaseBusiness, FileText, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 import ResumeSideDrawer from "../ui/ResumeSideDrawer";
 
 const navItems = [
   { id: "work", label: "Work", Icon: Layers3 },
-  { id: "about", label: "About", Icon: UserRound, route: "/about" },
+  { id: "about", label: "About", Icon: UserRound },
+  { id: "experience", label: "Experience", Icon: BriefcaseBusiness },
   { id: "resume", label: "Résumé", Icon: FileText, action: "resume" },
 ];
-const mobileNavItems = [...navItems];
+const mobileNavItems = navItems;
 
-export default function Header({ activeSection }) {
+export default function Header({ activeSection, onOpenResume }) {
   const navigate = useNavigate();
   const location = useLocation();
   const headerRef = useRef(null);
   const menuPanelRef = useRef(null);
   const menuButtonRef = useRef(null);
-  const lastScrollY = useRef(0);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileNavHidden, setMobileNavHidden] = useState(false);
   const [headerHasFocus, setHeaderHasFocus] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const closeResumePreview = useCallback(() => setResumeOpen(false), []);
+  const [localResumeOpen, setLocalResumeOpen] = useState(false);
+  const closeLocalResume = useCallback(() => setLocalResumeOpen(false), []);
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (ticking) return;
       window.requestAnimationFrame(() => {
-        const currentY = window.scrollY;
-        const delta = currentY - lastScrollY.current;
-        setIsScrolled(currentY > 20);
+        setIsScrolled(window.scrollY > 20);
         const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-        setScrollProgress(totalHeight > 0 ? Math.min(Math.max(currentY / totalHeight, 0), 1) : 0);
-
-        if (mobileMenuOpen || headerHasFocus || currentY < 100) setIsHidden(false);
-        else if (delta > 5) setIsHidden(true);
-        else if (delta < -5) setIsHidden(false);
-
-        lastScrollY.current = currentY;
+        setScrollProgress(totalHeight > 0 ? Math.min(Math.max(window.scrollY / totalHeight, 0), 1) : 0);
         ticking = false;
       });
       ticking = true;
@@ -50,7 +40,7 @@ export default function Header({ activeSection }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [headerHasFocus, mobileMenuOpen]);
+  }, []);
 
   const closeMenu = useCallback((restoreFocus = true) => {
     setMobileMenuOpen(false);
@@ -62,35 +52,6 @@ export default function Header({ activeSection }) {
     window.addEventListener("resize", closeOnResize);
     return () => window.removeEventListener("resize", closeOnResize);
   }, []);
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    let previousY = window.scrollY;
-    let frame = 0;
-    const handleMobileScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        const currentY = window.scrollY;
-        const delta = currentY - previousY;
-        const navHasFocus = document.querySelector(".mobile-bottom-nav")?.contains(document.activeElement);
-        if (!mobileQuery.matches || currentY < 80 || navHasFocus || delta < -5) setMobileNavHidden(false);
-        else if (delta > 5) setMobileNavHidden(true);
-        previousY = currentY;
-        frame = 0;
-      });
-    };
-    const handleBreakpointChange = () => {
-      previousY = window.scrollY;
-      setMobileNavHidden(false);
-    };
-    window.addEventListener("scroll", handleMobileScroll, { passive: true });
-    mobileQuery.addEventListener("change", handleBreakpointChange);
-    return () => {
-      window.removeEventListener("scroll", handleMobileScroll);
-      mobileQuery.removeEventListener("change", handleBreakpointChange);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [location.pathname]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
@@ -131,11 +92,8 @@ export default function Header({ activeSection }) {
     event.preventDefault();
     if (mobileMenuOpen) closeMenu();
     if (id === "resume") {
-      setResumeOpen(true);
-      return;
-    }
-    if (id === "about") {
-      navigate("/about");
+      if (onOpenResume) onOpenResume();
+      else setLocalResumeOpen(true);
       return;
     }
     if (location.pathname !== "/") {
@@ -152,12 +110,12 @@ export default function Header({ activeSection }) {
   };
 
   const renderNavItem = (item, mobile = false) => {
-    const isActive = item.id === "about" ? location.pathname === "/about" : activeSection === item.id;
+    const isActive = activeSection === item.id;
     if (item.action === "resume") {
       const Icon = item.Icon;
       return (
         <button key={item.id} type="button" onClick={(event) => handleNavClick(event, item.id)} className={`nav-link nav-button${mobile ? " mobile-nav-link" : ""}`} aria-haspopup="dialog">
-          {mobile && Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
+          {mobile && Icon && item.id !== "resume" && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
           <span>{item.label}</span>
         </button>
       );
@@ -200,7 +158,7 @@ export default function Header({ activeSection }) {
       />
       <header
         ref={headerRef}
-        className={`site-header sticky top-0 z-40 w-full${isScrolled ? " is-scrolled" : ""}${isHidden && !mobileMenuOpen && !headerHasFocus ? " is-hidden" : ""}${mobileMenuOpen ? " is-menu-open" : ""}`}
+        className={`site-header sticky top-0 z-40 w-full${isScrolled ? " is-scrolled" : ""}${mobileMenuOpen ? " is-menu-open" : ""}`}
         onFocusCapture={() => setHeaderHasFocus(true)}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setHeaderHasFocus(false);
@@ -249,34 +207,12 @@ export default function Header({ activeSection }) {
           inert={!mobileMenuOpen}
         >
           <nav className="mobile-navigation-links" aria-label="Mobile navigation">
-            {navItems.map((item) => renderNavItem(item, true))}
+            {mobileNavItems.map((item) => renderNavItem(item, true))}
           </nav>
         </div>
       </header>
       <div className="mobile-theme-toggle"><ThemeToggle /></div>
-      <nav className={`mobile-bottom-nav${mobileNavHidden ? " is-hidden" : ""}`} aria-label="Mobile section navigation" aria-hidden={mobileNavHidden} inert={mobileNavHidden}>
-        {mobileNavItems.map(({ id, label, Icon, href, external }) => {
-          const isActive = id === "about" ? location.pathname === "/about" : activeSection === id;
-          const destination = href || (id === "about" ? "/about" : id === "resume" ? "#resume-preview" : `#${id}`);
-          const handleClick = item => event => {
-            if (item.action === "resume") handleNavClick(event, item.id);
-            else if (!item.external) handleNavClick(event, item.id);
-          };
-          return <a
-            key={id}
-            href={destination}
-            onClick={external ? undefined : handleClick({ id, action: navItems.find(item => item.id === id)?.action })}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noopener noreferrer" : undefined}
-            aria-current={isActive ? "location" : undefined}
-            className={`mobile-bottom-nav-item${isActive ? " is-active" : ""}`}
-          >
-            {Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" />}
-            <span>{label}</span>
-          </a>;
-        })}
-      </nav>
-      <ResumeSideDrawer isOpen={resumeOpen} onClose={closeResumePreview} />
+      {!onOpenResume && <ResumeSideDrawer isOpen={localResumeOpen} onClose={closeLocalResume} />}
     </>
   );
 }
