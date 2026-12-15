@@ -84,7 +84,7 @@ export default function KMExperience() {
       <div className="km-canvas" ref={canvasRef} onPointerMove={movePointer}>
         <svg className="km-phrase-orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <motion.path
-            initial={false}
+            initial={{ d: createNetworkPath(nodes, center, null) }}
             d={createNetworkPath(nodes, center, 0)}
             animate={draggingIndex !== null
               ? { d: createNetworkPath(nodes, center, null) }
@@ -98,7 +98,7 @@ export default function KMExperience() {
           <motion.span
             className={`km-floating-phrase${index < 2 ? " is-top-node" : ""}`}
             key={label}
-            initial={false}
+            initial={{ left: `${point.x}%`, top: `${point.y}%` }}
             role="button"
             tabIndex={0}
             aria-label={`${label}. Drag to reshape the network, or use the arrow keys to move it.`}
