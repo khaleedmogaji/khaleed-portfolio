@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { motion } from "framer-motion";
 import "./KMExperience.css";
 
@@ -16,8 +15,9 @@ const NODES = [
   { x: 82, y: 82 },
   { x: 18, y: 82 },
 ];
+const SHAPE_MOTION = { duration: 4.8, ease: "easeInOut", repeat: Infinity };
 
-function moveNode(point, center, activeIndex, amount = 10) {
+function moveNode(point, center, activeIndex, amount = 13) {
   const dx = point.x - center.x;
   const dy = point.y - center.y;
   const radius = Math.hypot(dx, dy) || 1;
@@ -34,7 +34,6 @@ function createNetworkPath(points, center, activeIndex) {
 }
 
 export default function KMExperience() {
-  const reduceMotion = useReducedMotion();
   const [nodes, setNodes] = useState(NODES);
   const [draggingIndex, setDraggingIndex] = useState(null);
   const canvasRef = useRef(null);
@@ -87,12 +86,12 @@ export default function KMExperience() {
           <motion.path
             initial={false}
             d={createNetworkPath(nodes, center, 0)}
-            animate={reduceMotion || draggingIndex !== null
+            animate={draggingIndex !== null
               ? { d: createNetworkPath(nodes, center, null) }
               : { d: [...paths, paths[0]] }}
-            transition={reduceMotion ? { duration: 0 } : draggingIndex !== null
+            transition={draggingIndex !== null
               ? { type: "spring", stiffness: 280, damping: 28 }
-              : { duration: 7, ease: "easeInOut", repeat: Infinity }}
+              : SHAPE_MOTION}
           />
         </svg>
         {phrases.map(({ label, point }, index) => (
@@ -114,15 +113,15 @@ export default function KMExperience() {
             onPointerCancel={finishPointer}
             onKeyDown={event => moveWithKeyboard(event, index)}
             style={{ left: `${point.x}%`, top: `${point.y}%` }}
-            animate={reduceMotion || draggingIndex !== null
+            animate={draggingIndex !== null
               ? { left: `${point.x}%`, top: `${point.y}%` }
               : {
                 left: phrasePositions[index].map(position => `${position.x}%`),
                 top: phrasePositions[index].map(position => `${position.y}%`),
               }}
-            transition={reduceMotion ? { duration: 0 } : draggingIndex !== null
+            transition={draggingIndex !== null
               ? { type: "spring", stiffness: 320, damping: 30 }
-              : { duration: 7, ease: "easeInOut", repeat: Infinity }}
+              : SHAPE_MOTION}
           >
             <span className="km-node-marker" aria-hidden="true"><span className="km-node-dot" /></span>
             <span className="km-node-label">{label}</span>
