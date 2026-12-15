@@ -18,7 +18,7 @@ const STARTS = [
   { x: 84, y: 59, rotation: 2 },
   { x: 65, y: 88, rotation: 5 },
   { x: 35, y: 88, rotation: 3 },
-  { x: 16, y: 59, rotation: -4 },
+  { x: 5, y: 59, rotation: -4 },
   { x: 23, y: 23, rotation: -3 },
 ];
 
