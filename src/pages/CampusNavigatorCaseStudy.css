@@ -13,6 +13,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(48px, 8vw, 96px) 24px 72px;
+  scroll-margin-top: 100px;
 }
 
 .campus-hero-copy { max-width: 940px; }
@@ -84,6 +85,10 @@
 .campus-hero-image > a:hover span,
 .campus-hero-image > a:focus-visible span { opacity: 1; }
 .campus-hero-image figcaption { margin-top: 9px; color: var(--campus-muted); font: 12px/1.5 "DM Sans", sans-serif; }
+.campus-meta .campus-meta-scope { grid-column: 1 / -1; }
+.campus-inline-link { display: inline-flex; align-items: center; gap: 5px; color: var(--campus-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--campus-text) 45%, transparent); text-underline-offset: 4px; transition: text-decoration-color 160ms ease; }
+.campus-inline-link:hover { text-decoration-color: currentColor; }
+.campus-inline-link svg { flex: 0 0 auto; }
 
 .campus-case-content {
   max-width: 1200px;
@@ -214,6 +219,7 @@
   .campus-meta div:nth-child(5),
   .campus-meta div:nth-child(6) { grid-column: auto; }
   .campus-meta div:nth-child(4) { grid-column: 1 / -1; }
+  .campus-meta .campus-meta-scope { grid-column: 1 / -1; }
   .campus-meta dd { font-size: 13px; }
   .campus-hero-image { margin-top: 30px; }
   .campus-hero-image > a span { right: 8px; bottom: 8px; opacity: 1; }

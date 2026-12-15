@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./SelectedWork.css";
@@ -52,13 +51,10 @@ function ProjectPanel({ project, index, count }) {
         <div className="selected-work-card-copy">
           <div className="selected-work-card-meta">
             <span>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-            <span>{project.year}</span>
           </div>
-          <p className="selected-work-category">{project.category}</p>
           <h3>{project.title}</h3>
           {project.role && <p className="selected-work-role"><span>Role</span>{project.role}</p>}
           <p className="selected-work-description">{project.description}</p>
-          <span className="selected-work-link">View Case Study <ArrowUpRight size={17} aria-hidden="true" /></span>
         </div>
 
         <div className="selected-work-visual" aria-hidden="true">
@@ -86,12 +82,8 @@ export default function WorkSection() {
         <header className="selected-work-intro" data-scroll-reveal>
           <span className="selected-work-kicker">01 — SELECTED WORK</span>
           <div className="selected-work-heading">
-            <h2 id="selected-work-title">From Ideas to Experiences</h2>
+            <h2 id="selected-work-title">Ideas into Design</h2>
             <p>A selection of digital products I've shaped through problem-solving, design and technology.</p>
-          </div>
-          <div className="selected-work-intro-footer">
-            <span>01–{String(projects.length).padStart(2, "0")} PROJECTS</span>
-            <span className="selected-work-scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
           </div>
         </header>
 
