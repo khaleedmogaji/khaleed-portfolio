@@ -9,9 +9,23 @@
 
 .km-canvas {
   position: relative;
-  width: 100%;
-  height: clamp(320px, 34vw, 430px);
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  height: auto;
+  margin-inline: auto;
   isolation: isolate;
+}
+
+.km-canvas::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-muted-subtle) 1px, transparent 1.35px);
+  background-size: 38px 38px;
+  opacity: 0.72;
+  mask-image: radial-gradient(ellipse at center, #000 0%, rgb(0 0 0 / 68%) 30%, transparent 76%);
 }
 
 .km-phrase-orbit {
@@ -21,7 +35,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: var(--color-muted);
+  color: var(--color-text);
   pointer-events: none;
 }
 
@@ -29,7 +43,7 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 0.9;
-  stroke-opacity: 0.42;
+  stroke-opacity: 0.68;
   vector-effect: non-scaling-stroke;
 }
 
@@ -85,27 +99,53 @@
   position: absolute;
   z-index: 3;
   max-width: 46%;
-  padding: 5px 1px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--color-muted);
-  font: 500 12px/1.25 "DM Sans", system-ui, sans-serif;
+  font: 500 10px/1.25 "DM Sans", system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-align: center;
   white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
   user-select: none;
   touch-action: none;
   cursor: grab;
+  pointer-events: auto;
   transform: translate(-50%, -50%);
   transition: color 180ms ease, opacity 100ms linear;
 }
 
 .km-floating-phrase:hover { color: var(--color-text); }
 .km-floating-phrase.is-placed {
-  padding: 3px 5px;
-  background: var(--color-bg);
   color: var(--color-text);
 }
+
+.km-node-marker {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.km-node-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.km-node-label { max-width: 46vw; }
+.km-floating-phrase.is-top-node { flex-direction: column-reverse; }
+.km-floating-phrase:hover .km-node-marker { transform: scale(1.06); }
 
 .km-floating-phrase.is-selected {
   color: var(--color-text);
@@ -141,27 +181,25 @@
 }
 
 @media (max-width: 1024px) and (min-width: 768px) {
-  .km-canvas { height: 320px; }
-  .km-floating-phrase,
+  .km-floating-phrase { font-size: 9px; }
   .km-drag-ghost { font-size: 10px; }
 }
 
 @media (max-width: 767px) {
   .km-experience { max-width: 560px; justify-self: center; }
-  .km-canvas { height: clamp(300px, 90vw, 370px); }
-  .km-floating-phrase,
+  .km-floating-phrase { font-size: 10px; }
   .km-drag-ghost { font-size: 11px; }
 }
 
 @media (max-width: 390px) {
-  .km-canvas { height: 310px; }
   .km-letter-unit[data-km-letter="K"] .km-letter { left: 25%; }
   .km-letter-unit[data-km-letter="M"] .km-letter { left: -25%; }
-  .km-floating-phrase,
+  .km-floating-phrase { font-size: 9px; }
   .km-drag-ghost { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .km-floating-phrase,
   .km-drag-ghost { transition: none !important; }
+  .km-node-marker { transition: none !important; }
 }
