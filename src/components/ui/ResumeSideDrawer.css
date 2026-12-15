@@ -12,8 +12,8 @@
 .resume-preview-dialog {
   display: flex;
   flex-direction: column;
-  width: min(100%, 1080px);
-  height: min(88dvh, 960px);
+  width: min(92vw, 1280px);
+  height: min(94dvh, 1000px);
   min-height: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -95,7 +95,7 @@
 
 @media (max-width: 760px) {
   .resume-preview-backdrop { padding: 16px; }
-  .resume-preview-dialog { height: min(88dvh, 900px); border-radius: 22px; }
+  .resume-preview-dialog { width: min(100%, 1280px); height: min(92dvh, 960px); border-radius: 22px; }
   .resume-preview-header { gap: 14px; min-height: 74px; padding: 12px 16px 12px 20px; }
   .resume-preview-toolbar { gap: 6px; }
   .resume-preview-toolbar a { min-height: 42px; gap: 5px; padding-inline: 10px; font-size: 12px; }

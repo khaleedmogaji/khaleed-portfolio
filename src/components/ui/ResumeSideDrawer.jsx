@@ -6,7 +6,6 @@ const resumeUrl = "/Khaleed_Mogaji_Product_Designer_CV.pdf";
 
 export default function ResumeSideDrawer({ isOpen, onClose }) {
   const dialogRef = useRef(null);
-  const closeButtonRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -14,7 +13,7 @@ export default function ResumeSideDrawer({ isOpen, onClose }) {
     const previousOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement;
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    dialogRef.current?.focus({ preventScroll: true });
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -28,6 +27,11 @@ export default function ResumeSideDrawer({ isOpen, onClose }) {
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      if (document.activeElement === dialogRef.current) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -49,7 +53,7 @@ export default function ResumeSideDrawer({ isOpen, onClose }) {
 
   return (
     <div className="resume-preview-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section ref={dialogRef} className="resume-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-preview-title">
+      <section ref={dialogRef} className="resume-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-preview-title" tabIndex={-1}>
         <header className="resume-preview-header">
           <h2 id="resume-preview-title">Résumé</h2>
           <div className="resume-preview-toolbar">
@@ -59,12 +63,16 @@ export default function ResumeSideDrawer({ isOpen, onClose }) {
             <a className="resume-preview-download" href={resumeUrl} download>
               <Download size={16} aria-hidden="true" /> Download PDF
             </a>
-            <button ref={closeButtonRef} className="resume-preview-close" type="button" onClick={onClose} aria-label="Close résumé preview">
+            <button className="resume-preview-close" type="button" onClick={onClose} aria-label="Close résumé preview">
               <X size={24} aria-hidden="true" />
             </button>
           </div>
         </header>
-        <iframe className="resume-preview-frame" src={resumeUrl} title="Khaleed Mogaji résumé PDF preview" />
+        <iframe
+          className="resume-preview-frame"
+          src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+          title="Khaleed Mogaji résumé PDF preview"
+        />
       </section>
     </div>
   );
