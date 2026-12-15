@@ -1,35 +1,21 @@
 ﻿export const experienceData = [
   {
-    period: "2026 — Present",
+    period: "2026 to Present",
     role: "Co-founder & Product Designer",
     company: "Trudit (Pre-launch)",
-    type: "Startup Initiative",
-    description: "Leading product design for a recruitment and professional networking platform connecting companies, candidates and professionals."
+    description: "Leading product design for a recruitment and professional networking platform."
   },
   {
-    period: "2025 — Present",
+    period: "2025 to Present",
     role: "UI/UX Designer",
     company: "Kenpact Solutions, Lagos",
-    type: "Contract & Product Collaboration",
-    description: "Collaborate on digital product design projects, developing interface layouts and organizing design system resources to support consistent team workflows."
+    description: "Designing interface layouts and organizing design system resources for consistent team workflows."
   },
   {
-    period: "April 2025 — September 2025",
-    role: "UI/UX Design & Social Media Intern",
+    period: "Apr to Sep 2025",
+    role: "UI/UX Design Intern",
     company: "Optiedge Nigeria Ltd.",
-    type: "Professional Internship",
-    description: "Contributed to UI/UX and digital design projects across SaaS, BRT, CBT, and healthcare-related initiatives.",
-    highlights: [
-      "Collaborated with the design team on interface layouts for the Optismart portal.",
-      "Created social media graphics and digital content, including publishing and managing company social media accounts."
-    ]
-  },
-  {
-    period: "April 2026 — August 2026",
-    role: "Computer Operator",
-    company: "Autoreg Center, Lagos",
-    type: "Administrative & Technical Operations",
-    description: "Provided administrative support and assisted users with online payment processing and digital documentation systems."
+    description: "Designed interface layouts for the Optismart portal across SaaS, healthcare and other projects."
   }
 ];
 

@@ -6,6 +6,7 @@ import {
   ChatGPTIcon,
   CodexIcon,
   GeminiIcon,
+  NotionIcon,
   VSCodeIcon,
 } from "../ui/ToolIcons";
 import "./AboutAndToolsSection.css";
@@ -19,16 +20,16 @@ const tools = [
   { name: "Gemini", icon: GeminiIcon },
   { name: "Codex", icon: CodexIcon, color: true },
   { name: "VS Code", icon: VSCodeIcon },
-  { name: "Notion", src: "/notion-logo.svg", darkContrast: true },
+  { name: "Notion", icon: NotionIcon },
 ];
 
-export function AboutBiographySection() {
+export function AboutBiographySection({ showTools = false }) {
   const sectionRef = useRef(null);
   useScrollReveal(sectionRef);
 
   return (
     <section id="about" ref={sectionRef} className="about-tools-section about-page-section" aria-labelledby="about-title">
-      <div className="about-page-inner">
+      <div className={`about-page-inner${showTools ? " about-biography-layout" : ""}`}>
         <div className="about-copy-column">
           <p className="about-section-label" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>02 — ABOUT ME</p>
           <h1 id="about-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>A journey shaped by problem-solving</h1>
@@ -47,6 +48,27 @@ export function AboutBiographySection() {
             </p>
           </div>
         </div>
+        {showTools && (
+          <aside className="about-tools-subsection" aria-labelledby="about-tools-title">
+            <h2 id="about-tools-title">Tools I Use</h2>
+            <ul className="about-logo-grid" aria-label="Tools used in my workflow">
+              {tools.map(({ name, icon: Icon, src }, index) => (
+                <li key={name}>
+                  <span
+                    className="about-logo-item"
+                    role="img"
+                    aria-label={name}
+                    tabIndex={0}
+                    data-tooltip={name}
+                    style={{ "--logo-index": index }}
+                  >
+                    {src ? <img className="about-logo-mark" src={src} alt="" loading="lazy" /> : <Icon className="about-logo-mark" />}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
     </section>
   );

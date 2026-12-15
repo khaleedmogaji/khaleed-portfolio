@@ -47,7 +47,7 @@ export default function HomePage() {
         <WorkSection />
 
         {/* 4. About Me */}
-        <AboutBiographySection />
+        <AboutBiographySection showTools />
 
         {/* 5. Experience */}
         <ExperienceSection eyebrow="03 — MY EXPERIENCE" title="Where I've Contributed" />

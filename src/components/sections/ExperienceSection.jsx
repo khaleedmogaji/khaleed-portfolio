@@ -3,23 +3,6 @@ import { experienceData } from "../../data/experience";
 import "./ExperienceSection.css";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
-const periodStart = (period) => Date.parse(period.split(/\s[—–-]\s/)[0]) || 0;
-const periodEnd = (period) => {
-  const parts = period.split(/\s[—–-]\s/);
-  return parts.length > 1 ? Date.parse(parts[1]) || periodStart(period) : periodStart(period);
-};
-
-const chronologicalExperience = [...experienceData].sort((a, b) => {
-  const aIsAutoreg = a.company === "Autoreg Center, Lagos";
-  const bIsAutoreg = b.company === "Autoreg Center, Lagos";
-  if (aIsAutoreg !== bIsAutoreg) return aIsAutoreg ? 1 : -1;
-
-  const aCurrent = a.period.includes("Present");
-  const bCurrent = b.period.includes("Present");
-  if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;
-  return aCurrent ? periodStart(b.period) - periodStart(a.period) : periodEnd(b.period) - periodEnd(a.period);
-});
-
 export default function ExperienceSection({ eyebrow = "04 — EXPERIENCE", title = "Experience" }) {
   const sectionRef = useRef(null);
   const listRef = useRef(null);
@@ -83,9 +66,6 @@ export default function ExperienceSection({ eyebrow = "04 — EXPERIENCE", title
         <header className="experience-editorial-header">
           <p className="experience-editorial-kicker" data-scroll-reveal style={{ "--reveal-delay": "0ms" }}>{eyebrow}</p>
           <h2 id="experience-title" data-scroll-reveal style={{ "--reveal-delay": "70ms" }}>{title}</h2>
-          <p className="experience-editorial-intro" data-scroll-reveal style={{ "--reveal-delay": "140ms" }}>
-            Building, collaborating and contributing across digital products and creative teams.
-          </p>
         </header>
 
         <div className="experience-editorial-list" ref={listRef}>
@@ -94,7 +74,7 @@ export default function ExperienceSection({ eyebrow = "04 — EXPERIENCE", title
             className="experience-timeline-progress"
             aria-hidden="true"
           />
-          {chronologicalExperience.map((item, index) => (
+          {experienceData.map((item, index) => (
             <article
               className={`experience-entry${index === 0 ? " is-featured" : ""}`}
               key={`${item.company}-${item.role}`}
@@ -107,13 +87,6 @@ export default function ExperienceSection({ eyebrow = "04 — EXPERIENCE", title
               <div className="experience-entry-content">
                 <h4>{item.role}</h4>
                 <p className="experience-entry-description">{item.description}</p>
-                {item.highlights?.length > 0 && (
-                  <ul>
-                    {item.highlights.slice(0, index === 0 ? 3 : 2).map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
             </article>
           ))}

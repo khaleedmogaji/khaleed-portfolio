@@ -165,7 +165,6 @@ export default function Header({ onOpenResume }) {
         <div className="header-container max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-4">
           <a href="/" onClick={handleBrandClick} className="header-brand" aria-label="Khaleed Mogaji home">
             <img src="/khaleed-mogaji-logo.webp" alt="" width="40" height="40" decoding="async" />
-            <span className="header-brand-name">Khaleed Mogaji</span>
           </a>
 
           <nav className="header-desktop-nav items-center gap-7" aria-label="Main">
