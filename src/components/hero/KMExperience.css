@@ -9,7 +9,7 @@
 
 .km-canvas {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 360px);
   aspect-ratio: 1;
   height: auto;
   margin-inline: auto;
@@ -98,7 +98,8 @@
 .km-drag-ghost {
   position: absolute;
   z-index: 3;
-  max-width: 46%;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -106,11 +107,8 @@
   font: 500 10px/1.25 "DM Sans", system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-align: center;
-  white-space: nowrap;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
+  display: grid;
+  place-items: center;
   user-select: none;
   touch-action: none;
   cursor: grab;
@@ -130,7 +128,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  border: 1px solid currentColor;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
   background: var(--color-bg);
   transition: transform 180ms ease, border-color 180ms ease;
@@ -143,8 +141,19 @@
   background: currentColor;
 }
 
-.km-node-label { max-width: 46vw; }
-.km-floating-phrase.is-top-node { flex-direction: column-reverse; }
+.km-node-label {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  max-width: min(44vw, 180px);
+  transform: translateX(-50%);
+  color: var(--color-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.km-floating-phrase.is-top-node .km-node-label { bottom: calc(100% + 7px); }
+.km-floating-phrase:not(.is-top-node) .km-node-label { top: calc(100% + 7px); }
 .km-floating-phrase:hover .km-node-marker { transform: scale(1.06); }
 
 .km-floating-phrase.is-selected {
@@ -187,6 +196,7 @@
 
 @media (max-width: 767px) {
   .km-experience { max-width: 560px; justify-self: center; }
+  .km-canvas { width: min(100%, 300px); }
   .km-floating-phrase { font-size: 10px; }
   .km-drag-ghost { font-size: 11px; }
 }

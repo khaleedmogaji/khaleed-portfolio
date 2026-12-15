@@ -17,7 +17,7 @@ const NODES = [
   { x: 18, y: 82 },
 ];
 
-function moveNode(point, center, activeIndex, amount = 5) {
+function moveNode(point, center, activeIndex, amount = 10) {
   const dx = point.x - center.x;
   const dy = point.y - center.y;
   const radius = Math.hypot(dx, dy) || 1;
@@ -92,7 +92,7 @@ export default function KMExperience() {
               : { d: [...paths, paths[0]] }}
             transition={reduceMotion ? { duration: 0 } : draggingIndex !== null
               ? { type: "spring", stiffness: 280, damping: 28 }
-              : { duration: 12, ease: "easeInOut", repeat: Infinity }}
+              : { duration: 7, ease: "easeInOut", repeat: Infinity }}
           />
         </svg>
         {phrases.map(({ label, point }, index) => (
@@ -122,7 +122,7 @@ export default function KMExperience() {
               }}
             transition={reduceMotion ? { duration: 0 } : draggingIndex !== null
               ? { type: "spring", stiffness: 320, damping: 30 }
-              : { duration: 12, ease: "easeInOut", repeat: Infinity }}
+              : { duration: 7, ease: "easeInOut", repeat: Infinity }}
           >
             <span className="km-node-marker" aria-hidden="true"><span className="km-node-dot" /></span>
             <span className="km-node-label">{label}</span>
