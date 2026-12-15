@@ -72,13 +72,14 @@ export default function ProjectCaseStudyShell() {
   const didMount = useRef(false);
   const lastBackScrollY = useRef(0);
   const [backLinkHidden, setBackLinkHidden] = useState(false);
+  const [revealRefresh, setRevealRefresh] = useState(0);
   const transitionRef = useRef(null);
   const index = currentProjectIndex(location.pathname);
   const previousIndex = currentProjectIndex(previousPath.current);
   const routeDirection = index >= 0 && previousIndex >= 0 ? (index >= previousIndex ? 1 : -1) : navigationType === "POP" ? -1 : 1;
   const direction = navigationType === "POP" ? routeDirection : (location.state?.projectDirection ?? routeDirection);
 
-  useScrollReveal(transitionRef, "[data-scroll-reveal]", location.pathname);
+  useScrollReveal(transitionRef, "[data-scroll-reveal]", revealRefresh);
 
   const savedScrollY = navigationType === "POP"
     ? (scrollPositions.current.get(location.key) ?? location.state?.projectScrollY)
@@ -168,8 +169,11 @@ export default function ProjectCaseStudyShell() {
           }}
           transition={{ duration:reduceMotion?0:.25, ease:[.22,.72,.22,1] }}
           onAnimationComplete={phase => {
-            if (phase === "center" && Number.isFinite(savedScrollY)) {
-              window.scrollTo({ top: savedScrollY, behavior: "instant" });
+            if (phase === "center") {
+              setRevealRefresh(version => version + 1);
+              if (Number.isFinite(savedScrollY)) {
+                window.scrollTo({ top: savedScrollY, behavior: "instant" });
+              }
             }
           }}
         >

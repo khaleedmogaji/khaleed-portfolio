@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { BriefcaseBusiness, FileText, Layers3, Menu, MessageCircle, UserRound, X } from "lucide-react";
+import { BriefcaseBusiness, FileText, Layers3, Menu, UserRound, X } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { useLocation, useNavigate } from "react-router-dom";
 import ResumeSideDrawer from "../ui/ResumeSideDrawer";
@@ -181,7 +181,6 @@ export default function Header({ onOpenResume }) {
               onClick={(event) => handleNavClick(event, "contact")}
               className="header-contact"
             >
-              <MessageCircle className="contact-phone-icon" size={17} aria-hidden="true" />
               <span className="header-contact-desktop-label">Get in Touch</span>
               <span className="header-contact-mobile-label">Get in Touch</span>
             </a>

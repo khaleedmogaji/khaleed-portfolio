@@ -114,18 +114,15 @@
 .hero-actions.hero-reveal { animation-delay: 160ms; }
 .typewriter-cursor { background: var(--color-text); animation: typewriterBlink 500ms steps(1,start) infinite; }
 .typewriter-cursor-fading { animation: typewriterBlink 500ms steps(1,start) infinite, cursorFadeOut 1500ms ease-out 0ms forwards; }
-.header-contact { height:40px; padding:0 12px; border:0; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; font:500 14px/1 inherit; cursor:pointer; transition:transform 160ms ease,box-shadow 160ms ease,background-color 160ms ease,color 160ms ease; }
+.header-contact { height:40px; padding:0 12px; border:0; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; flex:none; font:500 14px/1 inherit; cursor:pointer; transition:transform 160ms ease,box-shadow 160ms ease,background-color 160ms ease,color 160ms ease; }
 .header-contact-mobile-label { display:none; }
 .header-contact:hover { transform:translateY(-2px); box-shadow:0 5px 14px rgba(0,0,0,.14); }
 .header-contact:active { transform:scale(.96); transition-duration:100ms; }
 .header-contact:focus-visible,.theme-switch:focus-visible { outline:2px solid var(--color-text); outline-offset:3px; }
-.contact-phone-icon { flex:none; }
-.header-contact:hover .contact-phone-icon { animation:phone-ring 500ms ease-in-out 1; }
-@keyframes phone-ring { 0%,100%{transform:rotate(0)} 16%,50%,84%{transform:rotate(-14deg)} 33%,67%{transform:rotate(14deg)} }
 .theme-switch { width:40px; height:40px; padding:0; border:1px solid var(--color-border); border-radius:50%; background:var(--color-surface); color:var(--color-text); display:inline-grid; place-items:center; flex:none; cursor:pointer; transition:background-color 180ms ease,border-color 180ms ease,transform 180ms ease; }
 .theme-switch:hover { border-color:var(--color-text); transform:translateY(-1px); }
 .theme-switch:active { transform:scale(.96); }
-@media(prefers-reduced-motion:reduce){.theme-switch,.header-contact{transition:none!important}.header-contact:hover .contact-phone-icon{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.theme-switch,.header-contact{transition:none!important}}
 #contact { scroll-margin-top: 96px; }
 @media (max-width: 767px) {
   .portfolio-hero { min-height: 50vh; padding-top: 24px; }
@@ -625,8 +622,7 @@ html.js-ready .stagger-item.is-visible {
   .header-container { gap:8px; padding-left:var(--content-gutter); padding-right:var(--content-gutter); }
   .header-brand { gap:8px; min-width:0; }
   .header-actions { gap:8px!important; }
-  .header-contact { height:44px; min-height:44px; padding:0 10px; gap:6px; font-size:12px; }
-  .header-contact svg { width:15px; height:15px; }
+  .header-contact { height:44px; min-height:44px; padding:0 10px; font-size:12px; }
   .header-contact .header-contact-desktop-label { display:none; }
   .header-contact-mobile-label { display:inline; }
   .header-top-cv { display:none!important; }
