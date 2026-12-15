@@ -6,7 +6,10 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 export default function Footer() {
   const footerRef = useRef(null);
   useScrollReveal(footerRef);
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollToTop = () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
+  };
 
   return (
     <footer className="portfolio-footer" ref={footerRef}>

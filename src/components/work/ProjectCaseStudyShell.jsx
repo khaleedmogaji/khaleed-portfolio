@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Header from "../layout/Header";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./ProjectCaseStudyShell.css";
 
 const projects = [
@@ -71,10 +72,13 @@ export default function ProjectCaseStudyShell() {
   const didMount = useRef(false);
   const lastBackScrollY = useRef(0);
   const [backLinkHidden, setBackLinkHidden] = useState(false);
+  const transitionRef = useRef(null);
   const index = currentProjectIndex(location.pathname);
   const previousIndex = currentProjectIndex(previousPath.current);
   const routeDirection = index >= 0 && previousIndex >= 0 ? (index >= previousIndex ? 1 : -1) : navigationType === "POP" ? -1 : 1;
   const direction = navigationType === "POP" ? routeDirection : (location.state?.projectDirection ?? routeDirection);
+
+  useScrollReveal(transitionRef, "[data-scroll-reveal]", location.pathname);
 
   const savedScrollY = navigationType === "POP"
     ? (scrollPositions.current.get(location.key) ?? location.state?.projectScrollY)
@@ -150,6 +154,7 @@ export default function ProjectCaseStudyShell() {
     <div className="case-study-transition-frame">
       <AnimatePresence initial={false} mode="wait" custom={direction}>
         <motion.div
+          ref={transitionRef}
           key={location.pathname}
           className="case-study-transition"
           custom={direction}

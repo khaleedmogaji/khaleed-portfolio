@@ -45,7 +45,7 @@ export const resumeMeta = {
   title: "Product Designer | UI/UX Designer",
   location: "Lagos, Nigeria",
   email: "khaleedmogaji@gmail.com",
-  phone: "09167850300",
+  phone: "+2349167850300",
   github: "https://github.com/khaleedmogaji",
   linkedin: "https://www.linkedin.com/in/khalid-mogaji-880985213",
   summary: "Product Designer and Computer Science graduate focused on designing functional, user-centred digital products. Co-founded Trudit, a recruitment and professional networking platform, where I lead product design across information architecture, verification systems, role permissions and core user journeys. I also conceived and delivered LASU Campus Navigator, a web application taken from concept to deployment."

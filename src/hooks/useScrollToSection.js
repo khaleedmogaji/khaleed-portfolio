@@ -11,18 +11,13 @@ export function useScrollToSection() {
     // If not on the homepage, first navigate home then scroll
     if (location.pathname !== "/") {
       navigate(`/#${targetId}`);
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 100);
       return;
     }
 
     const element = document.getElementById(targetId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
       window.history.pushState(null, "", `#${targetId}`);
     }
   }, [location.pathname, navigate]);

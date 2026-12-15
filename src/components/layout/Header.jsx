@@ -143,7 +143,10 @@ export default function Header({ onOpenResume }) {
   const handleBrandClick = (event) => {
     event.preventDefault();
     if (location.pathname !== "/") navigate("/");
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    else {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
+    }
     closeMenu(false);
   };
 

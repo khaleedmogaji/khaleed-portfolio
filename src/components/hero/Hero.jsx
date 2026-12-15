@@ -1,11 +1,16 @@
+import { useRef } from "react";
 import { MapPin } from "lucide-react";
 import IdentityNetwork from "./IdentityNetwork";
 import DocsTypingHeadline from "./DocsTypingHeadline";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 export default function Hero() {
-  return <section className="portfolio-hero premium-hero">
+  const heroRef = useRef(null);
+  useScrollReveal(heroRef);
+
+  return <section ref={heroRef} className="portfolio-hero premium-hero">
     <div className="premium-hero-inner">
-      <div className="premium-intro">
+      <div className="premium-intro" data-scroll-reveal>
         <p className="premium-hero-greeting">Hi, I'm Khaleed</p>
         <DocsTypingHeadline />
         <p className="premium-description">I design digital products that balance user needs, business goals and technology to solve real problems.</p>

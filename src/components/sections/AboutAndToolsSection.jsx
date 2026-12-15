@@ -50,10 +50,10 @@ export function AboutBiographySection({ showTools = false }) {
         </div>
         {showTools && (
           <aside className="about-tools-subsection" aria-labelledby="about-tools-title">
-            <h2 id="about-tools-title">Tools I Use</h2>
+          <h2 id="about-tools-title" data-scroll-reveal style={{ "--reveal-delay": "110ms" }}>Tools I Use</h2>
             <ul className="about-logo-grid" aria-label="Tools used in my workflow">
               {tools.map(({ name, icon: Icon, src }, index) => (
-                <li key={name}>
+                <li key={name} data-scroll-reveal style={{ "--reveal-delay": `${150 + index * 35}ms` }}>
                   <span
                     className="about-logo-item"
                     role="img"

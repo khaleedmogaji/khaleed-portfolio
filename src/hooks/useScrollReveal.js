@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export function useScrollReveal(rootRef, selector = "[data-scroll-reveal]") {
+export function useScrollReveal(rootRef, selector = "[data-scroll-reveal]", refreshKey = null) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -19,9 +19,9 @@ export function useScrollReveal(rootRef, selector = "[data-scroll-reveal]") {
         entry.target.classList.add("is-revealed");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [rootRef, selector]);
+  }, [rootRef, selector, refreshKey]);
 }

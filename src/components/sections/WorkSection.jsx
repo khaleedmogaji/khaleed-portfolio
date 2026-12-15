@@ -1,59 +1,62 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./SelectedWork.css";
 
 const projects = [
   {
     title: "Trudit",
     year: "2026 — PRESENT",
-    category: "Product Design / Recruitment & Professional Networking",
+    category: "Product Design · Recruitment & Professional Networking",
     role: "Co-founder & Sole Product Designer",
-    description: "A recruitment and professional networking platform designed to make hiring more trustworthy through professional referrals, professional credibility and applicant screening.",
-    image: "/trudit-account-type-selection.png",
+    description: "Designing a recruitment and professional networking platform connecting companies, candidates and professionals.",
+    image: "/trudit-case-study/selected-work-entry.webp",
     imageAlt: "Trudit onboarding screen for choosing an individual or business account",
-    imageWidth: 1440,
-    imageHeight: 1000,
+    imageWidth: 1344,
+    imageHeight: 806,
     href: "/work/trudit",
+    imageStyle: "trudit",
   },
   {
     title: "LASU Campus Navigator",
     year: "2024 — 2026",
-    category: "Product Design / Web Application",
-    role: "Final-year project · Product design & development",
-    description: "A web-based campus navigation system designed to help students and visitors find locations and navigate Lagos State University.",
+    category: "Final-year project · Product design & development",
+    description: "A web-based campus navigation system helping students and visitors discover locations and navigate the Lagos State University campus.",
     image: "/lasu-campus-navigator-home.png",
-    imageAlt: "LASU Navigator homepage with campus wayfinding and building search",
+    imageAlt: "LASU Campus Navigator interface with building search and campus navigation actions",
     imageWidth: 899,
     imageHeight: 487,
     href: "/work/campus-navigator",
+    imageStyle: "campus",
   },
   {
     title: "Accountable Hour Series",
     year: "2025 — 2026",
-    category: "Digital Experience / Collaboration",
+    category: "UI/UX Design · Collaborative project",
     role: "UI/UX Designer · one of three designers",
-    description: "A professional development initiative connecting students and early-career professionals with practical learning, mentorship, industry insight and opportunities to connect.",
+    description: "A professional development initiative helping students and early-career professionals access practical learning, mentorship, industry insights and networking opportunities.",
     image: "/accountable-hour/selected-work-home.png",
-    imageAlt: "The Accountable Hour Series homepage design with mentor and event sections",
+    imageAlt: "Accountable Hour Series homepage introducing its professional development initiative",
     imageWidth: 1928,
     imageHeight: 1171,
     href: "/work/accountable-hour",
-    imageStyle: "long",
+    imageStyle: "accountable",
   },
 ];
 
-function ProjectPanel({ project, index, count, panelRef }) {
+function ProjectPanel({ project, index, count }) {
   return (
-    <li className={`selected-work-panel${project.imageStyle ? ` is-${project.imageStyle}` : ""}`} ref={panelRef}>
+    <li className={`selected-work-panel${project.imageStyle ? ` is-${project.imageStyle}` : ""}`} data-scroll-reveal style={{ "--reveal-delay": `${index * 55}ms` }}>
       <Link className="selected-work-card" to={project.href} aria-label={`View ${project.title} case study`}>
         <div className="selected-work-card-copy">
           <div className="selected-work-card-meta">
             <span>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
             <span>{project.year}</span>
           </div>
+          <p className="selected-work-category">{project.category}</p>
           <h3>{project.title}</h3>
-          <p className="selected-work-role"><span>Role</span>{project.role}</p>
+          {project.role && <p className="selected-work-role"><span>Role</span>{project.role}</p>}
           <p className="selected-work-description">{project.description}</p>
           <span className="selected-work-link">View Case Study <ArrowUpRight size={17} aria-hidden="true" /></span>
         </div>
@@ -67,7 +70,6 @@ function ProjectPanel({ project, index, count, panelRef }) {
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}
           />
-          <span className="selected-work-visual-index">{String(index + 1).padStart(2, "0")}</span>
         </div>
       </Link>
     </li>
@@ -75,31 +77,13 @@ function ProjectPanel({ project, index, count, panelRef }) {
 }
 
 export default function WorkSection() {
-  const panelsRef = useRef([]);
-  const introRef = useRef(null);
-
-  useEffect(() => {
-    const visiblePanels = panelsRef.current.filter(Boolean);
-    const revealTargets = [introRef.current, ...visiblePanels].filter(Boolean);
-    if (!("IntersectionObserver" in window)) {
-      revealTargets.forEach(target => target.classList.add("is-visible"));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-    revealTargets.forEach(target => observer.observe(target));
-    return () => observer.disconnect();
-  }, []);
+  const sectionRef = useRef(null);
+  useScrollReveal(sectionRef);
 
   return (
-    <section id="work" className="selected-work-editorial" aria-labelledby="selected-work-title">
+    <section id="work" ref={sectionRef} className="selected-work-editorial" aria-labelledby="selected-work-title">
       <div className="selected-work-inner">
-        <header className="selected-work-intro" ref={introRef}>
+        <header className="selected-work-intro" data-scroll-reveal>
           <span className="selected-work-kicker">01 — SELECTED WORK</span>
           <div className="selected-work-heading">
             <h2 id="selected-work-title">From Ideas to Experiences</h2>
@@ -118,7 +102,6 @@ export default function WorkSection() {
               project={project}
               index={index}
               count={projects.length}
-              panelRef={element => { panelsRef.current[index] = element; }}
             />
           ))}
         </ol>

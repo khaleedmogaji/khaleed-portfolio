@@ -19,7 +19,7 @@ const sections = [
 
 function ProjectFigure() {
   return (
-    <figure className="campus-hero-image">
+    <figure className="campus-hero-image" data-scroll-reveal>
       <a href="/lasu-campus-navigator-home.png" target="_blank" rel="noopener noreferrer" aria-label="Open the LASU Campus Navigator homepage screenshot at full size">
         <img
           src="/lasu-campus-navigator-home.png"
@@ -59,7 +59,7 @@ export default function CampusNavigatorCaseStudy() {
     <main className="campus-case">
       <article>
         <section className="campus-case-hero">
-          <div className="campus-hero-copy">
+          <div className="campus-hero-copy" data-scroll-reveal>
             <p className="campus-eyebrow">LASU CAMPUS NAVIGATOR <i aria-hidden="true" /> PRODUCT DESIGN · WEB APPLICATION · ACADEMIC PROJECT</p>
             <h1>Designing a better way to navigate Lagos State University</h1>
             <p className="campus-lede">Finding your way around an unfamiliar university campus can be challenging. General map services do not always provide the campus-specific information people need to locate buildings, facilities and pedestrian pathways.</p>
@@ -91,7 +91,7 @@ export default function CampusNavigatorCaseStudy() {
           </aside>
 
           <div className="campus-case-sections">
-            <section id="opportunity" className="campus-story">
+            <section id="opportunity" className="campus-story" data-scroll-reveal>
               <p className="campus-story-index"><span>01</span> THE OPPORTUNITY</p>
               <div className="campus-story-copy">
                 <h2>Make campus navigation easier and more accessible.</h2>
@@ -108,7 +108,7 @@ export default function CampusNavigatorCaseStudy() {
                 </ul>
                 <h3>How I would measure success</h3>
                 <p>For this individual academic project, I identified possible evaluation indicators. These are intended measures, not quantified results from the completed project.</p>
-                <div className="campus-success-table-wrap" role="region" aria-label="Potential campus navigation success measures" tabIndex="0">
+                <div className="campus-success-table-wrap" data-scroll-reveal role="region" aria-label="Potential campus navigation success measures" tabIndex="0">
                   <table className="campus-success-table"><thead><tr><th>Success indicator</th><th>What it would help measure</th></tr></thead><tbody>
                     <tr><td>Destination search success</td><td>Whether users can find their intended locations.</td></tr>
                     <tr><td>Navigation task completion</td><td>Whether users can complete a journey to a selected destination.</td></tr>
@@ -120,7 +120,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="problem" className="campus-story campus-approach">
+            <section id="problem" className="campus-story campus-approach" data-scroll-reveal>
               <p className="campus-story-index"><span>02</span> UNDERSTANDING THE PROBLEM</p>
               <div className="campus-story-copy">
                 <h2>Start with the experience of navigating an unfamiliar campus.</h2>
@@ -137,12 +137,12 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="decisions" className="campus-story">
+            <section id="decisions" className="campus-story" data-scroll-reveal>
               <p className="campus-story-index"><span>03</span> FROM USER NEEDS TO PRODUCT DECISIONS</p>
               <div className="campus-story-copy">
                 <h2>Connect the navigation challenges to useful product features.</h2>
                 <p>I approached the application as a connected navigation journey rather than a collection of independent features.</p>
-                <div className="campus-success-table-wrap" role="region" aria-label="User needs and product decisions" tabIndex="0">
+                <div className="campus-success-table-wrap" data-scroll-reveal role="region" aria-label="User needs and product decisions" tabIndex="0">
                   <table className="campus-success-table"><thead><tr><th>Identified need</th><th>Product decision</th></tr></thead><tbody>
                     <tr><td>Find specific campus locations</td><td>Search and location filtering</td></tr>
                     <tr><td>Understand where places are situated</td><td>Interactive campus map</td></tr>
@@ -158,7 +158,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="design" className="campus-story campus-features">
+            <section id="design" className="campus-story campus-features" data-scroll-reveal>
               <p className="campus-story-index"><span>04</span> DESIGNING THE NAVIGATION EXPERIENCE</p>
               <div className="campus-story-copy">
                 <h2>Bring campus discovery, route guidance and information together.</h2>
@@ -175,7 +175,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="implementation" className="campus-story">
+            <section id="implementation" className="campus-story" data-scroll-reveal>
               <p className="campus-story-index"><span>05</span> DESIGN &amp; TECHNICAL IMPLEMENTATION</p>
               <div className="campus-story-copy">
                 <h2>Turn the designed experience into a working product.</h2>
@@ -193,7 +193,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="evaluation" className="campus-story campus-approach">
+            <section id="evaluation" className="campus-story campus-approach" data-scroll-reveal>
               <p className="campus-story-index"><span>06</span> EVALUATING THE EXPERIENCE</p>
               <div className="campus-story-copy">
                 <h2>Test whether people could understand and use the navigation experience.</h2>
@@ -207,7 +207,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="outcomes" className="campus-story">
+            <section id="outcomes" className="campus-story" data-scroll-reveal>
               <p className="campus-story-index"><span>07</span> OUTCOMES &amp; IMPACT</p>
               <div className="campus-story-copy">
                 <h2>From an identified navigation problem to a working campus solution.</h2>
@@ -223,7 +223,7 @@ export default function CampusNavigatorCaseStudy() {
               </div>
             </section>
 
-            <section id="reflection" className="campus-story campus-reflection">
+            <section id="reflection" className="campus-story campus-reflection" data-scroll-reveal>
               <p className="campus-story-index"><span>08</span> REFLECTION &amp; NEXT STEPS</p>
               <div className="campus-story-copy">
                 <h2>Designing a product means thinking beyond the interface.</h2>
@@ -239,7 +239,7 @@ export default function CampusNavigatorCaseStudy() {
           </div>
         </div>
 
-        <section className="campus-explore" aria-labelledby="campus-explore-title">
+        <section className="campus-explore" aria-labelledby="campus-explore-title" data-scroll-reveal>
           <div>
             <p className="campus-eyebrow">EXPLORE THE APPLICATION</p>
             <h2 id="campus-explore-title">LASU Campus Navigator</h2>

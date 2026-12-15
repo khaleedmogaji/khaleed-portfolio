@@ -42,7 +42,7 @@ const decisions = [
 ];
 
 function Figure({ src, href = src, alt, caption, width = 1920, height }) {
-  return <figure className="ahs-figure">
+  return <figure className="ahs-figure" data-scroll-reveal>
     <a href={href} target="_blank" rel="noreferrer" aria-label={`Open full-size item: ${caption}`}>
       <img src={src} alt={alt} width={width} height={height} loading="lazy" />
       <span className="ahs-figure-open">Open full image <ArrowUpRight size={14} aria-hidden="true" /></span>
@@ -53,7 +53,7 @@ function Figure({ src, href = src, alt, caption, width = 1920, height }) {
 
 function FlowFigure({ number, title, description, src, width, height }) {
   const caption = `User flow ${number} · ${title}`;
-  return <div className="ahs-flow-item">
+  return <div className="ahs-flow-item" data-scroll-reveal>
     <div className="ahs-flow-copy">
       <span>{number}</span>
       <div><h4>{title}</h4><p>{description}</p></div>
@@ -71,7 +71,7 @@ function FlowFigure({ number, title, description, src, width, height }) {
 }
 
 function InformationArchitectureFigure() {
-  return <figure className="ahs-figure ahs-ia-figure">
+  return <figure className="ahs-figure ahs-ia-figure" data-scroll-reveal>
     <div className="ahs-ia-pan" role="region" tabIndex="0" aria-label="Information architecture diagram. Scroll horizontally to inspect the full hierarchy.">
       <a href="/accountable-hour/case-study/information-architecture.pdf" target="_blank" rel="noreferrer" aria-label="Open the original information architecture PDF">
         <img src="/accountable-hour/case-study/information-architecture-preview.webp" alt="Original Accountable Hour Series information architecture diagram showing Home, About Us, Events, Services, Gallery, Community, Mentorship, Contact and supporting pages" width="3150" height="3130" loading="lazy" />
@@ -103,7 +103,7 @@ export default function AccountableCaseStudy() {
   return <main className="ahs-case-study">
     <article>
       <section id="overview" className="ahs-hero">
-        <div className="ahs-hero-copy">
+        <div className="ahs-hero-copy" data-scroll-reveal>
           <p className="ahs-eyebrow">COLLABORATIVE PRODUCT DESIGN · KENPACT</p>
           <h1>Connecting learning with the world of work</h1>
           <p className="ahs-lede">The Accountable Hour Series supports students and young professionals in accounting, finance, business and economics with practical learning, mentorship, industry insight and opportunities to connect.</p>
@@ -129,14 +129,14 @@ export default function AccountableCaseStudy() {
         </aside>
 
         <div className="ahs-story">
-          <section id="challenge" className="ahs-section">
+          <section id="challenge" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">01 / THE CHALLENGE</p>
             <h2>A central place to find the next opportunity.</h2>
             <p>Before the website, there was no single online destination for people to understand the Accountable Hour Series, discover its programmes and events, find registration information, explore its impact or make an enquiry.</p>
             <p>The project context included limited visibility into the organisation, difficulty finding event opportunities, no central place to communicate programmes and achievements, and unclear ways to contact the team or explore a partnership.</p>
           </section>
 
-          <section id="contribution" className="ahs-section ahs-role-section">
+          <section id="contribution" className="ahs-section ahs-role-section" data-scroll-reveal>
             <p className="ahs-eyebrow">02 / MY ROLE & CONTRIBUTION</p>
             <h2>Research, planning and two key pages</h2>
             <p>I worked as one of three UI/UX designers. The work was collaborative, with designers contributing to different pages and parts of the shared website experience.</p>
@@ -147,7 +147,7 @@ export default function AccountableCaseStudy() {
             </div>
           </section>
 
-          <section id="research" className="ahs-section">
+          <section id="research" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">03 / UX RESEARCH</p>
             <h2>Learning what early-career professionals need</h2>
             <p>I used a Google Forms questionnaire to understand the needs, expectations and preferences of students, graduates and early-career professionals in accounting, finance and related fields. It explored professional development, mentorship, prior platform use, mentor discovery, ways to connect, session booking, desired features and communication preferences.</p>
@@ -161,7 +161,7 @@ export default function AccountableCaseStudy() {
             <p>The responses helped me understand expectations around professional development, mentor discoverability, communication and access to opportunities. The questionnaire also explored needs such as mentorship and networking that are broader than the specific pages I designed; the results do not imply that every requested feature was implemented.</p>
           </section>
 
-          <section id="journeys" className="ahs-section">
+          <section id="journeys" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">04 / INFORMATION ARCHITECTURE & USER FLOW PLANNING</p>
             <h2>Information Architecture & User Flow Planning</h2>
             <h3 className="ahs-subheading">Information architecture</h3>
@@ -175,31 +175,31 @@ export default function AccountableCaseStudy() {
             </div>
           </section>
 
-          <section id="direction" className="ahs-section">
+          <section id="direction" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">05 / FROM RESEARCH TO DESIGN</p>
             <h2>Design the pages as part of a wider experience.</h2>
             <p>The questionnaire and journey planning gave me context for the pages I designed. Rather than treating them as isolated screens, I considered what visitors might need to discover, understand and do across the website.</p>
             <p>The Events page focuses on browsing opportunities and understanding the details needed to proceed. The Contact page gives visitors, potential partners and other stakeholders clear ways to reach the organisation.</p>
           </section>
 
-          <section id="events" className="ahs-section">
+          <section id="events" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">06 / DESIGNING THE EVENTS PAGE</p>
             <h2>Make opportunities easier to browse.</h2>
             <p>The page brings upcoming and past events, a calendar, a featured event and individual listings into one view. Date, location, pricing and speaker details sit alongside Reserve Your Seat calls to action, giving visitors a clear path from discovery to the next step.</p>
             <Figure src="/accountable-hour/case-study/events-page.png" width={1920} height={2302} alt="Full-page Accountable Hour Series events page design showing event categories, calendar, featured event and event listings" caption="Events page · calendar navigation, featured event and structured listings" />
           </section>
 
-          <section id="ahs-contact" className="ahs-section">
+          <section id="ahs-contact" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">07 / DESIGNING THE CONTACT PAGE</p>
             <h2>Offer clear ways to get in touch</h2>
             <p>The Contact page gives visitors two primary routes: Send Message and Book a Call. The form groups the fields needed to make an enquiry, while email, telephone, address and social links provide direct contact context. An expandable Quick Answers section surfaces common information alongside those paths.</p>
             <Figure src="/accountable-hour/case-study/contact-page.png" width={1920} height={2261} alt="Full-page Accountable Hour Series contact page design showing message form, contact details and expandable quick answers" caption="Contact page · enquiry form, direct contact details and Quick Answers" />
           </section>
 
-          <section id="decisions" className="ahs-section">
+          <section id="decisions" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">08 / DESIGN DECISIONS</p>
             <h2>Structure information around what visitors need</h2>
-            <div className="ahs-table-wrap" role="region" aria-label="Design challenges, decisions and rationales" tabIndex="0">
+            <div className="ahs-table-wrap" data-scroll-reveal role="region" aria-label="Design challenges, decisions and rationales" tabIndex="0">
               <table className="ahs-decisions-table">
                 <thead><tr><th>Challenge</th><th>Design decision</th><th>Rationale</th></tr></thead>
                 <tbody>{decisions.map(([challenge, decision, rationale]) => <tr key={challenge}><th scope="row">{challenge}</th><td>{decision}</td><td>{rationale}</td></tr>)}</tbody>
@@ -207,14 +207,14 @@ export default function AccountableCaseStudy() {
             </div>
           </section>
 
-          <section id="outcome" className="ahs-section">
+          <section id="outcome" className="ahs-section" data-scroll-reveal>
             <p className="ahs-eyebrow">09 / OUTCOME</p>
             <h2>Research and design in service of a clearer experience.</h2>
             <p>The project brought research, user-flow planning and interface design together to support a more organised digital experience for the Accountable Hour Series. My contribution focused on helping visitors discover events, understand event information and find straightforward ways to contact the organisation.</p>
             <p>This describes the intended contribution of the design. No verified post-launch metrics or testing results were provided.</p>
           </section>
 
-          <section id="reflection" className="ahs-section ahs-reflection">
+          <section id="reflection" className="ahs-section ahs-reflection" data-scroll-reveal>
             <p className="ahs-eyebrow">10 / REFLECTION</p>
             <h2>Let the journeys inform the interface</h2>
             <p>This project reinforced the value of understanding people’s needs before shaping individual screens. The survey gave me a clearer view of expectations around mentorship, discovery and communication, while the user flows helped connect those expectations to broader journeys.</p>
