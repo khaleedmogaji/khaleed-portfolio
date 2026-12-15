@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { MapPin } from "lucide-react";
-import AnimatedHeroTitle from "./AnimatedHeroTitle";
+import KMExperience from "./KMExperience";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 export default function Hero() {
@@ -11,10 +11,11 @@ export default function Hero() {
     <div className="premium-hero-inner">
       <div className="premium-intro" data-scroll-reveal>
         <p className="premium-hero-greeting">Hi, I'm Khaleed</p>
-        <AnimatedHeroTitle />
+        <h1 className="premium-headline">A Product Designer</h1>
         <p className="premium-description">I design digital products that balance user needs, business goals and technology to solve real problems.</p>
         <p className="premium-hero-availability"><MapPin className="premium-hero-location-icon" size={15} aria-hidden="true" />Lagos, Nigeria · Open to opportunities</p>
       </div>
+      <KMExperience />
     </div>
   </section>;
 }

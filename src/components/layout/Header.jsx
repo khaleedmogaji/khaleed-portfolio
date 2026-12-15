@@ -207,6 +207,13 @@ export default function Header({ onOpenResume }) {
         >
           <nav className="mobile-navigation-links" aria-label="Mobile navigation">
             {mobileNavItems.map((item) => renderNavItem(item, true))}
+            <a
+              href={location.pathname === "/" ? "#contact" : "/#contact"}
+              onClick={(event) => handleNavClick(event, "contact")}
+              className="nav-link mobile-nav-link mobile-contact-link"
+            >
+              Get in Touch
+            </a>
           </nav>
         </div>
       </header>
