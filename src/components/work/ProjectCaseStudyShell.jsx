@@ -55,7 +55,7 @@ function ProjectNavigation({ pathname }) {
     previous = projects[0];
     next = projects[2];
   }
-  return <nav className="project-route-navigation" aria-label="Navigate between projects">
+  return <nav className="project-route-navigation" aria-label="Navigate between projects" data-scroll-reveal>
     <NavigationCard project={previous} direction={-1}/>
     <NavigationCard project={next} direction={1}/>
   </nav>;

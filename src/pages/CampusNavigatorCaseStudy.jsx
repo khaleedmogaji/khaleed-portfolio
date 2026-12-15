@@ -57,8 +57,7 @@ export default function CampusNavigatorCaseStudy() {
             <p className="campus-lede">LASU Campus Navigator is a responsive web application that helps students, staff and visitors discover campus locations and understand how to reach them.</p>
             <p className="campus-intro">I independently planned, designed and developed the product, bringing campus search, interactive mapping, pedestrian directions and university information into one experience.</p>
           </div>
-          <ProjectFigure />
-          <dl className="campus-meta">
+          <dl className="campus-meta" data-scroll-reveal>
               <div><dt>PROJECT</dt><dd>LASU Campus Navigator</dd></div>
               <div><dt>PROJECT TYPE</dt><dd>Individual Academic Project</dd></div>
               <div><dt>ROLE</dt><dd>Product Designer &amp; Developer</dd></div>
@@ -67,6 +66,7 @@ export default function CampusNavigatorCaseStudy() {
               <div><dt>STATUS</dt><dd>Completed Academic Project</dd></div>
               <div className="campus-meta-scope"><dt>SCOPE</dt><dd>Problem identification, product planning, UX/UI design, development and usability testing.</dd></div>
           </dl>
+          <ProjectFigure />
         </section>
 
         <div className="campus-case-content">

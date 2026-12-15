@@ -67,7 +67,8 @@ export default function TruditCaseStudy() {
             <h1 id="trudit-title">Designing a more trusted way to recruit and connect</h1>
             <p className="trudit-hero-lede">Trudit is a recruitment and professional networking platform for discovering opportunities, building professional relationships and bringing referrals into hiring.</p>
             <p className="trudit-overview-note">My contribution: product structure, user journeys, interaction decisions and high-fidelity wireframes. The product is pre-launch.</p>
-            <dl className="trudit-meta-grid">
+            </div>
+          <dl className="trudit-meta-grid" data-scroll-reveal>
               <div><dt>ROLE</dt><dd>Co-founder &amp; Sole Product Designer</dd></div>
               <div><dt>SCOPE</dt><dd>Product design across five epics</dd></div>
               <div><dt>FOCUS</dt><dd>Information architecture, user flows, UX and high-fidelity wireframes</dd></div>
@@ -75,7 +76,6 @@ export default function TruditCaseStudy() {
               <div><dt>PRODUCT</dt><dd>Individual and business experiences</dd></div>
               <div><dt>STATUS</dt><dd>Pre-launch</dd></div>
             </dl>
-          </div>
           <Figure
             src="account-type.png"
             alt="Trudit account selection wireframe offering separate Individual and Business paths"

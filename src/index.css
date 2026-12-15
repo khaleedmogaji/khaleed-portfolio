@@ -648,10 +648,17 @@ html.js-ready .stagger-item.is-visible {
 /* Shared one-time editorial scroll reveals; content stays visible without JS. */
 html.js-ready [data-scroll-reveal] {
   opacity:0;
-  transform:translate3d(0,12px,0);
-  transition:opacity 600ms cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),transform 600ms cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms);
+  transform:translate3d(0,8px,0);
+  transition:opacity 460ms cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),transform 460ms cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms);
 }
 html.js-ready [data-scroll-reveal].is-revealed { opacity:1; transform:translate3d(0,0,0); }
+/* Case studies use a quieter reveal cadence to keep long-form reading fluid. */
+.case-study-transition [data-scroll-reveal] {
+  transform:translate3d(0,6px,0);
+  transition-duration:380ms;
+  transition-delay:0ms;
+}
+.case-study-transition [data-scroll-reveal].is-revealed { transform:translate3d(0,0,0); }
 @media(prefers-reduced-motion:reduce) {
   html.js-ready [data-scroll-reveal],html.js-ready [data-scroll-reveal].is-revealed { opacity:1!important; transform:none!important; transition:none!important; }
 }

@@ -65,8 +65,7 @@
   border: 1px solid var(--campus-border);
   background: var(--color-surface);
 }
-.campus-hero-image img { display: block; width: 100%; height: auto; transition: transform 450ms cubic-bezier(.2,.7,.2,1); }
-.campus-hero-image > a:hover img { transform: scale(1.01); }
+.campus-hero-image img { display: block; width: 100%; height: auto; }
 .campus-hero-image > a:focus-visible { outline: 2px solid var(--campus-text); outline-offset: 4px; }
 .campus-hero-image > a span {
   position: absolute;

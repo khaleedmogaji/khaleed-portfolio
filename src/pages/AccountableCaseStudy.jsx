@@ -108,14 +108,14 @@ export default function AccountableCaseStudy() {
           <h1>Connecting learning with the world of work</h1>
           <p className="ahs-lede">The Accountable Hour Series supports students and young professionals in accounting, finance, business and economics with practical learning, mentorship, industry insight and opportunities to connect.</p>
           <p className="ahs-lede">The website was planned as a central place to understand the initiative, discover programmes and events, explore opportunities and contact the team.</p>
-          <div className="ahs-meta-grid" aria-label="Project information">
-            <div><span>PROJECT</span><b>Accountable Hour Series Website</b></div>
-            <div><span>ORGANISATION</span><b>Kenpact</b></div>
-            <div><span>ROLE</span><b>UI/UX Designer</b></div>
-            <div><span>TEAM</span><b>Three UI/UX Designers</b></div>
-            <div><span>MY CONTRIBUTION</span><b>UX research, information architecture, user flows, and UI design for the Events and Contact pages.</b></div>
-            <div><span>DOCUMENTATION</span><b>December 2025</b></div>
-          </div>
+        </div>
+        <div className="ahs-meta-grid" aria-label="Project information" data-scroll-reveal>
+          <div><span>PROJECT</span><b>Accountable Hour Series Website</b></div>
+          <div><span>ORGANISATION</span><b>Kenpact</b></div>
+          <div><span>ROLE</span><b>UI/UX Designer</b></div>
+          <div><span>TEAM</span><b>Three UI/UX Designers</b></div>
+          <div><span>MY CONTRIBUTION</span><b>UX research, information architecture, user flows, and UI design for the Events and Contact pages.</b></div>
+          <div><span>DOCUMENTATION</span><b>December 2025</b></div>
         </div>
       </section>
 
