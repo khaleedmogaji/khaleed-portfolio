@@ -6,6 +6,18 @@ import "./SelectedWork.css";
 
 const projects = [
   {
+    title: "LASU Campus Navigator",
+    year: "2024 — 2026",
+    category: "Final-year project · Product design & development",
+    description: "A web-based campus navigation system helping students and visitors discover locations and navigate the Lagos State University campus.",
+    image: "/lasu-campus-navigator-home.png",
+    imageAlt: "LASU Campus Navigator interface with building search and campus navigation actions",
+    imageWidth: 899,
+    imageHeight: 487,
+    href: "/work/campus-navigator",
+    imageStyle: "campus",
+  },
+  {
     title: "Trudit",
     year: "2026 — PRESENT",
     category: "Product Design · Recruitment & Professional Networking",
@@ -17,18 +29,6 @@ const projects = [
     imageHeight: 806,
     href: "/work/trudit",
     imageStyle: "trudit",
-  },
-  {
-    title: "LASU Campus Navigator",
-    year: "2024 — 2026",
-    category: "Final-year project · Product design & development",
-    description: "A web-based campus navigation system helping students and visitors discover locations and navigate the Lagos State University campus.",
-    image: "/lasu-campus-navigator-home.png",
-    imageAlt: "LASU Campus Navigator interface with building search and campus navigation actions",
-    imageWidth: 899,
-    imageHeight: 487,
-    href: "/work/campus-navigator",
-    imageStyle: "campus",
   },
   {
     title: "Accountable Hour Series",

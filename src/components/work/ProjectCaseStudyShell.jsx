@@ -7,8 +7,8 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./ProjectCaseStudyShell.css";
 
 const projects = [
-  { id:"trudit", path:"/work/trudit", title:"Trudit", image:"/trudit-case-study/account-type.png" },
   { id:"campus", path:"/work/campus-navigator", title:"LASU Campus Navigator", image:"/lasu-campus-navigator-home.png" },
+  { id:"trudit", path:"/work/trudit", title:"Trudit", image:"/trudit-case-study/account-type.png" },
   { id:"accountable-hour", path:"/work/accountable-hour", title:"Accountable Hour Series", image:"/accountable-hour/selected-work-thumb.webp" }
 ];
 
