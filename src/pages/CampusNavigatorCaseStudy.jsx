@@ -120,6 +120,9 @@ export default function CampusNavigatorCaseStudy() {
               <div className="campus-story-copy">
                 <h2>From design to a working application.</h2>
                 <p>I independently designed and developed the responsive app using React, TypeScript, Vite, Firebase, Leaflet and OpenStreetMap. Google Maps is also listed in the project documentation. The implementation documents Dijkstra’s algorithm for shortest-path routing.</p>
+                <h3>AI-assisted development</h3>
+                <p>I used an AI-assisted, vibe-coding workflow to bring the product to life. Rather than writing the code entirely from scratch, I worked with AI tools to translate design decisions into functional features, build and refine the application, and resolve implementation issues.</p>
+                <p>This allowed me to move from product design to a working application while continuously reviewing and refining the experience.</p>
                 <p>Navigation focuses on outdoor routes; indoor, room-level guidance is outside the current scope.</p>
                 <h3>Usability evaluation</h3>
                 <p>I tested location-finding tasks with 4–5 participants. Feedback was generally positive about ease of use and interactivity.</p>
