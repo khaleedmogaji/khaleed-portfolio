@@ -104,7 +104,7 @@
   border: 0;
   background: transparent;
   color: var(--color-muted);
-  font: 500 10px/1.25 "DM Sans", system-ui, sans-serif;
+  font: 600 13px/1.25 "DM Sans", system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-align: center;
   display: grid;
@@ -147,7 +147,8 @@
   width: max-content;
   max-width: min(44vw, 180px);
   transform: translateX(-50%);
-  color: var(--color-muted);
+  color: var(--color-text);
+  opacity: .82;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -190,21 +191,21 @@
 }
 
 @media (max-width: 1024px) and (min-width: 768px) {
-  .km-floating-phrase { font-size: 9px; }
+  .km-floating-phrase { font-size: 12px; }
   .km-drag-ghost { font-size: 10px; }
 }
 
 @media (max-width: 767px) {
   .km-experience { max-width: 560px; justify-self: center; }
   .km-canvas { width: min(100%, 300px); }
-  .km-floating-phrase { font-size: 10px; }
+  .km-floating-phrase { font-size: 11px; }
   .km-drag-ghost { font-size: 11px; }
 }
 
 @media (max-width: 390px) {
   .km-letter-unit[data-km-letter="K"] .km-letter { left: 25%; }
   .km-letter-unit[data-km-letter="M"] .km-letter { left: -25%; }
-  .km-floating-phrase { font-size: 9px; }
+  .km-floating-phrase { font-size: 11px; }
   .km-drag-ghost { font-size: 10px; }
 }
 
