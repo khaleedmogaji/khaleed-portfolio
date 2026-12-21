@@ -46,7 +46,7 @@
   gap: 19px;
   max-width: 68ch;
   margin-top: 30px;
-  color: var(--about-text);
+  color: var(--about-muted);
   font: 400 15.5px/1.72 "DM Sans", system-ui, sans-serif;
 }
 
