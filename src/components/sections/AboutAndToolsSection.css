@@ -224,9 +224,10 @@
   object-fit: contain;
   color: currentColor;
   filter: grayscale(1) brightness(0);
+  opacity: .6;
   transition: filter 180ms ease;
 }
-.dark .about-logo-mark { filter: grayscale(1) brightness(0) invert(1); }
+.dark .about-logo-mark { filter: grayscale(1) brightness(0) invert(1); opacity: .63; }
 .about-logo-item:hover,
 .about-logo-item:focus-visible { transform: translateY(-2px); }
 .about-logo-item::after {
