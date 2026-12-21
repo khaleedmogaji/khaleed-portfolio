@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { MapPin } from "lucide-react";
-import KMExperience from "./KMExperience";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 export default function Hero() {
@@ -15,7 +14,6 @@ export default function Hero() {
         <p className="premium-description" data-scroll-reveal style={{ "--reveal-delay": "130ms" }}>I turn product requirements and user challenges into thoughtful user journeys, high‑fidelity interfaces and interactive prototypes.</p>
         <p className="premium-hero-availability" data-scroll-reveal style={{ "--reveal-delay": "195ms" }}><MapPin className="premium-hero-location-icon" size={15} aria-hidden="true" />Lagos, Nigeria · Open to opportunities</p>
       </div>
-      <div className="premium-hero-visual" data-scroll-reveal style={{ "--reveal-delay": "250ms" }}><KMExperience /></div>
     </div>
   </section>;
 }
