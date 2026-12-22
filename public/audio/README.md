@@ -1,4 +1,4 @@
-Add the supplied KH TV voice-over recordings here as MP3 files, using these exact names:
+Add the supplied KM TV voice-over recordings here as MP3 files, using these exact names:
 
 01-welcome.mp3
 02-about.mp3

@@ -413,14 +413,14 @@ export default function KhTvHome() {
 
   if (intro) return (
     <main className="kh-intro">
-      <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KH TV / PERSONAL BROADCAST</span></div>
+      <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KM TV / PERSONAL BROADCAST</span></div>
       <div className="kh-intro-body"><div>
         <p className="kh-mono">OPENING TRANSMISSION</p>
         <h1>Before you tune in...</h1><h2>Grab your coffee</h2>
         <p>Get comfortable and get ready to discover Khaleed, his journey, and the digital products he designs.</p>
-        <button className="kh-tune" onClick={enter}>TUNE IN TO KH TV <ArrowRight size={19} /></button>
+        <button className="kh-tune" onClick={enter}>TUNE IN TO KM TV <ArrowRight size={19} /></button>
       </div><CoffeeDrawing /></div>
-      <div className="kh-intro-bottom kh-mono">KH TV <span>PREMIER BROADCAST</span></div>
+      <div className="kh-intro-bottom kh-mono">KM TV <span>PREMIER BROADCAST</span></div>
     </main>
   );
 
@@ -440,14 +440,14 @@ export default function KhTvHome() {
             <div className="kh-tv-top"><span className={`kh-tv-led${power ? " is-on" : ""}`} /></div>
             <div className="kh-screen" ref={screenRef}>
               {!power ? <div className="kh-screen-off">
-                  <p className="kh-mono">KH TV / POWER OFF</p>
+                  <p className="kh-mono">KM TV / POWER OFF</p>
                   <p>Pick up the remote and press Power</p>
                 </div>
                 : ["static", "playing"].includes(tuningPhase) ? (
-                  <div className={`kh-tuning-screen is-${tuningPhase}`} aria-label="Starting KH TV" role="status">
+                  <div className={`kh-tuning-screen is-${tuningPhase}`} aria-label="Starting KM TV" role="status">
                     <video className="kh-static-video" src={`${import.meta.env.BASE_URL}crt-static.webm`} autoPlay muted loop playsInline preload="auto" aria-hidden="true"
                       onPlaying={startStaticPlayback} onError={() => setTuningPhase("on")} />
-                    <span className="kh-tuning-message kh-mono">STARTING KH TV...</span>
+                    <span className="kh-tuning-message kh-mono">STARTING KM TV...</span>
                   </div>
                 ) : <div className={tuningPhase === "on" ? "kh-crt-on" : undefined}>
                   <div className="kh-screen-bar kh-mono"><span>CH {current.number} / {current.label.toUpperCase()}</span><span>● LIVE</span></div>
@@ -457,7 +457,7 @@ export default function KhTvHome() {
                 </div>}
             </div>
             <div className="kh-tv-base">
-              <span className="kh-tv-speaker" aria-hidden="true" /><span className="kh-mono">KH TV</span><span className="kh-tv-speaker" aria-hidden="true" />
+              <span className="kh-tv-speaker" aria-hidden="true" /><span className="kh-mono">KM TV</span><span className="kh-tv-speaker" aria-hidden="true" />
             </div>
           </div>
           <div className="kh-console" aria-hidden="true">
