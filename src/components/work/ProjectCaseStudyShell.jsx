@@ -2,8 +2,8 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import Header from "../layout/Header";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import ThemeToggle from "../ui/ThemeToggle";
 import "./ProjectCaseStudyShell.css";
 
 const projects = [
@@ -150,7 +150,6 @@ export default function ProjectCaseStudyShell() {
   }, [location.pathname, reduceMotion]);
 
   return <div className={`project-case-shell${backLinkHidden ? " back-link-hidden" : ""}`}>
-    <Header activeSection={null}/>
     <div className="case-study-transition-frame">
       <AnimatePresence initial={false} mode="wait" custom={direction}>
         <motion.div
@@ -181,6 +180,7 @@ export default function ProjectCaseStudyShell() {
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back</span>
             </Link>
+            <ThemeToggle />
           </div>
           <Outlet/>
           <ProjectNavigation pathname={location.pathname}/>

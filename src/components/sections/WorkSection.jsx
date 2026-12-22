@@ -36,7 +36,7 @@ const projects = [
     category: "UI/UX Design · Collaborative project",
     role: "UI/UX Designer · One of three designers",
     description: "A professional development platform connecting students and early-career professionals with events, mentorship and industry opportunities. I contributed to the website's UX planning and designed the Events and Contact pages.",
-    image: "/accountable-hour/selected-work-home.png",
+    image: "/accountable-hour/selected-work-upload.png",
     imageAlt: "Accountable Hour Series homepage introducing its professional development initiative",
     imageWidth: 1928,
     imageHeight: 1171,

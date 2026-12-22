@@ -93,7 +93,7 @@
     role: "Collaborative Product Designer (Survey Review & UX Strategy)",
     problemSentence: "Early-career accounting and business graduates struggle to transition into competitive corporate roles due to limited access to senior mentors and practical industry expectations.",
     outcomeSentence: "Reviewed and restructured the platform feedback survey to capture user session availability, communication channel preferences, and homepage feature hierarchy.",
-    image: "/accountable-hour/desktop-homepage.png",
+    image: "/accountable-hour/selected-work-upload.png",
     imagePlaceholderNote: "Live screenshot from collaborative Figma desktop homepage design",
     caseStudyUrl: "/work/accountable-hour",
     liveUrl: null,

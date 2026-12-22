@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import HomePage from "./pages/HomePage";
+import HomePage from "./pages/KhTvHome";
 import TruditCaseStudy from "./pages/TruditCaseStudy";
 import CampusNavigatorCaseStudy from "./pages/CampusNavigatorCaseStudy";
 import AccountableCaseStudy from "./pages/AccountableCaseStudy";
