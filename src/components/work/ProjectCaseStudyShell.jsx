@@ -176,7 +176,7 @@ export default function ProjectCaseStudyShell() {
           }}
         >
           <div className={`case-study-topbar${backLinkHidden ? " is-hidden" : ""}`}>
-            <Link className="case-study-back-link" to="/#work" aria-label="Back to selected work">
+            <Link className="case-study-back-link" to="/#work" state={{ turnTvOn: true }} aria-label="Back to selected work">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back</span>
             </Link>

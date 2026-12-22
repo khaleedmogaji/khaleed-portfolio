@@ -19,17 +19,22 @@ function getRenderedNarration(root) {
 
   const program = root.querySelector(".kh-program");
   if (!program) return "";
-  const parts = [cleanText(program.querySelector("h2"))];
-  parts.push(...[...(program.querySelector(".kh-script-copy")?.querySelectorAll("p") || [])].map(cleanText));
-
   const workChannel = program.querySelector(".kh-features");
   if (workChannel) {
     const selectedProject = workChannel.querySelector(".kh-feature.is-selected");
-    if (selectedProject) {
-      parts.push(cleanText(selectedProject.querySelector("h3")));
-      parts.push(...[...selectedProject.querySelectorAll("p")].map(cleanText));
-    }
+    const projects = selectedProject ? [selectedProject] : [...workChannel.querySelectorAll(".kh-feature")];
+    const workCopy = selectedProject ? [] : [
+      cleanText(program.querySelector("h2")),
+      ...[...(program.querySelector(".kh-script-copy")?.querySelectorAll("p") || [])].map(cleanText),
+    ];
+    return [...workCopy, ...projects.flatMap(item => [
+      cleanText(item.querySelector("h3")),
+      ...[...item.querySelectorAll("p")].map(cleanText),
+    ])].filter(Boolean).join(" ");
   }
+
+  const parts = [cleanText(program.querySelector("h2"))];
+  parts.push(...[...(program.querySelector(".kh-script-copy")?.querySelectorAll("p") || [])].map(cleanText));
 
   const experienceEntries = [...program.querySelectorAll(".kh-experience-item")];
   experienceEntries.forEach(entry => {
@@ -78,6 +83,7 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
   const activeUtteranceRef = useRef(null);
   const statusRef = useRef("idle");
   const hasAutoPlayedRef = useRef(false);
+  const autoPlayedClipRef = useRef(clip);
   const volumeRef = useRef(0.7);
   const mutedRef = useRef(false);
   const [status, setStatus] = useState("idle");
@@ -87,6 +93,12 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
   useEffect(() => {
     statusRef.current = status;
   }, [status]);
+
+  useEffect(() => {
+    if (autoPlayedClipRef.current === clip) return;
+    autoPlayedClipRef.current = clip;
+    hasAutoPlayedRef.current = false;
+  }, [clip]);
 
   useEffect(() => {
     if (!supported) return undefined;

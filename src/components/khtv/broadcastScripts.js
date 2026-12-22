@@ -1,14 +1,14 @@
 export const broadcastScripts = {
   "01-welcome": {
-    heading: "Hi, I'm Khaleed.",
+    heading: "Hi, I'm Khaleed",
     paragraphs: [
-      "A Product Designer building digital products that solve real user and business problems.",
+      "A Product Designer building digital products that solve real user and business problems",
       "I turn product requirements and user challenges into thoughtful user journeys, high-fidelity interfaces and interactive prototypes.",
       "I'm based in Lagos, Nigeria, and open to opportunities.",
     ],
   },
   "02-about": {
-    heading: "A journey shaped by problem-solving.",
+    heading: "A journey shaped by problem-solving",
     paragraphs: [
       "Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys understanding people, solving problems and making everyday experiences better.",
       "My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed guidance navigating something or figuring out how to fix an issue. I enjoyed finding solutions for them, and those experiences shaped how I approach problems and consider the people experiencing them.",
@@ -17,7 +17,7 @@ export const broadcastScripts = {
     ],
   },
   "03-work-intro": {
-    heading: "Selected work: ideas into design.",
+    heading: "Selected work",
     paragraphs: ["A selection of digital products I've shaped through problem-solving, design and technology."],
   },
   "04-work-campus-navigator": {
@@ -33,7 +33,7 @@ export const broadcastScripts = {
     paragraphs: ["I was one of three UI/UX designers. The platform connects students and early-career professionals with events, mentorship and industry opportunities. I contributed to the website's UX planning and designed the Events and Contact pages."],
   },
   "07-experience": {
-    heading: "Where I've contributed.",
+    heading: "Where I've contributed",
     paragraphs: [
       "At Trudit, a recruitment and professional networking product currently in development, I lead product design, translating product requirements and business goals into user flows, information architecture and high-fidelity wireframes.",
       "Designing interface layouts and organising design resources to support consistency and clarity across digital product experiences.",
@@ -46,7 +46,7 @@ export const broadcastScripts = {
     ],
   },
   "08-cv": {
-    heading: "My CV.",
+    heading: "My CV",
     paragraphs: ["You can view it here, or download a copy."],
   },
   "09-contact": {
