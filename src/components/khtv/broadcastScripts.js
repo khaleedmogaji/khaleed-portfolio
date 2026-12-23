@@ -4,13 +4,12 @@ export const broadcastScripts = {
     paragraphs: [
       "A Product Designer building digital products that solve real user and business problems",
       "I turn product requirements and user challenges into thoughtful user journeys, high-fidelity interfaces and interactive prototypes.",
-      "I'm based in Lagos, Nigeria, and open to opportunities.",
     ],
   },
   "02-about": {
     heading: "A journey shaped by problem-solving",
     paragraphs: [
-      "Hi, I'm Khaleed, a Product Designer and Computer Science graduate who enjoys understanding people, solving problems and making everyday experiences better.",
+      "I'm a Product Designer and Computer Science graduate who enjoys understanding people, solving problems and making everyday experiences better.",
       "My interest in problem-solving started long before university. Growing up, people in my neighbourhood would often come to me for help with their devices, whether they needed guidance navigating something or figuring out how to fix an issue. I enjoyed finding solutions for them, and those experiences shaped how I approach problems and consider the people experiencing them.",
       "Over time, I found a way to turn that interest into something I could pursue through design and technology. One example is LASU Campus Navigator, a web application I independently designed and developed to help students, staff and visitors navigate Lagos State University more easily.",
       "I enjoy looking beyond what people do to understand why they do it, the challenges they face and what would genuinely make a difference. I bring together user needs, business goals and technology to design thoughtful digital products that solve real problems.",

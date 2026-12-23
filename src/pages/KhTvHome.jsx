@@ -98,7 +98,6 @@ function BroadcastContent({ channel, clip, project }) {
         <h1>{script.heading}</h1>
         <h2>{script.paragraphs[0]}</h2>
         <p>{script.paragraphs[1]}</p>
-        <p className="kh-welcome-location">{script.paragraphs[2]}</p>
       </div>
       <NewsPresenter />
     </div>
