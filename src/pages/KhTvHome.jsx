@@ -18,9 +18,9 @@ const channels = [
 ];
 
 const features = [
-  { title: "LASU Campus Navigator", clip: "04-work-campus-navigator", image: "/lasu-campus-navigator-home.png", path: "/work/campus-navigator" },
-  { title: "Trudit", clip: "05-work-trudit", image: "/trudit-case-study/selected-work-entry.webp", path: "/work/trudit" },
-  { title: "Accountable Hour Series", clip: "06-work-accountable-hour", image: "/accountable-hour/selected-work-upload.png", path: "/work/accountable-hour" },
+  { title: "LASU Campus Navigator", clip: "04-work-campus-navigator", image: "/work-previews/campus-navigator.webp", path: "/work/campus-navigator" },
+  { title: "Trudit", clip: "05-work-trudit", image: "/work-previews/trudit.webp", path: "/work/trudit" },
+  { title: "Accountable Hour Series", clip: "06-work-accountable-hour", image: "/work-previews/accountable-hour.webp", path: "/work/accountable-hour" },
 ];
 
 const philosophyStickers = [
@@ -116,7 +116,7 @@ function BroadcastContent({ channel, clip, project }) {
           const projectScript = broadcastScripts[item.clip];
           return (
             <article className={project?.clip === item.clip ? "kh-feature is-selected" : "kh-feature"} key={item.clip}>
-              <img src={item.image} alt="" loading="lazy" />
+              <img src={item.image} alt="" decoding="async" />
               <div>
                 <h3>{projectScript.heading}</h3>
                 {projectScript.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
@@ -152,7 +152,7 @@ function BroadcastContent({ channel, clip, project }) {
         {script.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
       {channel === "about" && <section className="kh-about-tools" aria-labelledby="kh-about-tools-title">
-        <h3 id="kh-about-tools-title" className="kh-mono">TOOLS I WORK WITH</h3>
+        <h3 id="kh-about-tools-title">TOOLS I WORK WITH</h3>
         <ul className="kh-about-tool-logos">
           {aboutTools.map(([name, Icon]) => <li key={name} role="img" aria-label={name} tabIndex={0} data-tooltip={name}><Icon className="kh-about-tool-mark" /></li>)}
         </ul>
@@ -161,7 +161,9 @@ function BroadcastContent({ channel, clip, project }) {
         <img className="kh-project-preview" src={project.image} alt="" />
         <Link className="kh-screen-link" to={project.path}>Read case study <ArrowRight size={16} /></Link>
       </>}
-      {channel === "cv" && <iframe className="kh-cv-preview" src={`${resumeUrl}#toolbar=0&view=FitH`} title="Resume PDF preview" />}
+      {channel === "cv" && <a className="kh-cv-preview" href={resumeUrl} target="_blank" rel="noreferrer" aria-label="Open the original résumé PDF">
+        <img src="/khaleed-resume-preview.webp" alt="Résumé preview" width="1061" height="1500" decoding="async" />
+      </a>}
       {channel === "contact" && <a className="kh-contact-email" href={`mailto:${resumeMeta.email}`}>{resumeMeta.email}</a>}
     </div>
   );
@@ -237,6 +239,32 @@ export default function KhTvHome() {
   const clip = project?.clip || channelClips[tunedChannel];
   const narrationEnabled = !intro && power && screenVisible && tuningPhase === "idle";
   const narration = useBroadcastNarration(clip, narrationEnabled, narrationContentRef, true);
+
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    let idleId;
+    let timer;
+    const preload = () => {
+      for (const src of [...features.map(item => item.image), "/khaleed-resume-preview.webp"]) {
+        const image = new Image();
+        image.decoding = "async";
+        image.fetchPriority = "low";
+        image.src = src;
+      }
+      fetch(resumeUrl, { priority: "low" }).catch(() => {});
+    };
+    const schedule = () => {
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(preload, { timeout: 3000 });
+      else timer = window.setTimeout(preload, 1200);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   function closeSticker() {
     setViewedSticker(null);

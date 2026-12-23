@@ -55,7 +55,7 @@ export function ClaudeIcon({ className = "w-6 h-6" }) {
 export function ChatGPTIcon({ className = "w-6 h-6" }) {
   return (
     <img
-      src="/tool-logos/chatgpt-logo.png"
+      src="/tool-logos/chatgpt-logo.webp"
       alt=""
       aria-hidden="true"
       width="24"
