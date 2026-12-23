@@ -51,7 +51,7 @@ export const broadcastScripts = {
   },
   "09-contact": {
     heading: "Have a project or opportunity in mind?",
-    paragraphs: ["I'm open to Product Design opportunities, collaborations and conversations about building better digital products. Let's talk. You can copy my email address or visit my LinkedIn using the remote."],
+    paragraphs: ["I'm open to Product Design opportunities, collaborations and conversations about building better digital products. Let's talk. You can copy my email address or visit my LinkedIn using the button."],
   },
 };
 

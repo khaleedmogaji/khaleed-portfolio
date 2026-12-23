@@ -161,9 +161,9 @@ function BroadcastContent({ channel, clip, project }) {
         <img className="kh-project-preview" src={project.image} alt="" />
         <Link className="kh-screen-link" to={project.path}>Read case study <ArrowRight size={16} /></Link>
       </>}
-      {channel === "cv" && <a className="kh-cv-preview" href={resumeUrl} target="_blank" rel="noreferrer" aria-label="Open the original résumé PDF">
+      {channel === "cv" && <div className="kh-cv-preview">
         <img src="/khaleed-resume-preview.webp" alt="Résumé preview" width="1061" height="1500" decoding="async" />
-      </a>}
+      </div>}
       {channel === "contact" && <a className="kh-contact-email" href={`mailto:${resumeMeta.email}`}>{resumeMeta.email}</a>}
     </div>
   );
@@ -205,7 +205,7 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
       </div>
       {narration.supported && <div className="kh-remote-broadcast-controls" role="group" aria-label="Voice-over controls">
         <button type="button" className="kh-remote-play" disabled={!narration.enabled} onClick={speechPlaying ? narration.pause : narration.play}>
-          {speechPlaying ? "Pause" : narration.status === "paused" ? "Resume" : "Pause"}
+          {speechPlaying ? "Pause" : narration.status === "paused" ? "Resume" : "Play"}
         </button>
         <button type="button" className="kh-remote-replay" disabled={!narration.enabled || narration.status === "idle"} onClick={narration.replay}>Replay</button>
       </div>}
@@ -353,9 +353,7 @@ export default function KhTvHome() {
       setTuningPhase("idle");
       return;
     }
-    // Use the power-button gesture to wake browser speech before the tuning
-    // transition finishes and the screen-matched narration begins.
-    try { window.speechSynthesis?.resume(); } catch { /* Speech may be unavailable. */ }
+    narration.unlock();
     // An explicit power-on should always show the tuning video once.
     setTuningPhase("static");
   }
@@ -418,9 +416,7 @@ export default function KhTvHome() {
 
   function enter() {
     try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage may be unavailable. */ }
-    // Prime browser speech from the user's tap so automatic narration can
-    // begin on mobile as soon as the welcome channel finishes tuning.
-    try { window.speechSynthesis?.resume(); } catch { /* Speech may be unavailable. */ }
+    narration.unlock();
     setIntro(false);
     setPower(true);
     setTuningPhase("static");
@@ -428,6 +424,7 @@ export default function KhTvHome() {
   }
   function selectChannel(id) {
     if (!power || tuningPhase !== "idle") return;
+    narration.unlock();
     setActionStatus("");
     setSelectedProject(null);
     setChannel(id);
@@ -439,6 +436,7 @@ export default function KhTvHome() {
 
   function selectProject(item) {
     if (!power || tuningPhase !== "idle") return;
+    narration.unlock();
     setActionStatus("");
     setSelectedProject(item);
     setTuningPhase("on");

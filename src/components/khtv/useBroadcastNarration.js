@@ -81,6 +81,8 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
   const indexRef = useRef(0);
   const generationRef = useRef(0);
   const activeUtteranceRef = useRef(null);
+  const primerRef = useRef(null);
+  const speechUnlockedRef = useRef(false);
   const statusRef = useRef("idle");
   const hasAutoPlayedRef = useRef(false);
   const autoPlayedClipRef = useRef(clip);
@@ -107,11 +109,37 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
     setStatus("idle");
     return () => {
       generationRef.current += 1;
-      synthesis.cancel();
+      if (activeUtteranceRef.current) synthesis.cancel();
       activeUtteranceRef.current = null;
       synthesisRef.current = null;
     };
   }, [clip, enabled, supported]);
+
+  // Mobile browsers may require the first speech request to happen inside
+  // a tap handler, before the TV finishes its tuning animation.
+  const unlock = useCallback(() => {
+    if (!supported || speechUnlockedRef.current || primerRef.current) return;
+    const synthesis = window.speechSynthesis;
+    const primer = new window.SpeechSynthesisUtterance(" ");
+    primer.volume = 0;
+    primer.lang = "en-GB";
+    primerRef.current = primer;
+    primer.onstart = () => { speechUnlockedRef.current = true; };
+    primer.onend = () => {
+      speechUnlockedRef.current = true;
+      primerRef.current = null;
+    };
+    primer.onerror = () => { primerRef.current = null; };
+    try {
+      synthesis.speak(primer);
+      window.setTimeout(() => {
+        if (primerRef.current === primer && !speechUnlockedRef.current) {
+          primerRef.current = null;
+          if (!activeUtteranceRef.current) synthesis.cancel();
+        }
+      }, 1500);
+    } catch { primerRef.current = null; }
+  }, [supported]);
 
   const speakNext = useCallback(generation => {
     const synthesis = synthesisRef.current;
@@ -220,5 +248,5 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
     window.setTimeout(() => speakNext(restartGeneration), 40);
   }, [enabled, speakNext]);
 
-  return { supported, status, play, pause, replay, volume, setVolume, muted, setMuted };
+  return { supported, status, play, pause, replay, unlock, volume, setVolume, muted, setMuted };
 }
