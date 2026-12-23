@@ -69,7 +69,12 @@ function RemoteTable({ onPickUp, picking, pickupRef }) {
         <span className="kh-mini-keys" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
         <span className="kh-mini-pad" aria-hidden="true" />
       </button>}
-      {!picking && <span className="kh-pickup-label" aria-hidden="true">Pick up remote</span>}
+      {!picking && <span className="kh-pickup-label" aria-hidden="true">
+        <span>Pick up remote</span>
+        <svg className="kh-pickup-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v5c0 4-2.7 6-6.5 6h-1c-2.4 0-3.8-1.1-5-2.7L4.8 14a1.5 1.5 0 0 1 2.3-1.9L9 14" />
+        </svg>
+      </span>}
     </div>
   );
 }
@@ -99,6 +104,7 @@ function BroadcastContent({ channel, clip, project }) {
       <div className="kh-script-copy">
         {broadcastScripts["03-work-intro"].paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      <p className="kh-work-remote-hint">Use the remote to select a project and open its case study.</p>
       <div className="kh-features">
         {features.map(item => {
           const projectScript = broadcastScripts[item.clip];
@@ -179,8 +185,7 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
       {(channel === "work" || channel === "contact" || channel === "cv") && <div className="kh-remote-actions" aria-label="Channel actions">
         <span className="kh-mono">ACTIONS / {channels.find(item => item.id === channel).number}</span>
         {channel === "work" ? <>
-          {features.map(item => <button type="button" key={item.clip} disabled={isDisabled} aria-pressed={project?.clip === item.clip} onClick={() => selectProject(item)}><FileText size={16} /> {item.title}</button>)}
-          {project && <Link aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={project.path} onClick={blockWhenOff}><FileText size={16} /> Open case study</Link>}
+          {features.map(item => <Link key={item.clip} aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={item.path} onClick={blockWhenOff}><FileText size={16} /> {item.title}</Link>)}
         </> : channel === "contact" ? <>
           <button type="button" disabled={isDisabled} onClick={copyEmail}><Copy size={16} /> Copy email</button>
           <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeMeta.linkedin} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("LINKEDIN OPENED"); }}><LinkedInActionIcon /> Open LinkedIn</a>
@@ -391,6 +396,8 @@ export default function KhTvHome() {
   function enter() {
     try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage may be unavailable. */ }
     setIntro(false);
+    setPower(true);
+    setTuningPhase("static");
     window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
   }
   function selectChannel(id) {
@@ -405,7 +412,10 @@ export default function KhTvHome() {
   }
 
   function selectProject(item) {
+    if (!power || tuningPhase !== "idle") return;
+    setActionStatus("");
     setSelectedProject(item);
+    setTuningPhase("on");
     if (window.matchMedia("(max-width: 760px)").matches) {
       screenRef.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
@@ -413,14 +423,18 @@ export default function KhTvHome() {
 
   if (intro) return (
     <main className="kh-intro">
-      <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KM TV / PERSONAL BROADCAST</span></div>
-      <div className="kh-intro-body"><div>
-        <p className="kh-mono">OPENING TRANSMISSION</p>
-        <h1>Before you tune in...</h1><h2>Grab your coffee</h2>
-        <p>Get comfortable and get ready to discover Khaleed, his journey, and the digital products he designs.</p>
-        <button className="kh-tune" onClick={enter}>TUNE IN TO KM TV <ArrowRight size={19} /></button>
-      </div><CoffeeDrawing /></div>
-      <div className="kh-intro-bottom kh-mono">KM TV <span>PREMIER BROADCAST</span></div>
+      <div className="kh-intro-container">
+        <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KHALEED MOGAJI / PRODUCT DESIGNER</span></div>
+        <div className="kh-intro-body"><div>
+          <p className="kh-mono">A PERSONAL PORTFOLIO BROADCAST</p>
+          <h1>Welcome to my portfolio.</h1><h2>Make yourself comfortable.</h2>
+          <p>I'm Khaleed, a Product Designer based in Lagos. Explore my journey, selected projects and approach to designing digital products through a different kind of portfolio experience.</p>
+          <div className="kh-intro-actions">
+            <button className="kh-tune" onClick={enter}>Check in <ArrowRight size={19} /></button>
+          </div>
+        </div><CoffeeDrawing /></div>
+        <div className="kh-intro-bottom kh-mono">KM TV <span>PREMIER BROADCAST</span></div>
+      </div>
     </main>
   );
 
