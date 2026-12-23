@@ -359,15 +359,18 @@
 @media (max-width: 760px) {
   .kh-tv-side-controls .kh-remote { padding-top: 0; }
   .kh-tv-side-controls .kh-remote-channels { margin-top: 0; }
-  .kh-tv-side-controls .kh-remote-channel-group:last-child { transform: translateY(-24px); }
-  .kh-stage { --kh-screen-height: clamp(360px, 105vw, 440px); grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; gap: 12px; }
+  .kh-tv-side-controls .kh-remote-channel-group[data-channel="contact"] { position: absolute; top: 42px; left: 0; width: calc((100% - 15px) / 4); }
+  .kh-stage { --kh-screen-height: calc(clamp(360px, 105vw, 440px) + 64px); grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; gap: 12px; }
   .kh-tv { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 10px; }
   .kh-tv-top, .kh-tv-base, .kh-screen, .kh-tv-side-controls { grid-column: 1; }
   .kh-screen { grid-row: 2; }
   .kh-tv-side-controls { grid-row: 3; }
   .kh-tv-base { grid-row: 4; }
   .kh-tv-side-controls { width: 100%; max-width: none; padding: 12px; }
-  .kh-tv-side-controls .kh-remote-channels { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 8px 5px; }
+  .kh-tv-side-controls .kh-remote-channels { position: relative; min-height: 200px; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 8px 5px; }
+  .kh-tv-side-controls .kh-remote-audio-controls { margin-top: 4px; padding-top: 5px; }
+  .kh-tv-side-controls .kh-remote-footer-controls { margin-top: 4px; }
+  .kh-tv-side-controls .kh-remote-broadcast-controls { margin-top: 4px; }
   .kh-tv-side-controls .kh-remote-channel-group { min-width: 0; }
   .kh-tv-side-controls .kh-remote-channel-group > button { width: 100%; min-height: 34px; padding: 4px 3px; font-size: 8px; }
   .kh-tv-side-controls .kh-remote-channel-group > .kh-remote-actions a,
@@ -539,6 +542,11 @@
 .kh-remote .kh-remote-mute { font-size: 8px; }
 .kh-remote .kh-dpad .kh-dpad-center { font-size: 9px !important; }
 @media (min-width: 761px) {
+  .kh-tv > .kh-screen {
+    height: calc(var(--kh-screen-height) + clamp(64px, 8vw, 120px));
+    min-height: 0;
+    align-self: stretch;
+  }
   .kh-remote-stage.is-ready { align-self: center; }
   .kh-remote-stage.is-ready .kh-remote-panel { width: 100%; }
   .kh-remote-stage.is-ready .kh-remote { border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; overflow: visible; }

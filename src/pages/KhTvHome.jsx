@@ -173,7 +173,7 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
   const blockWhenOff = event => { if (isDisabled) event.preventDefault(); };
   return (
     <aside className="kh-remote" aria-label="Television remote control">
-      <div className="kh-remote-channels">{channels.slice(1).map(item => <div className="kh-remote-channel-group" key={item.id}>
+      <div className="kh-remote-channels">{channels.slice(1).map(item => <div className="kh-remote-channel-group" data-channel={item.id} key={item.id}>
         <button disabled={!power} className={channel === item.id && power ? "is-active" : ""} aria-pressed={channel === item.id && power} onClick={() => selectChannel(item.id)}>{item.label}</button>
         {item.id === "work" && <div className="kh-remote-actions" aria-label="Project case studies">
           {features.map((feature, index) => <Link key={feature.clip} aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={feature.path} onClick={blockWhenOff}>{["LASU case study", "Trudit case study", "Acc. case study"][index]}</Link>)}
@@ -458,7 +458,7 @@ export default function KhTvHome() {
             <div className="kh-screen" ref={screenRef}>
               {!power ? <div className="kh-screen-off">
                   <p className="kh-mono">KM TV / POWER OFF</p>
-                  <p>Pick up the remote and press Power</p>
+                  <p>Ready to explore? Switch on the TV.</p>
                 </div>
                 : ["static", "playing"].includes(tuningPhase) ? (
                   <div className={`kh-tuning-screen is-${tuningPhase}`} aria-label="Starting KM TV" role="status">
