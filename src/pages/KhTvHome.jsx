@@ -1,7 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Download, FileText, Phone, Power, Volume2, VolumeX } from "lucide-react";
-import { CoffeeDrawing, NewsPresenter } from "../components/khtv/BroadcastArt";
+import { ArrowRight, Copy, Download, FileText, MapPin, Phone, Power, Volume2, VolumeX } from "lucide-react";
+import { NewsPresenter } from "../components/khtv/BroadcastArt";
+import { FigmaIcon, NotionIcon, ChatGPTIcon, ClaudeIcon, CodexIcon, GeminiIcon } from "../components/ui/ToolIcons";
 import { useBroadcastNarration } from "../components/khtv/useBroadcastNarration";
 import { resumeMeta } from "../data/experience";
 import { broadcastScripts, channelClips } from "../components/khtv/broadcastScripts";
@@ -12,7 +13,7 @@ const channels = [
   { id: "about", label: "About", number: "01" },
   { id: "work", label: "Work", number: "02" },
   { id: "experience", label: "Experience", number: "03" },
-  { id: "cv", label: "CV", number: "04" },
+  { id: "cv", label: "Resume", number: "04" },
   { id: "contact", label: "Contact", number: "05" },
 ];
 
@@ -29,6 +30,11 @@ const philosophyStickers = [
 ];
 
 const resumeUrl = "/Khaleed_Mogaji_Product_Designer_CV.pdf";
+
+const aboutTools = [
+  ["Figma", FigmaIcon], ["FigJam", FigmaIcon], ["Notion", NotionIcon],
+  ["ChatGPT", ChatGPTIcon], ["Claude", ClaudeIcon], ["Codex", CodexIcon], ["Gemini", GeminiIcon],
+];
 
 function LinkedInActionIcon() {
   return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -145,6 +151,12 @@ function BroadcastContent({ channel, clip, project }) {
       <div className="kh-script-copy">
         {script.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      {channel === "about" && <section className="kh-about-tools" aria-labelledby="kh-about-tools-title">
+        <h3 id="kh-about-tools-title" className="kh-mono">TOOLS I WORK WITH</h3>
+        <ul className="kh-about-tool-logos">
+          {aboutTools.map(([name, Icon]) => <li key={name} role="img" aria-label={name} tabIndex={0} data-tooltip={name}><Icon className="kh-about-tool-mark" /></li>)}
+        </ul>
+      </section>}
       {project && <>
         <img className="kh-project-preview" src={project.image} alt="" />
         <Link className="kh-screen-link" to={project.path}>Read case study <ArrowRight size={16} /></Link>
@@ -156,62 +168,45 @@ function BroadcastContent({ channel, clip, project }) {
 }
 
 function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narration, volume, setVolume, muted, setMuted, copyEmail, actionStatus, reportAction, returnRemote, project, selectProject }) {
-  function step(direction) {
-    const index = channels.findIndex(item => item.id === channel);
-    selectChannel(channels[(index + direction + channels.length) % channels.length].id);
-  }
   const speechPlaying = narration.status === "playing" || narration.status === "loading";
   const isDisabled = !power;
   const blockWhenOff = event => { if (isDisabled) event.preventDefault(); };
   return (
     <aside className="kh-remote" aria-label="Television remote control">
-      <div className="kh-remote-brand">
-        <span className="kh-mono">KH REMOTE</span>
-        <button type="button" className="kh-remote-power" onClick={togglePower} aria-label={tvOn ? "Turn television off" : "Turn television on"} aria-pressed={tvOn}>
-          <Power size={14} aria-hidden="true" />
-        </button>
+      <div className="kh-remote-channels">{channels.slice(1).map(item => <div className="kh-remote-channel-group" key={item.id}>
+        <button disabled={!power} className={channel === item.id && power ? "is-active" : ""} aria-pressed={channel === item.id && power} onClick={() => selectChannel(item.id)}>{item.label}</button>
+        {item.id === "work" && <div className="kh-remote-actions" aria-label="Project case studies">
+          {features.map((feature, index) => <Link key={feature.clip} aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={feature.path} onClick={blockWhenOff}>{["LASU case study", "Trudit case study", "Acc. case study"][index]}</Link>)}
+        </div>}
+        {item.id === "cv" && <div className="kh-remote-actions" aria-label="Resume actions">
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV OPENED"); }}>View Resume</a>
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} download onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV DOWNLOAD STARTED"); }}>Download</a>
+        </div>}
+        {item.id === "contact" && <div className="kh-remote-actions" aria-label="Contact actions">
+          <button type="button" disabled={isDisabled} onClick={copyEmail}>Copy email</button>
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeMeta.linkedin} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("LINKEDIN OPENED"); }}>LinkedIn</a>
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeMeta.github} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("GITHUB OPENED"); }}>GitHub</a>
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={`tel:${resumeMeta.phone}`} onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("PHONE LINK SELECTED"); }}>Phone</a>
+        </div>}
+      </div>)}
+      <span className="kh-action-status" role="status">{actionStatus}</span>
+      </div>
+      <div className="kh-remote-audio-controls" role="group" aria-label="Volume controls">
+        <label className="kh-remote-volume" htmlFor="kh-tv-volume" data-tooltip="Volume">
+          <input id="kh-tv-volume" className="kh-volume-knob" aria-label="Narration volume" type="range" min="0" max="1" step=".05" value={volume} disabled={isDisabled} style={{ "--volume-angle": `${-135 + volume * 270}deg`, "--volume-fill": `${volume * 100}%` }} onChange={event => setVolume(Number(event.target.value))} />
+        </label>
+      </div>
+      <div className="kh-remote-footer-controls" aria-label="TV controls">
+        <button type="button" disabled={isDisabled} onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label="Mute narration">Mute</button>
+        <button type="button" className="kh-remote-power" onClick={togglePower} aria-label={tvOn ? "Turn television off" : "Turn television on"} aria-pressed={tvOn}><Power size={14} aria-hidden="true" /></button>
+        <button type="button" disabled={!power} aria-label="Return to welcome" onClick={() => selectChannel("welcome")}>HOME</button>
       </div>
       {narration.supported && <div className="kh-remote-broadcast-controls" role="group" aria-label="Voice-over controls">
         <button type="button" className="kh-remote-play" disabled={!narration.enabled} onClick={speechPlaying ? narration.pause : narration.play}>
-          {speechPlaying ? "Pause" : narration.status === "paused" ? "Resume" : "Play voice-over"}
+          {speechPlaying ? "Pause" : narration.status === "paused" ? "Resume" : "Pause"}
         </button>
         <button type="button" className="kh-remote-replay" disabled={!narration.enabled || narration.status === "idle"} onClick={narration.replay}>Replay</button>
       </div>}
-      <div className="kh-remote-channels">{channels.slice(1).map(item =>
-        <button key={item.id} disabled={!power} className={channel === item.id && power ? "is-active" : ""} aria-pressed={channel === item.id && power} onClick={() => selectChannel(item.id)}>
-          <span>{item.number}</span>{item.label}
-        </button>)}
-      </div>
-      {(channel === "work" || channel === "contact" || channel === "cv") && <div className="kh-remote-actions" aria-label="Channel actions">
-        <span className="kh-mono">ACTIONS / {channels.find(item => item.id === channel).number}</span>
-        {channel === "work" ? <>
-          {features.map(item => <Link key={item.clip} aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={item.path} onClick={blockWhenOff}><FileText size={16} /> {item.title}</Link>)}
-        </> : channel === "contact" ? <>
-          <button type="button" disabled={isDisabled} onClick={copyEmail}><Copy size={16} /> Copy email</button>
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeMeta.linkedin} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("LINKEDIN OPENED"); }}><LinkedInActionIcon /> Open LinkedIn</a>
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeMeta.github} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("GITHUB OPENED"); }}><GitHubActionIcon /> GitHub</a>
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={`tel:${resumeMeta.phone}`} onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("PHONE LINK SELECTED"); }}><Phone size={16} aria-hidden="true" /> Phone</a>
-        </> : <>
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV OPENED"); }}><FileText size={16} /> View CV</a>
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} download onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV DOWNLOAD STARTED"); }}><Download size={16} /> Download CV</a>
-        </>}
-        <span className="kh-action-status" role="status">{actionStatus}</span>
-      </div>}
-      <div className="kh-remote-audio-controls" role="group" aria-label="Volume controls">
-        <label className="kh-remote-volume" htmlFor="kh-tv-volume"><Volume2 size={17} aria-hidden="true" /><span>Volume</span>
-          <input id="kh-tv-volume" aria-label="Narration volume" type="range" min="0" max="1" step=".05" value={volume} disabled={isDisabled} onChange={event => setVolume(Number(event.target.value))} />
-        </label>
-        <button type="button" className="kh-remote-mute" disabled={isDisabled} onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label={muted ? "Unmute narration" : "Mute narration"}>
-          {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />} {muted ? "Unmute" : "Mute"}
-        </button>
-      </div>
-      <div className="kh-dpad" aria-label="Channel navigation">
-        <button className="kh-up" disabled={!power} aria-label="Previous channel" onClick={() => step(-1)}><ArrowUp size={17} /></button>
-        <button className="kh-left" disabled={!power} aria-label="Previous channel" onClick={() => step(-1)}><ArrowLeft size={17} /></button>
-        <button className="kh-right" disabled={!power} aria-label="Next channel" onClick={() => step(1)}><ArrowRight size={17} /></button>
-        <button className="kh-down" disabled={!power} aria-label="Next channel" onClick={() => step(1)}><ArrowDown size={17} /></button>
-        <button className="kh-dpad-center" disabled={!power} aria-label="Return to welcome" onClick={() => selectChannel("welcome")}>HOME</button>
-      </div>
     </aside>
   );
 }
@@ -395,6 +390,9 @@ export default function KhTvHome() {
 
   function enter() {
     try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage may be unavailable. */ }
+    // Prime browser speech from the user's tap so automatic narration can
+    // begin on mobile as soon as the welcome channel finishes tuning.
+    try { window.speechSynthesis?.resume(); } catch { /* Speech may be unavailable. */ }
     setIntro(false);
     setPower(true);
     setTuningPhase("static");
@@ -426,14 +424,18 @@ export default function KhTvHome() {
       <div className="kh-intro-container">
         <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KHALEED MOGAJI / PRODUCT DESIGNER</span></div>
         <div className="kh-intro-body"><div>
-          <p className="kh-mono">A PERSONAL PORTFOLIO BROADCAST</p>
-          <h1>Welcome to my portfolio.</h1><h2>Make yourself comfortable.</h2>
-          <p>I'm Khaleed, a Product Designer based in Lagos. Explore my journey, selected projects and approach to designing digital products through a different kind of portfolio experience.</p>
+          <h1>Welcome to my portfolio.</h1><h2>I'm Khaleed, a Product Designer.</h2>
+          <p>I design digital products that balance user needs, business goals and technology to solve real problems.</p>
+          <p className="kh-intro-availability"><MapPin aria-hidden="true" /> <span>Lagos, Nigeria</span></p>
           <div className="kh-intro-actions">
-            <button className="kh-tune" onClick={enter}>Check in <ArrowRight size={19} /></button>
+            <button className="kh-tune" onClick={enter}>TUNE IN <ArrowRight size={19} /></button>
           </div>
-        </div><CoffeeDrawing /></div>
-        <div className="kh-intro-bottom kh-mono">KM TV <span>PREMIER BROADCAST</span></div>
+        </div><div className="kh-intro-stickers" aria-label="Design principles: human-centred design, business goals, and technology">
+          <img className="kh-intro-sticker kh-intro-sticker-human" src="/human-centred-design-sticker.png" alt="Human-centred design sticker" />
+          <img className="kh-intro-sticker kh-intro-sticker-business" src="/business-goals-sticker.png" alt="Business goals sticker" />
+          <img className="kh-intro-sticker kh-intro-sticker-tech" src="/technology-sticker.png" alt="Technology sticker" />
+        </div></div>
+        <div className="kh-intro-bottom kh-mono"><span>Khaleed Mogaji © 2026</span><span>Designed with curiosity in Lagos</span></div>
       </div>
     </main>
   );
@@ -443,6 +445,7 @@ export default function KhTvHome() {
       <div className="kh-stage">
         <div className="kh-stage-main">
           <div className="kh-tv">
+            <div className="kh-tv-antenna" aria-hidden="true"><span /><span /></div>
             <div className="kh-tv-stickers" aria-label="Khaleed's product design philosophy">
               {philosophyStickers.map(sticker => <button key={sticker.src} type="button" onClick={event => {
                 stickerTriggerRef.current = event.currentTarget;
@@ -470,6 +473,12 @@ export default function KhTvHome() {
                   </div>
                 </div>}
             </div>
+            <div className="kh-tv-side-controls">
+              <RemoteControl {...{ channel, selectChannel, copyEmail, actionStatus, reportAction, project, selectProject }}
+                power={power && tuningPhase === "idle"} tvOn={power} togglePower={togglePower}
+                narration={{ ...narration, enabled: narrationEnabled }} volume={narration.volume} setVolume={narration.setVolume}
+                muted={narration.muted} setMuted={narration.setMuted} />
+            </div>
             <div className="kh-tv-base">
               <span className="kh-tv-speaker" aria-hidden="true" /><span className="kh-mono">KM TV</span><span className="kh-tv-speaker" aria-hidden="true" />
             </div>
@@ -479,16 +488,6 @@ export default function KhTvHome() {
             <div className="kh-console-edge" />
             <div className="kh-console-legs" />
           </div>
-        </div>
-        <div className={`kh-remote-stage is-${remoteState}`}>
-          {remoteState !== "ready" && <RemoteTable onPickUp={pickUpRemote} picking={remoteState === "picking"} pickupRef={pickupRef} />}
-          {remoteState !== "resting" && <div className="kh-remote-panel" ref={remotePanelRef} inert={remoteState === "picking" ? true : undefined}>
-            <RemoteControl {...{ channel, selectChannel, copyEmail, actionStatus, reportAction, project, selectProject }}
-              power={power && tuningPhase === "idle"} tvOn={power} togglePower={togglePower}
-              narration={{ ...narration, enabled: narrationEnabled }} volume={narration.volume} setVolume={narration.setVolume}
-              muted={narration.muted} setMuted={narration.setMuted} />
-            <button type="button" className="kh-return-between kh-mono" onClick={returnRemote}>Return remote</button>
-          </div>}
         </div>
       </div>
       {viewedSticker && <div className="kh-sticker-overlay" onClick={closeSticker}>
