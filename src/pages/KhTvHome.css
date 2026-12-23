@@ -148,6 +148,21 @@
 .kh-remote-actions a:focus-visible { outline: 2px solid #eae6dd; outline-offset: 3px; }
 .kh-action-status { font: 700 10px/1.5 "Space Mono", monospace; color: #eae6dd; }
 .kh-action-status:empty { display: none; }
+.kh-screen > .kh-screen-status {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  height: auto;
+  left: 50%;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  transform: translateX(-50%);
+  color: #38251A;
+  font: 700 11px/1.4 "Space Mono", monospace;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .kh-cv-preview { display: block; width: min(100%, 480px); border: 1px solid #a49d90; margin-top: 18px; background: white; }
 .kh-cv-preview img { display: block; width: 100%; height: auto; }
 .kh-contact-links a { color: #171614; text-underline-offset: 5px; display: inline-flex; align-items: center; gap: 6px; }

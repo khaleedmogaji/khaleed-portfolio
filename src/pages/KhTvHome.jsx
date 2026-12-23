@@ -191,7 +191,7 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
           <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={`tel:${resumeMeta.phone}`} onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("PHONE LINK SELECTED"); }}>Phone</a>
         </div>}
       </div>)}
-      <span className="kh-action-status" role="status">{actionStatus}</span>
+      <span className="kh-action-status" role="status">{actionStatus === "Email copied" ? "" : actionStatus}</span>
       </div>
       <div className="kh-remote-audio-controls" role="group" aria-label="Volume controls">
         <label className="kh-remote-volume" htmlFor="kh-tv-volume" data-tooltip="Volume">
@@ -394,13 +394,13 @@ export default function KhTvHome() {
   function reportAction(message) {
     setActionStatus(message);
     window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setActionStatus(""), 4000);
+    copyTimer.current = window.setTimeout(() => setActionStatus(""), message === "Email copied" ? 3000 : 4000);
   }
 
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(resumeMeta.email);
-      reportAction("EMAIL COPIED!");
+      reportAction("Email copied");
     } catch {
       reportAction("COPY FAILED — SELECT EMAIL ON SCREEN");
     }
@@ -500,6 +500,7 @@ export default function KhTvHome() {
                     <BroadcastContent channel={tunedChannel} clip={clip} project={project} />
                   </div>
                 </div>}
+              <div className="kh-screen-status" role="status" aria-live="polite" aria-atomic="true">{power && tuningPhase === "idle" && actionStatus === "Email copied" ? actionStatus : ""}</div>
             </div>
             <div className="kh-tv-side-controls">
               <RemoteControl {...{ channel, selectChannel, copyEmail, actionStatus, reportAction, project, selectProject }}
