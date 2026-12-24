@@ -467,7 +467,7 @@ export default function KhTvHome() {
   if (intro) return (
     <main className="kh-intro">
       <div className="kh-intro-container">
-        <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KHALEED MOGAJI / PRODUCT DESIGNER</span></div>
+        <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KHALEED MOGAJI</span></div>
         <div className="kh-intro-body"><div>
           <h1>Welcome to my portfolio</h1><h2>I'm Khaleed, a Product Designer</h2>
           <p>I design digital products that balance user needs, business goals and technology to solve real problems.</p>
