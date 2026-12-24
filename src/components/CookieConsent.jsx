@@ -39,7 +39,7 @@ export default function CookieConsent() {
     {open && <div className="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-title">
       <div className="cookie-consent-copy">
         <h2 id="cookie-title" style={{ color: "#F8F7F4" }}>Your privacy matters</h2>
-        <p>I use cookies to keep my portfolio running smoothly and understand how visitors explore it.</p>
+        <p>I use Google Analytics, with your permission, to understand how visitors explore my portfolio.</p>
         {settings && <label className="cookie-consent-toggle"><input type="checkbox" checked={analytics} onChange={e => setAnalytics(e.target.checked)} /> Allow analytics cookies</label>}
       </div>
       <div className="cookie-consent-actions">

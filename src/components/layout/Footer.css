@@ -26,3 +26,4 @@
 @media (prefers-reduced-motion: reduce) {
   .portfolio-footer-inner button { transition: none; }
 }
+@media(max-width:640px){.portfolio-footer{font-size:10px}.portfolio-footer-bottom{gap:9px}}
