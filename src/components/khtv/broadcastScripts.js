@@ -25,11 +25,11 @@ export const broadcastScripts = {
   },
   "05-work-trudit": {
     heading: "Trudit.",
-    paragraphs: ["I'm the co-founder and sole Product Designer. It's a recruitment and professional networking platform designed to help companies discover qualified candidates through trusted referrals and professional connections. The designs shown here are high-fidelity wireframes."],
+    paragraphs: ["I'm the co-founder and sole Product Designer. It's a recruitment and professional networking platform designed to help companies discover qualified candidates through trusted referrals and professional connections."],
   },
   "06-work-accountable-hour": {
     heading: "Accountable Hour Series.",
-    paragraphs: ["I was one of three UI/UX designers. The platform connects students and early-career professionals with events, mentorship and industry opportunities. I contributed to the website's UX planning and designed the Events and Contact pages."],
+    paragraphs: ["I was one of three UI/UX designers. The platform connects students and early-career professionals with events, mentorship and industry opportunities."],
   },
   "07-experience": {
     heading: "Where I've contributed",
@@ -45,8 +45,8 @@ export const broadcastScripts = {
     ],
   },
   "08-cv": {
-    heading: "My CV",
-    paragraphs: ["You can view it here, or download a copy."],
+    heading: "My Résumé",
+    paragraphs: ["Use the buttons to view my résumé or download a copy"],
   },
   "09-contact": {
     heading: "Have a project or opportunity in mind?",

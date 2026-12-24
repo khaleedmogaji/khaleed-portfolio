@@ -7,6 +7,7 @@ export default function CaseStudyNav({ nextProject }) {
     <div className="border-t border-subtle mt-20 pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
       <Link
         to="/#work"
+        state={{ turnTvOn: true, returnToSelectedWork: true }}
         className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest2 text-muted hover:text-ink font-medium transition-colors"
       >
         <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />

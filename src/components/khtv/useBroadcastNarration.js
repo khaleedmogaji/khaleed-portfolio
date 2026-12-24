@@ -27,7 +27,8 @@ function getRenderedNarration(root) {
       cleanText(program.querySelector("h2")),
       ...[...(program.querySelector(".kh-script-copy")?.querySelectorAll("p") || [])].map(cleanText),
     ];
-    return [...workCopy, ...projects.flatMap(item => [
+    const remoteHint = cleanText(program.querySelector(".kh-work-remote-hint"));
+    return [...workCopy, remoteHint, ...projects.flatMap(item => [
       cleanText(item.querySelector("h3")),
       ...[...item.querySelectorAll("p")].map(cleanText),
     ])].filter(Boolean).join(" ");

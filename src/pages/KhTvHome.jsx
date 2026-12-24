@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Copy, Download, FileText, MapPin, Phone, Power, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Copy, Download, FileText, House, MapPin, Pause, Phone, Play, Power, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { NewsPresenter } from "../components/khtv/BroadcastArt";
 import { FigmaIcon, NotionIcon, ChatGPTIcon, ClaudeIcon, CodexIcon, GeminiIcon } from "../components/ui/ToolIcons";
 import { useBroadcastNarration } from "../components/khtv/useBroadcastNarration";
@@ -13,7 +13,7 @@ const channels = [
   { id: "about", label: "About", number: "01" },
   { id: "work", label: "Work", number: "02" },
   { id: "experience", label: "Experience", number: "03" },
-  { id: "cv", label: "Resume", number: "04" },
+  { id: "cv", label: "Résumé", number: "04" },
   { id: "contact", label: "Contact", number: "05" },
 ];
 
@@ -65,6 +65,15 @@ function initialRemoteState() {
   catch { return "resting"; }
 }
 
+function initialTvPower(locationState) {
+  if (locationState?.turnTvOn === true || locationState?.returnToSelectedWork === true) return true;
+  try {
+    const savedPower = sessionStorage.getItem("kh-tv-power");
+    if (savedPower !== null) return savedPower === "on";
+  } catch { /* Session storage is optional. */ }
+  return window.location.hash === "#work";
+}
+
 function RemoteTable({ onPickUp, picking, pickupRef }) {
   return (
     <div className={`kh-remote-table${picking ? " is-picking" : ""}`}>
@@ -109,7 +118,7 @@ function BroadcastContent({ channel, clip, project }) {
       <div className="kh-script-copy">
         {broadcastScripts["03-work-intro"].paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
-      <p className="kh-work-remote-hint">Use the remote to select a project and open its case study.</p>
+      <p className="kh-work-remote-hint">Use the buttons to explore each project's case study.</p>
       <div className="kh-features">
         {features.map(item => {
           const projectScript = broadcastScripts[item.clip];
@@ -151,7 +160,7 @@ function BroadcastContent({ channel, clip, project }) {
         {script.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
       {channel === "about" && <section className="kh-about-tools" aria-labelledby="kh-about-tools-title">
-        <h3 id="kh-about-tools-title">TOOLS I WORK WITH</h3>
+        <h3 id="kh-about-tools-title">Tools i work with</h3>
         <ul className="kh-about-tool-logos">
           {aboutTools.map(([name, Icon]) => <li key={name} role="img" aria-label={name} tabIndex={0} data-tooltip={name}><Icon className="kh-about-tool-mark" /></li>)}
         </ul>
@@ -180,7 +189,7 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
           {features.map((feature, index) => <Link key={feature.clip} aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} to={feature.path} onClick={blockWhenOff}>{["LASU case study", "Trudit case study", "Acc. case study"][index]}</Link>)}
         </div>}
         {item.id === "cv" && <div className="kh-remote-actions" aria-label="Resume actions">
-          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV OPENED"); }}>View Resume</a>
+          <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} target="_blank" rel="noreferrer" onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV OPENED"); }}>View Résumé</a>
           <a aria-disabled={isDisabled} tabIndex={isDisabled ? -1 : 0} href={resumeUrl} download onClick={event => { blockWhenOff(event); if (!isDisabled) reportAction("CV DOWNLOAD STARTED"); }}>Download</a>
         </div>}
         {item.id === "contact" && <div className="kh-remote-actions" aria-label="Contact actions">
@@ -192,21 +201,19 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
       </div>)}
       <span className="kh-action-status" role="status">{actionStatus === "Email copied" ? "" : actionStatus}</span>
       </div>
-      <div className="kh-remote-audio-controls" role="group" aria-label="Volume controls">
+      <div className="kh-remote-footer-controls" aria-label="TV controls">
+        <button type="button" className="kh-remote-icon-button" data-tooltip="Mute narration" disabled={isDisabled} onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label="Mute narration">{muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}</button>
+        <button type="button" className="kh-remote-power kh-remote-icon-button" data-tooltip={tvOn ? "Turn TV off" : "Turn TV on"} onClick={togglePower} aria-label={tvOn ? "Turn television off" : "Turn television on"} aria-pressed={tvOn}><Power size={14} aria-hidden="true" /></button>
+        <button type="button" className="kh-remote-icon-button" data-tooltip="Home" disabled={!power} aria-label="Return to welcome" onClick={() => selectChannel("welcome")}><House size={16} aria-hidden="true" /></button>
+      </div>
+      {narration.supported && <div className="kh-remote-broadcast-controls" role="group" aria-label="Voice-over controls">
+        <button type="button" className="kh-remote-play kh-remote-icon-button" data-tooltip={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} aria-label={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} disabled={!narration.enabled} onClick={speechPlaying ? narration.pause : narration.play}>
+          {speechPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
         <label className="kh-remote-volume" htmlFor="kh-tv-volume" data-tooltip="Volume">
           <input id="kh-tv-volume" className="kh-volume-knob" aria-label="Narration volume" type="range" min="0" max="1" step=".05" value={volume} disabled={isDisabled} style={{ "--volume-angle": `${-135 + volume * 270}deg`, "--volume-fill": `${volume * 100}%` }} onChange={event => setVolume(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="kh-remote-footer-controls" aria-label="TV controls">
-        <button type="button" disabled={isDisabled} onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label="Mute narration">Mute</button>
-        <button type="button" className="kh-remote-power" onClick={togglePower} aria-label={tvOn ? "Turn television off" : "Turn television on"} aria-pressed={tvOn}><Power size={14} aria-hidden="true" /></button>
-        <button type="button" disabled={!power} aria-label="Return to welcome" onClick={() => selectChannel("welcome")}>HOME</button>
-      </div>
-      {narration.supported && <div className="kh-remote-broadcast-controls" role="group" aria-label="Voice-over controls">
-        <button type="button" className="kh-remote-play" disabled={!narration.enabled} onClick={speechPlaying ? narration.pause : narration.play}>
-          {speechPlaying ? "Pause" : narration.status === "paused" ? "Resume" : "Play"}
-        </button>
-        <button type="button" className="kh-remote-replay" disabled={!narration.enabled || narration.status === "idle"} onClick={narration.replay}>Replay</button>
+        <button type="button" className="kh-remote-replay kh-remote-icon-button" data-tooltip="Replay narration" aria-label="Replay narration" disabled={!narration.enabled || narration.status === "idle"} onClick={narration.replay}><RotateCcw size={16} aria-hidden="true" /></button>
       </div>}
     </aside>
   );
@@ -218,7 +225,7 @@ export default function KhTvHome() {
   const [channel, setChannel] = useState(channelFromHash);
   const [tunedChannel, setTunedChannel] = useState(channelFromHash);
   const [tuningPhase, setTuningPhase] = useState("idle");
-  const [power, setPower] = useState(() => location.state?.turnTvOn === true);
+  const [power, setPower] = useState(() => initialTvPower(location.state));
   const [actionStatus, setActionStatus] = useState("");
   const [selectedProject, setSelectedProject] = useState(null);
   const [viewedSticker, setViewedSticker] = useState(null);
@@ -238,6 +245,18 @@ export default function KhTvHome() {
   const clip = project?.clip || channelClips[tunedChannel];
   const narrationEnabled = !intro && power && screenVisible && tuningPhase === "idle";
   const narration = useBroadcastNarration(clip, narrationEnabled, narrationContentRef, true);
+
+  useEffect(() => {
+    if (!location.state?.returnToSelectedWork) return;
+    try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage is optional. */ }
+    try { sessionStorage.setItem("kh-tv-power", "on"); } catch { /* Session storage is optional. */ }
+    setIntro(false);
+    setPower(true);
+    setChannel("work");
+    setTunedChannel("work");
+    setSelectedProject(null);
+    setTuningPhase("idle");
+  }, [location.key, location.state]);
 
   useEffect(() => {
     if (navigator.connection?.saveData) return undefined;
@@ -415,6 +434,7 @@ export default function KhTvHome() {
 
   function enter() {
     try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage may be unavailable. */ }
+    try { sessionStorage.setItem("kh-tv-power", "on"); } catch { /* Session storage may be unavailable. */ }
     narration.unlock();
     setIntro(false);
     setPower(true);
@@ -449,7 +469,7 @@ export default function KhTvHome() {
       <div className="kh-intro-container">
         <div className="kh-intro-top"><img className="kh-brand-mark" src="/khaleed-mogaji-emblem.png" alt="Khaleed Mogaji logo" /><span className="kh-mono">KHALEED MOGAJI / PRODUCT DESIGNER</span></div>
         <div className="kh-intro-body"><div>
-          <h1>Welcome to my portfolio.</h1><h2>I'm Khaleed, a Product Designer.</h2>
+          <h1>Welcome to my portfolio</h1><h2>I'm Khaleed, a Product Designer</h2>
           <p>I design digital products that balance user needs, business goals and technology to solve real problems.</p>
           <p className="kh-intro-availability"><MapPin aria-hidden="true" /> <span>Lagos, Nigeria</span></p>
           <div className="kh-intro-actions">

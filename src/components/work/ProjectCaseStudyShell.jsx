@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
-import ThemeToggle from "../ui/ThemeToggle";
 import "./ProjectCaseStudyShell.css";
 
 const projects = [
@@ -31,7 +30,7 @@ function NavigationCard({ project, direction }) {
   const handleClick = event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    navigate(to, { state: { projectDirection: direction, projectScrollY: 0 } });
+    navigate(to, { state: isHome ? { turnTvOn: true, returnToSelectedWork: true } : { projectDirection: direction, projectScrollY: 0 } });
   };
   const content = <>
     {direction < 0 && <ArrowLeft className="project-nav-arrow" size={17} aria-hidden="true"/>}
@@ -176,11 +175,10 @@ export default function ProjectCaseStudyShell() {
           }}
         >
           <div className={`case-study-topbar${backLinkHidden ? " is-hidden" : ""}`}>
-            <Link className="case-study-back-link" to="/#work" state={{ turnTvOn: true }} aria-label="Back to selected work">
+            <Link className="case-study-back-link" to="/#work" state={{ turnTvOn: true, returnToSelectedWork: true }} aria-label="Back to selected work">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back</span>
             </Link>
-            <ThemeToggle />
           </div>
           <Outlet/>
           <ProjectNavigation pathname={location.pathname}/>
