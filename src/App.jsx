@@ -18,7 +18,7 @@ function RouteAnalytics() {
     window.gtag("event", "page_view", {
       page_location: window.location.href,
       page_path: pagePath,
-      page_title: section ? `${section} | KM TV — Khaleed Mogaji` : document.title,
+      page_title: section ? `${section} | Khaleed Mogaji — Product Designer` : document.title,
     });
   }, [location.hash, location.key, location.pathname, location.search]);
 
