@@ -527,6 +527,7 @@
 .kh-remote-footer-controls .kh-remote-power svg { display: block; }
 .kh-remote-broadcast-controls { display: flex; justify-content: center; gap: 10px; margin: 8px 0 0; }
 .kh-remote-broadcast-controls button { width: 86px; min-width: 86px; min-height: 32px; }
+.kh-voice-unavailable { flex: 1 0 100%; color: #d5c7b8; font: 9px/1.45 "DM Sans", sans-serif; text-align: center; }
 .kh-remote .kh-remote-icon-button {
   position: relative;
   display: inline-grid;

@@ -207,13 +207,14 @@ function RemoteControl({ channel, selectChannel, power, tvOn, togglePower, narra
         <button type="button" className="kh-remote-icon-button" data-tooltip="Home" disabled={!power} aria-label="Return to welcome" onClick={() => selectChannel("welcome")}><House size={16} aria-hidden="true" /></button>
       </div>
       {narration.supported && <div className="kh-remote-broadcast-controls" role="group" aria-label="Voice-over controls">
-        <button type="button" className="kh-remote-play kh-remote-icon-button" data-tooltip={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} aria-label={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} disabled={!narration.enabled} onClick={speechPlaying ? narration.pause : narration.play}>
+        <button type="button" className="kh-remote-play kh-remote-icon-button" data-tooltip={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} aria-label={speechPlaying ? "Pause narration" : narration.status === "paused" ? "Resume narration" : "Play narration"} disabled={!narration.enabled || narration.status === "unavailable"} onClick={speechPlaying ? narration.pause : narration.play}>
           {speechPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
         </button>
         <label className="kh-remote-volume" htmlFor="kh-tv-volume" data-tooltip="Volume">
           <input id="kh-tv-volume" className="kh-volume-knob" aria-label="Narration volume" type="range" min="0" max="1" step=".05" value={volume} disabled={isDisabled} style={{ "--volume-angle": `${-135 + volume * 270}deg`, "--volume-fill": `${volume * 100}%` }} onChange={event => setVolume(Number(event.target.value))} />
         </label>
-        <button type="button" className="kh-remote-replay kh-remote-icon-button" data-tooltip="Replay narration" aria-label="Replay narration" disabled={!narration.enabled || narration.status === "idle"} onClick={narration.replay}><RotateCcw size={16} aria-hidden="true" /></button>
+        <button type="button" className="kh-remote-replay kh-remote-icon-button" data-tooltip="Replay narration" aria-label="Replay narration" disabled={!narration.enabled || narration.status === "idle" || narration.status === "unavailable"} onClick={narration.replay}><RotateCcw size={16} aria-hidden="true" /></button>
+        {narration.status === "unavailable" && <span className="kh-voice-unavailable" role="status">No male English voice is available on this device.</span>}
       </div>}
     </aside>
   );

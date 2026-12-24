@@ -43,6 +43,14 @@ function getRenderedNarration(root) {
     parts.push(cleanText(entry.querySelector("p")));
   });
 
+  const aboutTools = program.querySelector(".kh-about-tools");
+  if (aboutTools) {
+    parts.push(cleanText(aboutTools.querySelector("h3")));
+    parts.push(...[...aboutTools.querySelectorAll(".kh-about-tool-logos li")]
+      .map(item => item.getAttribute("aria-label") || item.dataset.tooltip || "")
+      .filter(Boolean));
+  }
+
   const contactEmail = program.querySelector(".kh-contact-email");
   if (contactEmail) parts.push(cleanText(contactEmail));
   return parts.filter(Boolean).join(" ");
@@ -69,10 +77,11 @@ function splitIntoChunks(text) {
 }
 
 function preferredVoice(synthesis) {
-  const voices = synthesis.getVoices();
+  const maleName = /\b(male|david|daniel|james|guy|mark|george|ryan|oliver|thomas|arthur|alexander|andrew|william|christopher|matthew|michael|richard|john|aaron|ethan|liam|noah|benjamin|samuel|stephen|steve|tom|lee|fred|ralph|robert)\b/i;
+  const voices = synthesis.getVoices().filter(voice => /^en(?:-|$)/i.test(voice.lang) && maleName.test(voice.name));
   return voices.find(voice => /^en-ng(?:-|$)/i.test(voice.lang)) ||
     voices.find(voice => /^en-gb(?:-|$)/i.test(voice.lang)) ||
-    voices.find(voice => /^en(?:-|$)/i.test(voice.lang)) || null;
+    voices[0] || null;
 }
 
 export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = false) {
@@ -154,8 +163,12 @@ export function useBroadcastNarration(clip, enabled, contentRef, autoPlay = fals
     const utterance = new window.SpeechSynthesisUtterance(text);
     activeUtteranceRef.current = utterance;
     const voice = preferredVoice(synthesis);
-    if (voice) utterance.voice = voice;
-    else utterance.lang = "en-NG";
+    if (!voice) {
+      activeUtteranceRef.current = null;
+      setStatus("unavailable");
+      return;
+    }
+    utterance.voice = voice;
     utterance.rate = 0.95;
     utterance.volume = mutedRef.current ? 0 : volumeRef.current;
     utterance.onstart = () => {
