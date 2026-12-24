@@ -2,12 +2,29 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZB95MY87N"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted", wait_for_update: 500 });
+      try {
+        const saved = JSON.parse(localStorage.getItem("portfolio-cookie-consent") || "null");
+        if (saved && typeof saved.analytics === "boolean") window.gtag("consent", "update", { analytics_storage: saved.analytics ? "granted" : "denied" });
+      } catch (_) {}
+      window.dataLayer = window.dataLayer || [];
       window.gtag("js", new Date());
-      window.gtag("config", "G-TZB95MY87N", { send_page_view: false });
+      window.loadPortfolioAnalytics = function() {
+        if (window.portfolioAnalyticsLoaded) return;
+        window.portfolioAnalyticsLoaded = true;
+        window.gtag("config", "G-TZB95MY87N", { send_page_view: false });
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-TZB95MY87N";
+        document.head.appendChild(script);
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem("portfolio-cookie-consent") || "null");
+        if (saved?.analytics === true) window.loadPortfolioAnalytics();
+      } catch (_) {}
     </script>
     <link rel="preload" as="image" href="/tool-logos/figma-color.svg" fetchpriority="low" />
     <link rel="preload" as="image" href="/tool-logos/claude-ai.svg" fetchpriority="low" />
