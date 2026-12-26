@@ -23,10 +23,15 @@
 .project-nav-arrow{flex:0 0 auto;}
 .project-route-navigation.project-route-navigation-single{grid-template-columns:minmax(0,1fr);}
 @media(max-width:680px){
-  .case-study-topbar{top:0;z-index:30;box-sizing:border-box;width:calc(100% - 36px);height:42px;display:flex;align-items:center;padding:0;background:var(--color-bg,#F8F7F4);}
-  .project-case-shell .ahs-toc,.project-case-shell .trudit-toc,.project-case-shell .campus-case-toc{top:42px;}
+  .case-study-topbar{top:0;z-index:30;box-sizing:border-box;width:calc(100% - 36px);height:56px;display:flex;align-items:center;padding:0;background:#F8F7F4;}
+  .project-case-shell .ahs-toc,.project-case-shell .trudit-toc,.project-case-shell .campus-case-toc{top:56px;background:#F8F7F4;}
+  .project-case-shell .ahs-toc,.project-case-shell .trudit-toc,.project-case-shell .campus-case-toc{scrollbar-width:none;overscroll-behavior-x:contain;}
+  .project-case-shell .ahs-toc::-webkit-scrollbar,.project-case-shell .trudit-toc::-webkit-scrollbar,.project-case-shell .campus-case-toc::-webkit-scrollbar{display:none;height:0;}
   .project-case-shell.back-link-hidden .ahs-toc,.project-case-shell.back-link-hidden .trudit-toc,.project-case-shell.back-link-hidden .campus-case-toc{top:0;}
 }
 @media(max-width:600px){.case-study-topbar{width:calc(100% - 36px);padding-top:0}.project-route-navigation{width:calc(100% - 36px);padding:20px 0 36px;gap:10px}.project-nav-card{min-height:72px;padding:10px;gap:9px}.project-nav-thumb{width:54px;height:42px}.project-nav-card-copy small{font-size:8px}.project-nav-card-copy b{font-size:11px}.project-nav-arrow{width:14px}}
 @media(prefers-reduced-motion:reduce){.project-nav-card,.case-study-back-link,.case-study-return-link,.case-study-topbar{transition:none}}
 .case-study-topbar.is-hidden{transform:none;opacity:1;pointer-events:auto}
+@media(max-width:760px){.case-study-transition{opacity:1!important;transform:none!important;visibility:visible!important}.case-study-transition>*{visibility:visible!important}.case-study-transition [data-scroll-reveal]{opacity:1!important;transform:none!important;visibility:visible!important;animation:none!important;transition:none!important}}
+
+@media(max-width:760px){.project-case-shell .case-study-topbar,.project-case-shell .case-study-topbar.is-hidden{position:sticky!important;top:0!important;z-index:40!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#F8F7F4!important}.project-case-shell .trudit-toc,.project-case-shell .campus-case-toc,.project-case-shell .ahs-toc{position:sticky!important;top:56px!important;z-index:39!important;background:#F8F7F4!important;opacity:1!important;visibility:visible!important}}

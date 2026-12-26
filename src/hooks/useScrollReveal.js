@@ -11,7 +11,8 @@ export function useScrollReveal(rootRef, selector = "[data-scroll-reveal]", refr
     const revealAll = () => targets.forEach((target) => target.classList.add("is-revealed"));
     let observer;
 
-    if (motionPreference.matches || !("IntersectionObserver" in window)) {
+    const mobileCaseStudy = window.matchMedia("(max-width: 760px)").matches && root.closest?.(".case-study-transition");
+    if (motionPreference.matches || mobileCaseStudy || !("IntersectionObserver" in window)) {
       revealAll();
     } else {
       observer = new IntersectionObserver((entries) => {
