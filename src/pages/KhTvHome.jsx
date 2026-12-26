@@ -18,7 +18,7 @@ const channels = [
 ];
 
 const features = [
-  { title: "LASU Campus Navigator", clip: "04-work-campus-navigator", image: "/work-previews/campus-navigator.webp", path: "/work/campus-navigator" },
+  { title: "LASU Campus Navigator", clip: "04-work-campus-navigator", image: "/lasu-campus-navigator-home.png", path: "/work/campus-navigator" },
   { title: "Trudit", clip: "05-work-trudit", image: "/work-previews/trudit.webp", path: "/work/trudit" },
   { title: "Accountable Hour Series", clip: "06-work-accountable-hour", image: "/work-previews/accountable-hour.webp", path: "/work/accountable-hour" },
 ];
@@ -118,18 +118,17 @@ function BroadcastContent({ channel, clip, project }) {
       <div className="kh-script-copy">
         {broadcastScripts["03-work-intro"].paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
-      <p className="kh-work-remote-hint">Use the buttons to explore each project's case study.</p>
       <div className="kh-features">
         {features.map(item => {
           const projectScript = broadcastScripts[item.clip];
           return (
-            <article className={project?.clip === item.clip ? "kh-feature is-selected" : "kh-feature"} key={item.clip}>
+            <Link className={`kh-feature kh-feature-link${project?.clip === item.clip ? " is-selected" : ""}`} key={item.clip} to={item.path} aria-label={`Open ${projectScript.heading} case study`}>
               <img src={item.image} alt="" decoding="async" />
               <div>
                 <h3>{projectScript.heading}</h3>
                 {projectScript.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </div>
-            </article>
+            </Link>
           );
         })}
       </div>
@@ -166,7 +165,9 @@ function BroadcastContent({ channel, clip, project }) {
         </ul>
       </section>}
       {project && <>
-        <img className="kh-project-preview" src={project.image} alt="" />
+        <Link className="kh-project-preview-link" to={project.path} aria-label={`Open ${project.title} case study`}>
+          <img className="kh-project-preview" src={project.image} alt={`${project.title} project preview`} />
+        </Link>
         <Link className="kh-screen-link" to={project.path}>Read case study <ArrowRight size={16} /></Link>
       </>}
       {channel === "cv" && <div className="kh-cv-preview">
@@ -441,6 +442,20 @@ export default function KhTvHome() {
     setTuningPhase("static");
     window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
   }
+
+  function enterWork() {
+    try { sessionStorage.setItem("kh-tv-entered", "yes"); } catch { /* Session storage may be unavailable. */ }
+    try { sessionStorage.setItem("kh-tv-power", "on"); } catch { /* Session storage may be unavailable. */ }
+    narration.unlock();
+    setIntro(false);
+    setPower(true);
+    setChannel("work");
+    setTunedChannel("work");
+    setSelectedProject(null);
+    setTuningPhase("idle");
+    setScreenVisible(true);
+    if (window.location.hash !== "#work") window.location.hash = "work";
+  }
   function selectChannel(id) {
     if (!power || tuningPhase !== "idle") return;
     narration.unlock();
@@ -474,6 +489,7 @@ export default function KhTvHome() {
           <p className="kh-intro-availability"><MapPin aria-hidden="true" /> <span>Lagos, Nigeria</span></p>
           <div className="kh-intro-actions">
             <button className="kh-tune" onClick={enter}>TUNE IN <ArrowRight size={19} /></button>
+            <button className="kh-view-work" onClick={enterWork}>View Work</button>
           </div>
         </div><div className="kh-intro-stickers" aria-label="Design principles: human-centred design, business goals, and technology">
           <img className="kh-intro-sticker kh-intro-sticker-human" src="/human-centred-design-sticker.png" alt="Human-centred design sticker" />

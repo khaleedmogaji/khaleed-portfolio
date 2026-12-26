@@ -133,7 +133,6 @@ export default function CampusNavigatorCaseStudy() {
                   <h3>Connect discovery to walking directions</h3>
                   <p>Users can select a destination and access walking directions, including distance, estimated travel time and step-by-step guidance.</p>
                   <EvidenceFigure src={evidencePath + "route.jpg"} alt="Route planner showing a walking route to Science Library and estimated travel details" caption="Route planner · walking route to Science Library" width={1280} height={720} />
-                  <p className="campus-note">Device-location accuracy and audio playback have not been independently verified. The route interface includes voice controls.</p>
                 </div>
 
                 <div id="decision-assistant" className="campus-decision">
