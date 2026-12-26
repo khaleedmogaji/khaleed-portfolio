@@ -118,17 +118,18 @@ function BroadcastContent({ channel, clip, project }) {
       <div className="kh-script-copy">
         {broadcastScripts["03-work-intro"].paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      <p className="kh-work-remote-hint">Use the buttons to explore each project's case study.</p>
       <div className="kh-features">
         {features.map(item => {
           const projectScript = broadcastScripts[item.clip];
           return (
-            <Link className={`kh-feature kh-feature-link${project?.clip === item.clip ? " is-selected" : ""}`} key={item.clip} to={item.path} aria-label={`Open ${projectScript.heading} case study`}>
+            <article className={project?.clip === item.clip ? "kh-feature is-selected" : "kh-feature"} key={item.clip}>
               <img src={item.image} alt="" decoding="async" />
               <div>
                 <h3>{projectScript.heading}</h3>
                 {projectScript.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </div>
-            </Link>
+            </article>
           );
         })}
       </div>
@@ -165,9 +166,7 @@ function BroadcastContent({ channel, clip, project }) {
         </ul>
       </section>}
       {project && <>
-        <Link className="kh-project-preview-link" to={project.path} aria-label={`Open ${project.title} case study`}>
-          <img className="kh-project-preview" src={project.image} alt={`${project.title} project preview`} />
-        </Link>
+        <img className="kh-project-preview" src={project.image} alt={`${project.title} project preview`} />
         <Link className="kh-screen-link" to={project.path}>Read case study <ArrowRight size={16} /></Link>
       </>}
       {channel === "cv" && <div className="kh-cv-preview">
