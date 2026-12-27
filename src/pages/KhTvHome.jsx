@@ -488,7 +488,6 @@ export default function KhTvHome() {
           <p className="kh-intro-availability"><MapPin aria-hidden="true" /> <span>Lagos, Nigeria</span></p>
           <div className="kh-intro-actions">
             <button className="kh-tune" onClick={enter}>TUNE IN <ArrowRight size={19} /></button>
-            <button className="kh-view-work" onClick={enterWork}>View Work</button>
           </div>
         </div><div className="kh-intro-stickers" aria-label="Design principles: human-centred design, business goals, and technology">
           <img className="kh-intro-sticker kh-intro-sticker-human" src="/human-centred-design-sticker.png" alt="Human-centred design sticker" />
